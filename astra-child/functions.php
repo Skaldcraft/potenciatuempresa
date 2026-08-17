@@ -137,6 +137,28 @@ function potencia_update_menu_diagnostico_href( $atts, $menu_item, $args, $depth
 add_filter( 'nav_menu_link_attributes', 'potencia_update_menu_diagnostico_href', 10, 4 );
 
 /**
+ * Ensure Test de eficiencia is present as a first-level item in the primary menu.
+ */
+function potencia_add_test_menu_item( $items, $args ) {
+	$theme_location = isset( $args->theme_location ) ? (string) $args->theme_location : '';
+	$menu_id        = isset( $args->menu_id ) ? (string) $args->menu_id : '';
+
+	$primary_context = $theme_location === 'primary' || strpos( $menu_id, 'ast-hf-menu' ) === 0;
+	if ( ! $primary_context ) {
+		return $items;
+	}
+
+	if ( stripos( $items, 'test-eficiencia' ) !== false || stripos( $items, 'Test de eficiencia' ) !== false ) {
+		return $items;
+	}
+
+	$items .= '<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-pte-test-eficiencia"><a href="https://potenciatuempresa.com/test-eficiencia" class="menu-link">Test de eficiencia</a></li>';
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_items', 'potencia_add_test_menu_item', 20, 2 );
+
+/**
  * Normalize labels to compare accents/case consistently.
  */
 function potencia_normalize_label( $value ) {
@@ -229,7 +251,7 @@ add_action( 'template_redirect', 'potencia_start_output_buffer_for_header_cta', 
  * Update or remove highlighted header CTA depending on current page context.
  */
 function potencia_filter_final_html_output( $html ) {
-	$header_button_pattern = '/<div\b[^>]*class=("|\')[^"\']*ast-header-button-1[^"\']*("|\')[^>]*>[\s\S]*?<\/div>/i';
+	$header_button_pattern = '/<div\b[^>]*class=("|\')[^"\']*ast-header-button-1[^"\']*("|\')[^>]*>[\s\S]*?<\/div>\s*<\/div>/i';
 
 	if ( is_page( 'diagnostico-personalizado' ) || potencia_is_legal_page_context() ) {
 		return preg_replace( $header_button_pattern, '', $html );
@@ -240,18 +262,11 @@ function potencia_filter_final_html_output( $html ) {
 		function ( $matches ) {
 			$block = $matches[0];
 
-			$block = preg_replace_callback(
-				'/<a\b[^>]*>.*?<\/a>/is',
-				function ( $anchor_matches ) {
-					$anchor = $anchor_matches[0];
-					$anchor = potencia_replace_anchor_href( $anchor, 'https://potenciatuempresa.com/diagnostico-personalizado' );
-					$anchor = preg_replace( '/>(.*?)<\/a>/is', '>Diagnóstico personalizado</a>', $anchor, 1 );
-
-					return $anchor;
-				},
-				$block,
-				1
-			);
+			$block = preg_replace( '/href=("|\')[^"\']*("|\')/i', 'href="https://potenciatuempresa.com/diagnostico-personalizado"', $block );
+			$block = preg_replace( '/target=("|\')[^"\']*("|\')/i', '', $block );
+			$block = preg_replace( '/aria-label=("|\')[^"\']*("|\')/i', 'aria-label="Diagnóstico personalizado"', $block, 1 );
+			$block = preg_replace( '/<div\s+class=("|\')ast-custom-button("|\')>.*?<\/div>/is', '<div class="ast-custom-button">Diagnóstico personalizado</div>', $block, 1 );
+			$block = preg_replace( '/<a\s+class=("|\')menu-link("|\')[^>]*>.*?<\/a>/is', '<a class="menu-link" href="https://potenciatuempresa.com/diagnostico-personalizado">Diagnóstico personalizado</a>', $block, 1 );
 
 			return $block;
 		},
@@ -259,3 +274,90 @@ function potencia_filter_final_html_output( $html ) {
 		1
 	);
 }
+
+/**
+ * Extra fallback for builder-rendered sections that bypass the_content.
+ */
+function potencia_print_frontend_fallback_fixes() {
+	if ( is_admin() ) {
+		return;
+	}
+	?>
+	<script>
+	(function () {
+		function norm(value) {
+			return (value || '')
+				.normalize('NFD')
+				.replace(/[\u0300-\u036f]/g, '')
+				.toLowerCase()
+				.replace(/\s+/g, ' ')
+				.trim();
+		}
+
+		function replaceHeaderCta() {
+			var isDiag = window.location.pathname.indexOf('/diagnostico-personalizado') !== -1;
+			var legalPaths = ['/aviso-legal', '/politica-privacida', '/politica-de-privacidad', '/politica-privacidad', '/politica-de-cookies', '/politica-cookies', '/cookies', '/terminos-y-condiciones', '/condiciones-generales'];
+			var isLegal = legalPaths.some(function (path) {
+				return window.location.pathname.indexOf(path) === 0;
+			});
+
+			document.querySelectorAll('.ast-header-button-1').forEach(function (wrap) {
+				if (isDiag || isLegal) {
+					wrap.style.display = 'none';
+					return;
+				}
+
+				wrap.querySelectorAll('a').forEach(function (a) {
+					a.setAttribute('href', 'https://potenciatuempresa.com/diagnostico-personalizado');
+					a.removeAttribute('target');
+					a.textContent = 'Diagnóstico personalizado';
+				});
+
+				var customBtn = wrap.querySelector('.ast-custom-button');
+				if (customBtn) {
+					customBtn.textContent = 'Diagnóstico personalizado';
+				}
+			});
+		}
+
+		function replaceContentButtons() {
+			var allLinks = document.querySelectorAll('a, button, .wp-block-button__link');
+			allLinks.forEach(function (el) {
+				var txt = norm(el.textContent);
+				var link = el.tagName === 'A' ? el : el.closest('a');
+
+				if (txt === 'diagnostico expres') {
+					el.textContent = 'Test de eficiencia';
+					if (link) {
+						link.setAttribute('href', 'https://potenciatuempresa.com/test-eficiencia');
+					}
+				}
+
+				if (txt === 'reservar cita' || txt === 'concertar cita') {
+					if (link) {
+						link.setAttribute('href', 'https://potenciatuempresa.com/diagnostico-personalizado');
+					}
+				}
+			});
+		}
+
+		function removeTransformBlock() {
+			if (window.location.pathname.indexOf('/contacto') !== 0 && window.location.pathname.indexOf('/tu-camino-ia') !== 0) {
+				return;
+			}
+
+			document.querySelectorAll('section, .wp-block-group, .elementor-section, .uagb-section__wrap').forEach(function (node) {
+				if (norm(node.textContent).indexOf('empieza a transformar tu clinica') !== -1) {
+					node.style.display = 'none';
+				}
+			});
+		}
+
+		replaceHeaderCta();
+		replaceContentButtons();
+		removeTransformBlock();
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'potencia_print_frontend_fallback_fixes', 110 );

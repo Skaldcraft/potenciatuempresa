@@ -32,6 +32,15 @@ select:focus,
   background-color: #ffffff !important;
 }
 
+select option:checked,
+select option:hover,
+.wpcf7-form select option:checked,
+.gform_wrapper select option:checked,
+.nf-form-content select option:checked {
+  color: #1f2624 !important;
+  background-color: #e9eef5 !important;
+}
+
 .pte-single-post {
   max-width: 740px;
   margin: 0 auto;
