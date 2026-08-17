@@ -691,7 +691,7 @@ get_header();
 <section class="rec-cta">
   <div class="rec-cta-box">
     <h2>Averigua qué necesitas realmente</h2>
-    <a class="pg-btn" href="/test-eficiencia/">Solicitar diagnóstico</a>
+    <a class="pg-btn" href="https://potenciatuempresa.com/diagnostico-personalizado">Solicitar diagnóstico</a>
   </div>
 </section>
 

@@ -9,8 +9,27 @@ Version: 1.0.0
 Text Domain: astra-child
 */
 
-.page-id-316 .ast-header-button-1 {
+.pte-hide-highlighted-header-cta .ast-header-button-1 {
   display: none !important;
+}
+
+/* Ensure select dropdown options remain readable in embedded forms. */
+select,
+select option,
+select optgroup,
+.wpcf7-form select,
+.gform_wrapper select,
+.nf-form-content select {
+  color: #1f2624 !important;
+  background-color: #ffffff !important;
+}
+
+select:focus,
+.wpcf7-form select:focus,
+.gform_wrapper select:focus,
+.nf-form-content select:focus {
+  color: #1f2624 !important;
+  background-color: #ffffff !important;
 }
 
 .pte-single-post {
