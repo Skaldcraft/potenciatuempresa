@@ -1,0 +1,381 @@
+/*
+Theme Name: Astra Child
+Theme URI: https://potenciatuempresa.com/
+Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
+Author: Ángel González Palenzuela
+Author URI: https://potenciatuempresa.com/
+Template: astra
+Version: 1.0.0
+Text Domain: astra-child
+*/
+
+.page-id-316 .ast-header-button-1 {
+  display: none !important;
+}
+
+.pte-single-post {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 2.5rem 0;
+}
+
+.pte-single-header {
+  margin-bottom: 2rem;
+}
+
+.pte-single-cat {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pte-accent-soft, #dcebea);
+  color: var(--pte-accent, #0f6b68);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pte-single-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #18211f;
+}
+
+.pte-single-thumb {
+  margin-bottom: 2rem;
+  border-radius: 1.125rem;
+  overflow: hidden;
+}
+
+.pte-single-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pte-single-content {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #1f2624;
+}
+
+.pte-single-content h2,
+.pte-single-content h3,
+.pte-single-content h4 {
+  margin-top: 2.2rem;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+  color: #18211f;
+}
+
+.pte-single-content p {
+  margin-bottom: 1.4rem;
+}
+
+.pte-single-content img {
+  border-radius: 0.875rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.pte-single-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(23, 44, 46, 0.10);
+}
+
+.pte-single-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pte-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pte-accent-soft, #dcebea);
+  color: var(--pte-accent, #0f6b68);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.pte-tag:hover {
+  background: #c8dbda;
+  color: var(--pte-accent, #0f6b68);
+}
+
+.pte-post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(23, 44, 46, 0.10);
+}
+
+.pte-post-nav a {
+  color: var(--pte-accent, #0f6b68);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pte-post-nav a:hover {
+  text-decoration: underline;
+}
+
+.pte-nav-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pte-text-muted, #3b4a47);
+  margin-bottom: 0.25rem;
+}
+
+.pte-related {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(23, 44, 46, 0.10);
+}
+
+.pte-related-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.3rem;
+  color: #18211f;
+}
+
+.pte-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.pte-related-card {
+  display: block;
+  padding: 1rem;
+  border: 1px solid rgba(23, 44, 46, 0.07);
+  border-radius: 1rem;
+  background: rgba(255, 253, 249, 0.9);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pte-related-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(27, 35, 33, 0.08);
+}
+
+.pte-related-thumb {
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.pte-related-thumb img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.pte-related-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: #18211f;
+}
+
+.pte-related-date {
+  font-size: 0.8rem;
+  color: var(--pte-text-muted, #3b4a47);
+}
+
+.pte-single-pages {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+.pte-single-pages a {
+  color: var(--pte-accent, #0f6b68);
+}
+
+@media (max-width: 767px) {
+  .pte-single-post {
+    padding: 1.5rem 0;
+  }
+
+  .pte-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pte-post-nav {
+    flex-direction: column;
+  }
+}
+
+.ast-separate-container .site-main > .pte-single-post {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.pte-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.pte-blog-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(23, 44, 46, 0.07);
+  border-radius: 1.25rem;
+  background: rgba(255, 253, 249, 0.9);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pte-blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(27, 35, 33, 0.08);
+  border-color: rgba(15, 107, 104, 0.16);
+}
+
+.pte-blog-thumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #dcebea 0%, #eef6f5 100%);
+}
+
+.pte-blog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.pte-blog-card:hover .pte-blog-thumb img {
+  transform: scale(1.05);
+}
+
+.pte-blog-thumb--empty {
+  min-height: 200px;
+}
+
+.pte-blog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.pte-blog-cat {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--pte-accent-soft, #dcebea);
+  color: var(--pte-accent, #0f6b68);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pte-blog-heading {
+  margin: 0 0 0.6rem;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pte-blog-heading a {
+  color: #18211f;
+  text-decoration: none;
+}
+
+.pte-blog-heading a:hover {
+  color: var(--pte-accent, #0f6b68);
+}
+
+.pte-blog-excerpt {
+  margin: 0 0 1rem;
+  color: var(--pte-text-muted, #3b4a47);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.pte-blog-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pte-accent, #0f6b68);
+  transition: gap 0.2s;
+}
+
+.pte-blog-read::after {
+  content: '→';
+  transition: transform 0.2s;
+}
+
+.pte-blog-card:hover .pte-blog-read {
+  gap: 0.6rem;
+}
+
+.pte-blog-card:hover .pte-blog-read::after {
+  transform: translateX(4px);
+}
+
+.pte-blog-pagination {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.pte-blog-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(23, 44, 46, 0.07);
+  color: var(--pte-text, #1f2624);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pte-blog-pagination .page-numbers:hover {
+  border-color: rgba(15, 107, 104, 0.2);
+  background: rgba(15, 107, 104, 0.04);
+}
+
+.pte-blog-pagination .page-numbers.current {
+  background: var(--pte-accent, #0f6b68);
+  border-color: var(--pte-accent, #0f6b68);
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .pte-blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
