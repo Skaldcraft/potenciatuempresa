@@ -13,15 +13,133 @@ Text Domain: astra-child
   display: none !important;
 }
 
+/* Highlighted header CTA (top-right) */
+.ast-header-button-1 .ast-builder-button-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ast-header-button-1 .menu-link {
+  display: none !important;
+}
+
+/* ── CTA "Diagnóstico personalizado" ─────────────────────────────────────────
+   Usar `body` como prefijo garantiza que estas reglas funcionan en todas las
+   páginas: Elementor, templates PHP, páginas estándar, sticky header, etc.
+   sin necesidad de enumerar clases de body de Astra.
+──────────────────────────────────────────────────────────────────────────── */
+body .site-header .ast-header-button-1 .ast-custom-button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 20px rgba(11, 27, 47, 0.25);
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  color: #194a8a !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+body .site-header .ast-header-button-1 .ast-custom-button-link .ast-custom-button {
+  color: #194a8a !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+body .site-header .ast-header-button-1 .ast-custom-button-link:hover,
+body .site-header .ast-header-button-1 .ast-custom-button-link:focus,
+body .site-header .ast-header-button-1 .ast-custom-button-link:active {
+  background: #194a8a !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px rgba(11, 27, 47, 0.35);
+  transform: translateY(-1px);
+}
+
+body .site-header .ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button,
+body .site-header .ast-header-button-1 .ast-custom-button-link:focus .ast-custom-button,
+body .site-header .ast-header-button-1 .ast-custom-button-link:active .ast-custom-button {
+  color: #ffffff !important;
+}
+
+/* ── Menú de navegación siempre en blanco ────────────────────────────────────
+   Cubre todos los estados: normal, visitado, hover, ítem activo, ancestro
+   activo, menú móvil y sticky header. El prefijo `body` lo hace universal.
+──────────────────────────────────────────────────────────────────────────── */
+body .site-header .menu-link,
+body .site-header .menu-link:visited,
+body .site-header .menu-link:hover,
+body .site-header .menu-link:focus,
+body .site-header .menu-link:active,
+body .site-header .main-header-menu .menu-link,
+body .site-header .main-header-menu li > .menu-link,
+body .site-header .main-header-menu .current-menu-item > .menu-link,
+body .site-header .main-header-menu .current_page_item > .menu-link,
+body .site-header .main-header-menu .current-menu-ancestor > .menu-link,
+body .site-header .main-header-menu .current-menu-parent > .menu-link,
+body .site-header .main-header-menu .current-menu-item > .menu-link:hover,
+body .site-header .main-header-menu .current-menu-item > .menu-link:focus,
+body .site-header .main-header-menu .current-menu-item > .menu-link:active,
+body .ast-header-break-point .site-header .menu-link,
+body .ast-header-break-point .site-header .menu-link:hover,
+body .ast-header-break-point .ast-builder-menu-mobile .menu-link {
+  color: #ffffff !important;
+}
+
+
+/* Keep header items aligned with logo and menu links. */
+.site-header-primary-section-left,
+.site-header-primary-section-right,
+.site-header-section {
+  align-items: center;
+}
+
 /* Ensure select dropdown options remain readable in embedded forms. */
 select,
 select option,
 select optgroup,
 .wpcf7-form select,
 .gform_wrapper select,
-.nf-form-content select {
+.nf-form-content select,
+.fluentform select,
+.wpforms-form select,
+.elementor-form select {
   color: #1f2624 !important;
   background-color: #ffffff !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  max-width: 100% !important;
+  text-overflow: ellipsis;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  -moz-appearance: auto !important;
+  z-index: 999;
+}
+
+/* Force wider form container specifically for Diagnostico Personalizado */
+.pte-hide-highlighted-header-cta form,
+.pte-hide-highlighted-header-cta .fluentform,
+.pte-hide-highlighted-header-cta .wpforms-container,
+.pte-hide-highlighted-header-cta .elementor-widget-form {
+  width: 100% !important;
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 select:focus,

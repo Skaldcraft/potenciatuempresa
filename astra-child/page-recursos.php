@@ -371,24 +371,74 @@ get_header();
   border-color: var(--brown-medium);
 }
 
-/* ── CTA final ───────────────────────────────────────── */
+/* ── Hero ────────────────────────────────────────────── */
+.rec-hero {
+  padding: clamp(72px, 10vw, 120px) 32px clamp(56px, 7vw, 88px);
+  text-align: center;
+  background: transparent;
+}
+.rec-hero-label {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--brown-warm);
+  margin-bottom: 20px;
+}
+.rec-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  color: var(--green-dark);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 auto;
+  max-width: 780px;
+}
+
+/* ── CTA final — estilo navy/indigo ──────────────────── */
 .rec-cta {
-  padding: 80px 32px;
-  background: #dce8e0;
-  border-top: 1px solid rgba(0,0,0,0.09);
+  padding: clamp(56px, 8vw, 100px) 32px;
+  background: #071A3A;
+  border-top: none;
 }
 .rec-cta-box {
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto;
   text-align: center;
-  padding: 52px 44px;
-  border: 1px solid rgba(0,0,0,0.08);
 }
 .rec-cta-box h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  color: var(--green-dark);
-  margin-bottom: 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 28px;
   line-height: 1.2;
+}
+.rec-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 14px 32px;
+  border-radius: 12px;
+  background: #2F3FE7;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease;
+}
+.rec-cta-btn:hover {
+  background: #2432c4;
+  transform: translateY(-1px);
 }
 
 /* ── Responsive ──────────────────────────────────────── */
@@ -404,12 +454,21 @@ get_header();
   .rec-packs-layout     { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  .rec-overview { padding: 72px 24px 48px; }
+  .rec-hero    { padding: 72px 24px 48px; }
+  .rec-overview { padding: 48px 24px; }
   .rec-section  { padding: 56px 24px; }
   .rec-cta      { padding: 56px 24px; }
-  .rec-cta-box  { padding: 36px 24px; }
 }
 </style>
+
+<!-- ══════════════════════════════════════════════════════
+     Tipos de recursos
+════════════════════════════════════════════════════════ -->
+<section id="notion" class="rec-section" data-section-format="tipos">
+  <div class="rec-section-head">
+    <p class="pg-label">Tipos de recursos</p>
+    <h2>PDFs, Notion, Diseños y Packs de recursos</h2>
+  </div>
 
 <!-- ══════════════════════════════════════════════════════
      TARJETAS DE TIPOS DE MATERIAL
@@ -685,13 +744,30 @@ get_header();
   </div>
 </section>
 
+<?php
+/**
+ * ZONA EDITABLE CON ELEMENTOR
+ * ─────────────────────────────────────────────────────────
+ * El contenido guardado en el editor de WordPress / Elementor
+ * se inyecta aquí. Para editar esta zona abre la página en
+ * Elementor como harías con cualquier página normal.
+ * Las secciones de arriba (PDFs, Notion, Canva, Packs) siguen
+ * gestionadas desde page-recursos.php y no aparecen en Elementor.
+ */
+if ( have_posts() ) :
+    while ( have_posts() ) : the_post();
+        the_content();
+    endwhile;
+endif;
+?>
+
 <!-- ══════════════════════════════════════════════════════
      CTA
 ════════════════════════════════════════════════════════ -->
 <section class="rec-cta">
   <div class="rec-cta-box">
     <h2>Averigua qué necesitas realmente</h2>
-    <a class="pg-btn" href="https://potenciatuempresa.com/diagnostico-personalizado">Solicitar diagnóstico</a>
+    <a class="rec-cta-btn" href="https://potenciatuempresa.com/diagnostico-personalizado">Solicitar diagnóstico</a>
   </div>
 </section>
 
