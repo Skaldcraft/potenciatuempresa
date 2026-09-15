@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Página de descargas / recursos
+ * Template Name: Página de descargas y recursos
  * Página específica para la sección de descargas
  * Archivo: /wp-content/themes/astra-child/page-recursos.php
  */
