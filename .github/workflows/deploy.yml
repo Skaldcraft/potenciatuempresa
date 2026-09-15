@@ -1,0 +1,24 @@
+name: Deploy Theme to Production
+
+on:
+  push:
+    branches:
+      - master  # Se ejecuta cada vez que subas cambios a la rama master
+
+jobs:
+  web-deploy:
+    name: $\text{Deploy}$
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v4
+
+    - name: 🚀 Sync files to server
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ secrets.SFTP_SERVER }}
+        username: ${{ secrets.SFTP_USERNAME }}
+        password: ${{ secrets.SFTP_PASSWORD }}
+        # Cambia esta ruta por la ruta real de tu tema en el servidor
+        server-dir: /public_html/wp-content/themes/astra-child/ 
+        local-dir: ./astra-child/
