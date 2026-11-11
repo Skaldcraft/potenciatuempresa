@@ -525,3 +525,179 @@ select option:hover,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Ajustes móviles
+   Astra cambia al header móvil en <= 921.99px y al layout de móvil en
+   <= 544px. Estas reglas solo actúan por debajo de esos límites, así que
+   el escritorio y la tablet mantienen su aspecto actual.
+   ========================================================================== */
+
+@media (max-width: 921.99px) {
+  /* Evita que elementos de Elementor con ancho fijo (por ejemplo, un
+     heading de 435px) generen scroll horizontal en pantallas pequeñas. */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .elementor .e-con,
+  .elementor .e-con-inner,
+  .elementor .elementor-widget,
+  .elementor .elementor-widget-container {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .elementor h1,
+  .elementor h2,
+  .elementor h3,
+  .elementor h4,
+  .elementor h5,
+  .elementor h6,
+  .elementor .e-heading-base,
+  .elementor .elementor-heading-title {
+    max-width: 100% !important;
+    overflow-wrap: break-word;
+  }
+
+  .elementor img,
+  .elementor video,
+  .elementor iframe,
+  .elementor svg {
+    max-width: 100%;
+  }
+
+  /* Panel del menú móvil (Astra lo inserta debajo de la barra del header). */
+  #ast-mobile-header .ast-mobile-header-content {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+    background-color: #0b1b2f !important;
+    box-shadow: 0 16px 32px rgba(11, 27, 47, 0.28);
+  }
+
+  #ast-mobile-header .ast-mobile-header-content > * {
+    padding: 0;
+  }
+
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link,
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:visited,
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:hover,
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:focus,
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:active {
+    display: block;
+    padding: 14px 24px;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:hover,
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:focus {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+@media (max-width: 544px) {
+  /* Header móvil: logo + CTA + hamburguesa deben caber en el ancho útil. */
+  #ast-mobile-header .site-primary-header-wrap .ast-builder-grid-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 8px;
+  }
+
+  #ast-mobile-header .site-header-primary-section-left {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #ast-mobile-header .site-header-primary-section-right {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  #ast-mobile-header .custom-logo-link,
+  #ast-mobile-header .site-logo-img {
+    display: inline-flex;
+    max-width: 100%;
+  }
+
+  #ast-mobile-header .custom-logo {
+    width: 140px !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* El CTA sumaba el padding interno de Astra y el del enlace del tema hijo. */
+  #ast-mobile-header .ast-header-button-1 .ast-builder-button-wrap .ast-custom-button {
+    padding: 0 !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+
+  #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
+    padding: 7px 10px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+  }
+
+  #ast-mobile-header .menu-toggle {
+    padding: 6px 8px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  /* Flecha "volver arriba": tamaño táctil y posición segura. */
+  #ast-scroll-top {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    border-radius: 50%;
+    z-index: 999999;
+  }
+
+  #ast-scroll-top .ast-icon.icon-arrow svg {
+    width: 1.1em;
+  }
+
+  /* Mientras el aviso de cookies está abierto tapa la esquina inferior
+     derecha, así que no mostramos una flecha que no se puede pulsar. */
+  body:has(#cookiealert-notice:not(.cookiealert-hidden)) #ast-scroll-top {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #ast-mobile-header .custom-logo {
+    width: 118px !important;
+  }
+
+  #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
+    padding: 6px 8px !important;
+    font-size: 8px !important;
+  }
+
+  #ast-mobile-header .ast-header-button-1 .ast-builder-button-wrap .ast-custom-button {
+    font-size: 8px !important;
+  }
+}
+
+@media (max-width: 340px) {
+  #ast-mobile-header .custom-logo {
+    width: 100px !important;
+  }
+}

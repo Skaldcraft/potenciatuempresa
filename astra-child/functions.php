@@ -178,6 +178,9 @@ function potencia_cookiealert_banner_footer() {
     #cookiealert-root.cookiealert-layout-floating-card .cookiealert-notice-inner { padding: 22px; }
     #cookiealert-root.cookiealert-layout-floating-card.cookiealert-position-bottom-left .cookiealert-notice { left: 20px; }
     #cookiealert-root.cookiealert-layout-floating-card.cookiealert-position-bottom-right .cookiealert-notice { right: 20px; }
+    @media (max-width: 544px) {
+      #cookiealert-root.cookiealert-layout-floating-card .cookiealert-notice { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; }
+    }
 
     #cookiealert-root.cookiealert-layout-centered-modal .cookiealert-overlay { background-color: rgba(15, 23, 42, 0.55); animation: cookiealert-fade-in 0.2s ease-out; }
     #cookiealert-root.cookiealert-layout-centered-modal .cookiealert-notice { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 480px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); border-radius: 14px; border: 1px solid rgba(31, 41, 55, 0.15); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
@@ -789,3 +792,50 @@ function potencia_cookiealert_banner_footer() {
     <?php
 }
 add_action( 'wp_footer', 'potencia_cookiealert_banner_footer' );
+
+/**
+ * Mirror the desktop menu into Astra's mobile dropdown when the mobile
+ * header has no menu assigned. This keeps a single source of truth for
+ * navigation and makes the mobile hamburger usable.
+ */
+function potencia_sync_mobile_menu() {
+	?>
+	<script>
+	(function () {
+		function syncMobileMenu() {
+			var panel = document.querySelector( '#ast-mobile-header .ast-mobile-header-content' );
+			if ( ! panel || panel.querySelector( '.main-header-menu' ) ) {
+				return;
+			}
+
+			var source = document.querySelector( '#ast-desktop-header #ast-hf-menu-1' )
+				|| document.querySelector( '#ast-desktop-header .main-header-menu' );
+			if ( ! source ) {
+				return;
+			}
+
+			var list = source.cloneNode( true );
+			list.removeAttribute( 'id' );
+
+			var nodes = list.querySelectorAll( '[id]' );
+			for ( var i = 0; i < nodes.length; i++ ) {
+				nodes[ i ].removeAttribute( 'id' );
+			}
+
+			var wrap = document.createElement( 'div' );
+			wrap.className = 'ast-builder-menu ast-builder-menu-mobile ast-builder-layout-element site-header-focus-item';
+			wrap.innerHTML = '<div class="ast-main-header-bar-alignment"><div class="main-header-bar-navigation"><nav class="site-navigation" aria-label="Navegación del sitio principal"><div class="main-navigation"></div></nav></div></div>';
+			wrap.querySelector( '.main-navigation' ).appendChild( list );
+			panel.appendChild( wrap );
+		}
+
+		if ( document.readyState === 'loading' ) {
+			document.addEventListener( 'DOMContentLoaded', syncMobileMenu );
+		} else {
+			syncMobileMenu();
+		}
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'potencia_sync_mobile_menu', 99 );
