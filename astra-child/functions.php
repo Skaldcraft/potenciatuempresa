@@ -7,11 +7,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Enqueue child theme styles.
  */
 function potencia_astra_child_enqueue_styles() {
+	$style_file    = get_stylesheet_directory() . '/style.css';
+	$style_version = file_exists( $style_file )
+		? filemtime( $style_file )
+		: wp_get_theme()->get( 'Version' );
+
 	wp_enqueue_style(
 		'astra-child-style',
 		get_stylesheet_uri(),
 		array( 'astra-theme-css' ),
-		wp_get_theme()->get( 'Version' )
+		$style_version
 	);
 }
 add_action( 'wp_enqueue_scripts', 'potencia_astra_child_enqueue_styles', 20 );
