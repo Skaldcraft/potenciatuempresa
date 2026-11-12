@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.0.8
+Version: 1.0.9
 Text Domain: astra-child
 */
 
@@ -37,9 +37,9 @@ body .site-header .ast-header-button-1 .ast-custom-button-link {
   border-radius: 8px;
   background: #ffffff !important;
   color: #194a8a !important;
-  font-size: 12px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
   line-height: 1;
   text-transform: none;
   text-decoration: none !important;
@@ -72,10 +72,10 @@ body .site-header .ast-header-button-1 .ast-custom-button-link:visited {
 body .site-header .ast-header-button-1 .ast-custom-button-link:hover,
 body .site-header .ast-header-button-1 .ast-custom-button-link:focus,
 body .site-header .ast-header-button-1 .ast-custom-button-link:active {
-  background: #2235dd !important;
-  border-color: #2235dd;
+  background: #15182f !important;
+  border-color: #15182f;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(34, 53, 221, 0.35);
+  box-shadow: 0 4px 12px rgba(21, 24, 47, 0.35);
 }
 
 body .site-header .ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button,
@@ -86,7 +86,7 @@ body .site-header .ast-header-button-1 .ast-custom-button-link:active .ast-custo
 }
 
 body .site-header .ast-header-button-1 .ast-custom-button-link:focus-visible {
-  outline: 2px solid #2235dd;
+  outline: 2px solid #15182f;
   outline-offset: 2px;
 }
 
@@ -636,6 +636,12 @@ select option:hover,
   #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link:focus {
     background-color: rgba(255, 255, 255, 0.1) !important;
   }
+
+  /* El CTA usa el mismo tamaño de letra que los elementos del menú móvil. */
+  #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
+    font-size: 15px !important;
+    letter-spacing: normal;
+  }
 }
 
 @media (max-width: 544px) {
@@ -676,8 +682,8 @@ select option:hover,
 
   #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
     padding: 8px 12px !important;
-    font-size: 10px !important;
-    letter-spacing: 0.01em;
+    font-size: 13px !important;
+    letter-spacing: normal;
     line-height: 1;
   }
 
@@ -716,7 +722,7 @@ select option:hover,
 
   #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
     padding: 7px 10px !important;
-    font-size: 9px !important;
+    font-size: 12px !important;
   }
 }
 
