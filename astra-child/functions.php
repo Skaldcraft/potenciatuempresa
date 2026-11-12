@@ -844,3 +844,27 @@ function potencia_sync_mobile_menu() {
 	<?php
 }
 add_action( 'wp_footer', 'potencia_sync_mobile_menu', 99 );
+
+/**
+ * Purge LiteSpeed Cache when the child theme version changes.
+ *
+ * Theme files are deployed over FTP, so WordPress does not fire its regular
+ * update hooks and LiteSpeed would keep serving pages with the old markup.
+ * Bump the "Version" in style.css on each deploy to trigger a full purge on
+ * the first request that reaches PHP.
+ */
+function potencia_purge_cache_on_theme_update() {
+	if ( ! has_action( 'litespeed_purge_all' ) ) {
+		return;
+	}
+
+	$version = wp_get_theme()->get( 'Version' );
+
+	if ( ! $version || get_option( 'potencia_theme_cache_version' ) === $version ) {
+		return;
+	}
+
+	do_action( 'litespeed_purge_all' );
+	update_option( 'potencia_theme_cache_version', $version );
+}
+add_action( 'init', 'potencia_purge_cache_on_theme_update', 99 );
