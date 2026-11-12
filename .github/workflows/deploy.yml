@@ -4,10 +4,11 @@ on:
   push:
     branches:
       - master  # Se ejecuta cada vez que subas cambios a la rama master
+  workflow_dispatch:  # Permite lanzar el despliegue manualmente desde GitHub
 
 jobs:
   web-deploy:
-    name: $\text{Deploy}$
+    name: Deploy
     runs-on: ubuntu-latest
     steps:
     - name: 🚚 Get latest code
@@ -20,5 +21,23 @@ jobs:
         username: ${{ secrets.SFTP_USERNAME }}
         password: ${{ secrets.SFTP_PASSWORD }}
         # Cambia esta ruta por la ruta real de tu tema en el servidor
-        server-dir: /public_html/wp-content/themes/astra-child/ 
+        server-dir: /public_html/wp-content/themes/astra-child/
         local-dir: ./astra-child/
+
+    # El tema purga LiteSpeed cuando detecta una versión nueva en style.css.
+    # Esta petición ejecuta PHP y dispara esa purga (el parámetro evita la caché).
+    - name: 🧹 Purge LiteSpeed cache
+      env:
+        SITE_URL: https://potenciatuempresa.com
+      run: |
+        url="${SITE_URL}/?cache-purge=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+        for attempt in 1 2 3; do
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
+            -H "Cache-Control: no-cache" "$url") || code=000
+          echo "Intento ${attempt}: HTTP ${code}"
+          if [ "$code" = "200" ]; then
+            exit 0
+          fi
+          sleep 5
+        done
+        echo "::warning::No se pudo purgar la caché automáticamente. Purga LiteSpeed desde wp-admin o hPanel."
