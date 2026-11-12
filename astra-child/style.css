@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.0.5
+Version: 1.0.6
 Text Domain: astra-child
 */
 
@@ -23,55 +23,70 @@ Text Domain: astra-child
   display: none !important;
 }
 
-/* ── CTA "Diagnóstico personalizado" ─────────────────────────────────────────
-   Usar `body` como prefijo garantiza que estas reglas funcionan en todas las
-   páginas: Elementor, templates PHP, páginas estándar, sticky header, etc.
-   sin necesidad de enumerar clases de body de Astra.
-──────────────────────────────────────────────────────────────────────────── */
+/* ── CTA "Probar utilidad" ────────────────────────────────────────────────
+   Un único botón estándar: blanco, texto azul y sin el doble marco que
+   generaba el div interno de Astra. Usar `body` como prefijo garantiza que
+   las reglas funcionan en todas las páginas y en el header sticky.
+─────────────────────────────────────────────────────────────────────────── */
 body .site-header .ast-header-button-1 .ast-custom-button-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: auto !important;
-  min-width: 0 !important;
-  padding: 8px 12px;
-  border-radius: 999px;
+  padding: 10px 18px;
+  border: 1px solid rgba(25, 74, 138, 0.2);
+  border-radius: 8px;
   background: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 20px rgba(11, 27, 47, 0.25);
-  text-decoration: none !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   color: #194a8a !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   line-height: 1;
+  text-transform: none;
+  text-decoration: none !important;
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(11, 27, 47, 0.15);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* El div interno de Astra deja de dibujar su propio marco y fondo. */
 body .site-header .ast-header-button-1 .ast-custom-button-link .ast-custom-button {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  box-shadow: none;
+}
+
+body .site-header .ast-header-button-1 .ast-custom-button-link:visited {
+  background-color: #ffffff !important;
   color: #194a8a !important;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  line-height: 1;
 }
 
 body .site-header .ast-header-button-1 .ast-custom-button-link:hover,
 body .site-header .ast-header-button-1 .ast-custom-button-link:focus,
 body .site-header .ast-header-button-1 .ast-custom-button-link:active {
-  background: #194a8a !important;
+  background: #2235dd !important;
+  border-color: #2235dd;
   color: #ffffff !important;
-  box-shadow: 0 12px 24px rgba(11, 27, 47, 0.35);
-  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 53, 221, 0.35);
 }
 
 body .site-header .ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button,
 body .site-header .ast-header-button-1 .ast-custom-button-link:focus .ast-custom-button,
 body .site-header .ast-header-button-1 .ast-custom-button-link:active .ast-custom-button {
-  color: #ffffff !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+
+body .site-header .ast-header-button-1 .ast-custom-button-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* ── Menú de navegación siempre en blanco ────────────────────────────────────
@@ -651,18 +666,18 @@ select option:hover,
     height: auto !important;
   }
 
-  /* El CTA sumaba el padding interno de Astra y el del enlace del tema hijo. */
+  /* En móvil el CTA mantiene el mismo botón único, solo más compacto. */
   #ast-mobile-header .ast-header-button-1 .ast-builder-button-wrap .ast-custom-button {
     padding: 0 !important;
-    font-size: 9px !important;
-    line-height: 1.15 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
   }
 
   #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
-    padding: 7px 10px !important;
-    font-size: 9px !important;
-    letter-spacing: 0.03em;
-    line-height: 1.15;
+    padding: 8px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
 
   #ast-mobile-header .menu-toggle {
@@ -699,12 +714,8 @@ select option:hover,
   }
 
   #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
-    padding: 6px 8px !important;
-    font-size: 8px !important;
-  }
-
-  #ast-mobile-header .ast-header-button-1 .ast-builder-button-wrap .ast-custom-button {
-    font-size: 8px !important;
+    padding: 7px 10px !important;
+    font-size: 9px !important;
   }
 }
 
