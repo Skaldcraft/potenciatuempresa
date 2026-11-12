@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.0.4
+Version: 1.0.5
 Text Domain: astra-child
 */
 
@@ -587,6 +587,18 @@ select option:hover,
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Astra aplica fondo blanco al <ul> del menú móvil
+     (.ast-builder-menu-mobile .main-header-menu). Como el tema pinta los
+     enlaces de blanco, el texto quedaba invisible sobre ese fondo. */
+  #ast-mobile-header .ast-mobile-header-content .ast-builder-menu-mobile .main-navigation .main-header-menu,
+  #ast-mobile-header .ast-mobile-header-content .ast-builder-menu-mobile .main-navigation .main-header-menu .sub-menu {
+    background-color: transparent !important;
+  }
+
+  #ast-mobile-header .ast-mobile-header-content .main-header-menu .ast-menu-toggle {
+    color: #ffffff !important;
   }
 
   #ast-mobile-header .ast-mobile-header-content .main-header-menu .menu-link,
