@@ -120,6 +120,7 @@ function potencia_is_legal_page_context() {
 			'politica-cookies',
 			'cookies',
 			'terminos-y-condiciones',
+			'condiciones-de-contratacion',
 			'condiciones-generales',
 		)
 	);
