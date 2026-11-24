@@ -938,3 +938,54 @@ function potencia_redirect_legacy_herramientas() {
 	}
 }
 add_action( 'template_redirect', 'potencia_redirect_legacy_herramientas', 5 );
+
+/**
+ * Registra /herramientas/<slug>/ para las Entradas que son herramientas.
+ */
+function potencia_add_herramientas_rewrite_rules() {
+	$registry = potencia_herramientas_registry();
+
+	foreach ( $registry as $slug => $tool ) {
+		if ( empty( $tool['landing'] ) ) {
+			continue;
+		}
+
+		add_rewrite_rule(
+			'^herramientas/' . preg_quote( $slug, '/' ) . '/?$',
+			'index.php?name=' . $slug,
+			'top'
+		);
+	}
+}
+add_action( 'init', 'potencia_add_herramientas_rewrite_rules' );
+
+/**
+ * Volca las reglas una sola vez tras el despliegue.
+ */
+function potencia_flush_herramientas_rewrites() {
+	if ( get_option( 'potencia_herramientas_rewrites_flushed' ) ) {
+		return;
+	}
+
+	flush_rewrite_rules( false );
+	update_option( 'potencia_herramientas_rewrites_flushed', '1' );
+}
+add_action( 'init', 'potencia_flush_herramientas_rewrites', 20 );
+
+/**
+ * Canonical y enlaces internos: /herramientas/<slug>/ en lugar del permalink viejo.
+ */
+function potencia_herramientas_post_link( $permalink, $post, $leavename ) {
+	if ( $leavename || ! isset( $post->post_type, $post->post_name ) || 'post' !== $post->post_type ) {
+		return $permalink;
+	}
+
+	$registry = potencia_herramientas_registry();
+
+	if ( ! isset( $registry[ $post->post_name ] ) ) {
+		return $permalink;
+	}
+
+	return home_url( $registry[ $post->post_name ]['landing'] );
+}
+add_filter( 'post_link', 'potencia_herramientas_post_link', 10, 3 );
