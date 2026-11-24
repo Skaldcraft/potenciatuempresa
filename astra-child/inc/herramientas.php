@@ -18,6 +18,7 @@ return array(
 		'slug'      => 'happyschedule',
 		'estado'    => 'activa',
 		'landing'   => '/herramientas/happyschedule/',
+		'anchor'    => 'planes',
 		'app'       => 'https://happyschedule.potenciatuempresa.com/',
 		'login'     => 'https://happyschedule.potenciatuempresa.com/login',
 		'registro'  => 'https://happyschedule.potenciatuempresa.com/registro',

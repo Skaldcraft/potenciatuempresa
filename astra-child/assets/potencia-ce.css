@@ -11,6 +11,7 @@
   --ce-border: #E4E5F0;       /* measured: soft edge/shadow tone on lavender */
   --ce-photo: #5A5B6F;        /* measured: photo + tint, used as photo placeholder */
   --ce-overlay: rgba(20, 24, 60, 0.55);   /* approximation of the hero/CTA photo tint */
+  --ce-navy: #0b1b2f;         /* dark section used by tool landings */
   --ce-radius: 16px;
   --ce-radius-sm: 12px;
   --ce-shadow: 0 10px 30px rgba(5, 6, 15, 0.08);
@@ -426,3 +427,9 @@
 .ce-root.ce-root a.ce-link:is(:link, :visited, :hover, :focus, :active),
 .ce-root.ce-root .ce-check a:is(:link, :visited, :hover, :focus, :active) { color: var(--ce-indigo); }
 .ce-root.ce-root a:is(.ce-brand, .ce-nav-link, .ce-footer-link):is(:link, :visited, :hover, :focus, :active) { color: var(--ce-white); }
+
+/* ---- Navy section (tool landings) ---- */
+.ce-root .ce-section--navy { background: var(--ce-navy); }
+.ce-root.ce-root .ce-section--navy :is(h1, h2, h3, h4, p) { color: var(--ce-white); }
+.ce-root.ce-root .ce-section--navy a.ce-link { color: var(--ce-white); }
+.ce-root .ce-btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
