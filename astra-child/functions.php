@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_stylesheet_directory() . '/inc/herramientas.php';
+
 /**
  * Enqueue child theme styles.
  */
@@ -887,3 +889,52 @@ function potencia_purge_cache_on_theme_update() {
 	update_option( 'potencia_theme_cache_version', $version );
 }
 add_action( 'init', 'potencia_purge_cache_on_theme_update', 99 );
+
+/**
+ * Devuelve el registro unico de herramientas.
+ */
+function potencia_herramientas_registry() {
+	static $registry = null;
+
+	if ( null === $registry ) {
+		$file     = get_stylesheet_directory() . '/inc/herramientas.php';
+		$registry = file_exists( $file ) ? require $file : array();
+	}
+
+	return is_array( $registry ) ? $registry : array();
+}
+
+/**
+ * Redirige las URLs antiguas de landing a las nuevas rutas /herramientas/.
+ *
+ * Las redirecciones se definen en inc/herramientas.php. No crear una
+ * redireccion duplicada en el plugin SEO.
+ */
+function potencia_redirect_legacy_herramientas() {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+
+	$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	$path        = $request_uri ? wp_parse_url( $request_uri, PHP_URL_PATH ) : '';
+
+	if ( ! $path ) {
+		return;
+	}
+
+	$registry = potencia_herramientas_registry();
+
+	foreach ( $registry as $tool ) {
+		if ( empty( $tool['redirects'] ) || ! is_array( $tool['redirects'] ) ) {
+			continue;
+		}
+
+		foreach ( $tool['redirects'] as $from => $to ) {
+			if ( untrailingslashit( $path ) === untrailingslashit( $from ) ) {
+				wp_redirect( home_url( $to ), 301 );
+				exit;
+			}
+		}
+	}
+}
+add_action( 'template_redirect', 'potencia_redirect_legacy_herramientas', 5 );
