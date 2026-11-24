@@ -346,11 +346,6 @@ get_header();
   border-color: rgba(0,0,0,0.16);
   box-shadow: 0 12px 32px rgba(41,81,53,0.06);
 }
-}
-.rec-pack-mini:hover {
-  border-color: rgba(0,0,0,0.16);
-  box-shadow: 0 12px 32px rgba(41,81,53,0.06);
-}
 .rec-pack-mini h3 {
   font-size: 1.25rem;
   margin: 12px 0 10px;
@@ -464,47 +459,48 @@ get_header();
 <!-- ══════════════════════════════════════════════════════
      Tipos de recursos
 ════════════════════════════════════════════════════════ -->
-<section id="notion" class="rec-section" data-section-format="tipos">
+<section id="tipos-recursos" class="rec-section" data-section-format="tipos">
   <div class="rec-section-head">
     <p class="pg-label">Tipos de recursos</p>
     <h2>PDFs, Notion, Diseños y Packs de recursos</h2>
   </div>
 
-<!-- ══════════════════════════════════════════════════════
-     TARJETAS DE TIPOS DE MATERIAL
-════════════════════════════════════════════════════════ -->
-<section class="rec-overview" aria-label="Tipos de material">
-  <div class="rec-overview-grid">
+  <!-- ══════════════════════════════════════════════════════
+       TARJETAS DE TIPOS DE MATERIAL
+  ════════════════════════════════════════════════════════ -->
+  <section class="rec-overview" aria-label="Tipos de material">
+    <div class="rec-overview-grid">
 
-    <a class="rec-overview-card" href="#pdfs">
-      <span class="rec-badge" style="background:#aa4d3c;">PDF</span>
-      <h2>PDFs</h2>
-      <p>Guías, protocolos y documentos listos para descargar.</p>
-      <strong>3 recursos</strong>
-    </a>
+      <a class="rec-overview-card" href="#pdfs">
+        <span class="rec-badge" style="background:#aa4d3c;">PDF</span>
+        <h2>PDFs</h2>
+        <p>Guías, protocolos y documentos listos para descargar.</p>
+        <strong>3 recursos</strong>
+      </a>
 
-    <a class="rec-overview-card" href="#notion">
-      <span class="rec-badge" style="background:#31506e;">Notion</span>
-      <h2>Plantillas Notion</h2>
-      <p>Sistemas para organizar tareas, seguimiento e incidencias.</p>
-      <strong>3 recursos</strong>
-    </a>
+      <a class="rec-overview-card" href="#notion">
+        <span class="rec-badge" style="background:#31506e;">Notion</span>
+        <h2>Plantillas Notion</h2>
+        <p>Sistemas para organizar tareas, seguimiento e incidencias.</p>
+        <strong>3 recursos</strong>
+      </a>
 
-    <a class="rec-overview-card" href="#carteles">
-      <span class="rec-badge" style="background:#556d39;">Canva</span>
-      <h2>Carteles y diseños</h2>
-      <p>Material visual editable para clínica, recepción y pacientes.</p>
-      <strong>3 recursos</strong>
-    </a>
+      <a class="rec-overview-card" href="#carteles">
+        <span class="rec-badge" style="background:#556d39;">Canva</span>
+        <h2>Carteles y diseños</h2>
+        <p>Material visual editable para clínica, recepción y pacientes.</p>
+        <strong>3 recursos</strong>
+      </a>
 
-    <a class="rec-overview-card" href="#packs">
-      <span class="rec-badge" style="background:#9b6a18;">Pack</span>
-      <h2>Packs</h2>
-      <p>Colecciones de recursos agrupadas por objetivo.</p>
-      <strong>2 recursos</strong>
-    </a>
+      <a class="rec-overview-card" href="#packs">
+        <span class="rec-badge" style="background:#9b6a18;">Pack</span>
+        <h2>Packs</h2>
+        <p>Colecciones de recursos agrupadas por objetivo.</p>
+        <strong>2 recursos</strong>
+      </a>
 
-  </div>
+    </div>
+  </section>
 </section>
 
 <!-- ══════════════════════════════════════════════════════

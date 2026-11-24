@@ -75,6 +75,18 @@ function potencia_enqueue_downloads_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'potencia_enqueue_downloads_assets', 30 );
 
+add_action( 'wp_enqueue_scripts', function () {
+	$path = get_stylesheet_directory() . '/assets/potencia-ce.css';
+	wp_enqueue_style(
+	'potencia-ce',
+	get_stylesheet_directory_uri() . '/assets/potencia-ce.css',
+	array( 'astra-child-style' ),
+	file_exists( $path )
+		? filemtime( $path )
+		: wp_get_theme()->get( 'Version' )
+);
+}, 20 );
+
 /**
  * Optional: optimize post slugs by removing common stopwords.
  * Disabled by default.
@@ -110,22 +122,18 @@ function potencia_optimize_slug( $slug, $post_ID, $post_status, $post_type ) {
  * Determine if current request is a legal page where the highlighted CTA can be hidden.
  */
 function potencia_is_legal_page_context() {
-	return is_page(
-		array(
-			'aviso-legal',
-			'politica-privacida',
-			'politica-de-privacidad',
-			'politica-privacidad',
-			'politica-de-cookies',
-			'politica-cookies',
-			'cookies',
-			'terminos-y-condiciones',
-			'condiciones-de-contratacion',
-			'condiciones-generales',
-		)
-	);
-}
 
+	$legal_pages = array(
+		'aviso-legal',
+		'politica-de-privacidad',
+		'politica-de-cookies',
+		'terminos-y-condiciones',
+		'condiciones-de-contratacion',
+		'condiciones-generales',
+	);
+
+	return is_page( $legal_pages );
+}
 /**
  * Add body classes for contextual styling.
  * Keeps compatibility with any CSS you already use to hide the highlighted CTA.
@@ -299,7 +307,7 @@ function potencia_cookiealert_banner_footer() {
           'policy' => $translations[$lang]['policy'],
       ];
       ?>
-      var CONFIG = <?php echo json_encode( $config ); ?>;
+      var CONFIG = <?php echo wp_json_encode( $config ); ?>;
       var DEBUG = 0;
     
 
@@ -315,19 +323,15 @@ function potencia_cookiealert_banner_footer() {
       var uiVisible = false;
       var sessionLoaded = {};
 
-      function previewLanguage() {
-        return null;
-      }
+      var detectedLanguage =
+	CONFIG.texts.analyticsTitle === 'Analíticas'
+		? 'es'
+		: 'en';
 
-      function detectLanguage() {
-        return 'en';
-      }
-
-      var detectedLanguage = 'en';
       var consent = readConsent();
 
       function currentLanguage() {
-        return 'en';
+	return detectedLanguage;
       }
 
       function texts() {
@@ -800,16 +804,30 @@ function potencia_cookiealert_banner_footer() {
 add_action( 'wp_footer', 'potencia_cookiealert_banner_footer' );
 
 /**
- * Mirror the desktop menu into Astra's mobile dropdown when the mobile
- * header has no menu assigned. This keeps a single source of truth for
- * navigation and makes the mobile hamburger usable.
+ * Astra puede mostrar un encabezado móvil sin menú cuando
+ * no existe una asignación específica para móvil.
+ *
+ * Para mantener una única fuente de navegación se clona
+ * el menú principal del escritorio y se inserta en el panel móvil.
+ *
+ * Revisar tras actualizaciones importantes de Astra.
  */
 function potencia_sync_mobile_menu() {
 	?>
 	<script>
 	(function () {
 		function syncMobileMenu() {
-			var panel = document.querySelector( '#ast-mobile-header .ast-mobile-header-content' );
+
+	if ( window.potenciaMobileMenuSynced ) {
+		return;
+	}
+
+	window.potenciaMobileMenuSynced = true;
+
+	var panel = document.querySelector(
+		'#ast-mobile-header .ast-mobile-header-content'
+	);
+
 			if ( ! panel || panel.querySelector( '.main-header-menu' ) ) {
 				return;
 			}
