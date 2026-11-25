@@ -374,7 +374,7 @@ function potencia_cookiealert_banner_footer() {
         try { payload = encodeURIComponent(JSON.stringify(data)); } catch (e) { return; }
         var secure = '';
         try { if (window.location.protocol === 'https:') { secure = '; Secure'; } } catch (e) {}
-        var cookie = CONFIG.cookieName + '=' + payload + '; Max-Age=' + CONFIG.cookieMaxAge + '; Path=/; SameSite=Lax' + secure;
+        var cookie = CONFIG.cookieName + '=' + payload + '; Max-Age=' + CONFIG.cookieMaxAge + '; Path=/; Domain=.potenciatuempresa.com; SameSite=Lax' + secure;
         try { document.cookie = cookie; } catch (e) {}
         consent = data;
       }
