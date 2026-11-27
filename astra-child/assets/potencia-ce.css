@@ -1,4 +1,6 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.1
+   v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
+         + variante opt-in .ce-root--compact (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -15,6 +17,7 @@
   --ce-radius: 16px;
   --ce-radius-sm: 12px;
   --ce-shadow: 0 10px 30px rgba(5, 6, 15, 0.08);
+  --ce-outline: rgba(34, 53, 221, 0.28);  /* contorno fino de capturas de la app */
 }
 
 .ce-root {
@@ -388,6 +391,100 @@
 .ce-root :focus-visible { outline: 2px solid var(--ce-indigo); outline-offset: 2px; }
 .ce-root .ce-section--indigo :focus-visible, .ce-root .ce-footer :focus-visible, .ce-root .ce-header :focus-visible, .ce-root .ce-hero :focus-visible { outline-color: var(--ce-white); }
 
+/* ====================================================================
+   v2.1 — Componentes de landing de utilidad (HappySchedule como modelo)
+   ==================================================================== */
+
+/* Eyebrow en índigo (variante) */
+.ce-root .ce-label--indigo { color: var(--ce-indigo); font-weight: 700; }
+
+/* Cabeceras de sección más anchas / centradas / sin margen inferior */
+.ce-root .ce-head--wide { max-width: 900px; margin: 0 0 30px; }
+.ce-root .ce-head--center.ce-head--wide { margin: 0 auto 30px; text-align: center; }
+.ce-root .ce-head--center p { max-width: 760px; margin-left: auto; margin-right: auto; }
+.ce-root .ce-head--center .ce-lead { margin-bottom: 18px; }
+.ce-root .ce-head--flush { margin-bottom: 0; }
+
+/* Capturas de la aplicación: contorno fino (usar en <img> o en un .ce-photo) */
+.ce-root .ce-shot { border: 1px solid var(--ce-outline); border-radius: var(--ce-radius-sm); overflow: hidden; }
+.ce-root.ce-root img.ce-shot { display: block; width: 100%; height: auto; }
+.ce-root.ce-root .ce-card .ce-photo.ce-shot { margin-bottom: 32px; }
+
+/* Hero de utilidad: texto + foto 16:9 con tarjeta horizontal solapada */
+.ce-root .ce-section--hero { padding: clamp(28px, 3.5vw, 44px) 0 clamp(36px, 4vw, 52px); }
+.ce-root .ce-hero-split {
+  grid-template-columns: 1fr 1.1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(28px, 4.5vw, 56px);
+  row-gap: 0;
+  align-items: start;
+}
+.ce-root .ce-hero-split > .ce-label { grid-column: 1; grid-row: 1; margin-bottom: 12px; }
+.ce-root .ce-hero-split > .ce-hero-main { grid-column: 1; grid-row: 2; }
+.ce-root .ce-hero-split > .ce-hero-visual { grid-column: 2; grid-row: 2; }
+.ce-root .ce-hero-visual .ce-photo { aspect-ratio: 16 / 9; }
+.ce-root .ce-hero-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 22px;
+  align-items: center;
+  margin: -44px 20px 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  position: relative;
+  z-index: 2;
+}
+.ce-root.ce-root img.ce-logo-hs { display: block; width: 170px; max-width: 100%; height: auto; margin: 0 0 12px; }
+.ce-root .ce-hero-note { margin-top: 32px; max-width: 520px; }
+.ce-root .ce-btn-row.ce-btn-row--left { justify-content: flex-start; margin-top: 28px; }
+
+/* Pasos 2 x 2 con número grande */
+.ce-root .ce-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.ce-root .ce-step { flex-direction: row; align-items: center; gap: 24px; }
+.ce-root .ce-step h4 { margin-bottom: 6px; }
+.ce-root .ce-step-num {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--ce-canvas);
+  color: var(--ce-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", "DM Sans", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* "Para quién es": título a la izquierda, texto a la derecha con filete índigo */
+.ce-root .ce-about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ce-root .ce-about-text .ce-lead { font-size: clamp(18px, 1.5vw, 20px); margin-bottom: 18px; }
+@media (min-width: 769px) { .ce-root .ce-about-text { border-left: 3px solid var(--ce-indigo); padding-left: clamp(24px, 3vw, 40px); } }
+
+/* Bloque de cierre centrado (sección navy) */
+.ce-root .ce-cta { max-width: 820px; margin: 0 auto; }
+.ce-root .ce-mt-20 { margin-top: 20px; }
+.ce-root .ce-mt-28 { margin-top: 28px; }
+
+/* Variante compacta (opt-in): <div class="ce-root ce-root--compact"> */
+.ce-root.ce-root--compact .ce-section { padding: clamp(36px, 4vw, 52px) 0; }
+.ce-root.ce-root--compact .ce-section--hero { padding: clamp(28px, 3.5vw, 44px) 0 clamp(36px, 4vw, 52px); }
+.ce-root.ce-root--compact h2 { text-wrap: balance; }
+.ce-root.ce-root--compact :is(p, .ce-lead) { text-wrap: pretty; }
+.ce-root.ce-root--compact.ce-root h1 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.12; }
+.ce-root.ce-root--compact.ce-root h2 { font-size: clamp(24px, 2.5vw, 32px); line-height: 1.2; }
+.ce-root.ce-root--compact h1 + .ce-lead { margin-top: 20px; }
+.ce-root.ce-root--compact h2 + p, .ce-root.ce-root--compact h2 + .ce-lead { margin-top: 22px; }
+.ce-root.ce-root--compact .ce-label { margin-bottom: 12px; }
+.ce-root.ce-root--compact .ce-card { padding: clamp(24px, 2.6vw, 34px); }
+.ce-root.ce-root--compact .ce-card :is(h3, h4) { margin-bottom: 12px; }
+.ce-root.ce-root--compact .ce-hero-card { padding: clamp(20px, 2.2vw, 28px); }
+.ce-root.ce-root--compact .ce-btn-row { margin-top: 28px; }
+.ce-root.ce-root--compact .ce-btn-row.ce-btn-row--left { margin-top: 28px; }
+.ce-root.ce-root--compact .ce-cta h2 + p { margin-top: 22px; line-height: 1.7; }
+.ce-root.ce-root--compact .ce-cta .ce-btn-row { margin-top: 36px; }
+
 /* Motion */
 .ce-root .ce-animate { opacity: 0; transform: translateY(18px); animation: ce-fade-up 550ms ease-out forwards; }
 @keyframes ce-fade-up { to { opacity: 1; transform: translateY(0); } }
@@ -411,6 +508,28 @@
   .ce-root .ce-toolbar { flex-direction: column; align-items: stretch; }
   .ce-root .ce-search { max-width: none; }
   .ce-root .ce-nav-link { display: none; }
+}
+
+/* v2.1 — responsive de los componentes anteriores (va después del bloque Responsive) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ce-root .ce-grid-3--keep { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+}
+@media (max-width: 1024px) {
+  .ce-root .ce-hero-split { grid-template-rows: auto; }
+  .ce-root .ce-hero-split > .ce-label, .ce-root .ce-hero-split > .ce-hero-main, .ce-root .ce-hero-split > .ce-hero-visual { grid-column: auto; grid-row: auto; }
+  .ce-root .ce-hero-split > .ce-hero-main { margin-bottom: 32px; }
+}
+@media (max-width: 768px) {
+  .ce-root .ce-about { grid-template-columns: 1fr; }
+  .ce-root .ce-section--hero { padding: 24px 0 32px; }
+  .ce-root .ce-head--wide, .ce-root .ce-head--center.ce-head--wide { margin-bottom: 24px; }
+  .ce-root .ce-hero-card { grid-template-columns: 1fr; margin: -36px 12px 0; }
+  .ce-root .ce-steps { grid-template-columns: 1fr; gap: 16px; }
+  .ce-root .ce-step { gap: 18px; }
+  .ce-root .ce-step-num { width: 60px; height: 60px; font-size: 28px; }
+  .ce-root .ce-br-d { display: none; }
+  .ce-root.ce-root--compact .ce-section { padding: 32px 0; }
+  .ce-root.ce-root--compact .ce-section--hero { padding: 24px 0 32px; }
 }
 
 /* ---- WordPress / Astra guards ----
