@@ -88,6 +88,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		: wp_get_theme()->get( 'Version' )
 );
 }, 20 );
+add_action( 'wp_enqueue_scripts', function () {
+	$js = get_stylesheet_directory() . '/assets/potencia-ce.js';
+	wp_enqueue_script( 'potencia-ce', get_stylesheet_directory_uri() . '/assets/potencia-ce.js', array(), file_exists( $js ) ? filemtime( $js ) : null, true );
+}, 20 );
 
 /**
  * Optional: optimize post slugs by removing common stopwords.
