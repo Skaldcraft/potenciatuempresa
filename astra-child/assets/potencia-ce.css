@@ -4,6 +4,7 @@
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
    v2.3: página de skills: hero sobre la niebla de la fotografía, tarjetas a dos columnas (texto + acción) y fondo canvas para las secciones del catálogo.
    v2.4: skills: hueco para el menú fijo, bloque de cabecera desplazado hacia el centro de la foto, aviso de salud como entradilla, chips con más contorno y botón de skill invertido.
+   v2.5: skills: el recorte horizontal del hero pasa al body (antes la caja de Elementor cortaba foto y texto en pantallas anchas) y el resto de secciones recibe aire lateral.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -30,7 +31,17 @@
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip; /* el hero a sangre (100vw) no debe crear scroll horizontal */
+}
+
+/* El hero va a sangre. El recorte horizontal se hace en el body: si se hiciera
+   en .ce-root (la caja de Elementor), la foto y el texto quedarían cortados en
+   pantallas anchas. */
+body:has(.ce-skills-hero) {
+  overflow-x: hidden;
+}
+
+.ce-root:has(.ce-skills-hero) {
+  overflow-x: visible;
 }
 
 .ce-root * { box-sizing: border-box; }
@@ -75,7 +86,7 @@
   margin-left: calc(50% - 50vw);
   /* El menú del sitio es fijo (89 px): se reserva su altura más un respiro
      para que no tape la foto. */
-  margin-top: 104px;
+  margin-top: 100px;
   min-height: clamp(340px, 32vw, 440px);
   overflow: hidden;
 }
@@ -120,6 +131,12 @@
 .ce-root.ce-root .ce-skills-hero .ce-head {
   max-width: min(620px, 52vw);
   margin: 0;
+}
+
+/* Resto de secciones: aire lateral para que textos y tarjetas no toquen el
+   borde de la caja de Elementor. */
+.ce-root:has(.ce-skills-hero) > .ce-section:not(.ce-skills-hero) > .ce-container {
+  padding-inline: clamp(20px, 4vw, 40px);
 }
 
 .ce-root.ce-root--compact .ce-section.ce-skills-hero {
