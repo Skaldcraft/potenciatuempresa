@@ -2,6 +2,7 @@
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
+   v2.3: página de skills: hero sobre la niebla de la fotografía, tarjetas a dos columnas (texto + acción) y fondo canvas para las secciones del catálogo.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -28,6 +29,7 @@
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* el hero a sangre (100vw) no debe crear scroll horizontal */
 }
 
 .ce-root * { box-sizing: border-box; }
@@ -61,35 +63,154 @@
 }
 /* ===== Skills catalog ===== */
 
-.ce-root .ce-skills-list {
-  display: grid;
-  gap: 20px;
+/* Cabecera: la fotografía tiene la niebla a la izquierda, así que la copia se
+   queda en esa zona con un margen cómodo y el lado derecho de la imagen respira.
+   Se dobla .ce-root para imponerse al <style> que la página lleva en Elementor. */
+.ce-root.ce-root .ce-skills-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: clamp(340px, 32vw, 440px);
+  overflow: hidden;
 }
 
-.ce-root .ce-skill-category {
-  margin-bottom: 70px;
+.ce-root.ce-root .ce-skills-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 40%;
 }
 
-.ce-root .ce-skill-category > .ce-label {
-  display: inline-block;
+.ce-root.ce-root .ce-skills-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.92) 30%,
+    rgba(255, 255, 255, 0.78) 48%,
+    rgba(255, 255, 255, 0.28) 63%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+.ce-root.ce-root .ce-skills-hero .ce-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+}
+
+.ce-root.ce-root .ce-skills-hero .ce-head {
+  max-width: min(620px, 52vw);
+  margin: 0;
+}
+
+.ce-root.ce-root--compact .ce-section.ce-skills-hero {
+  padding: 48px 0 56px;
+}
+
+@media (min-width: 1025px) {
+  .ce-root.ce-root--compact .ce-section.ce-skills-hero {
+    padding: 190px 0 90px;
+  }
+}
+
+/* Aviso informativo (p. ej. límites de las skills en el ámbito sanitario) */
+.ce-root .ce-notice {
+  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 2.8vw, 32px);
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius);
+  background: var(--ce-canvas);
+}
+
+.ce-root .ce-notice p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ce-body);
+}
+
+.ce-root .ce-notice strong {
+  color: var(--ce-ink);
+}
+
+/* Navegación por tipo de skill */
+.ce-root .ce-skills-nav {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.ce-root .ce-skills-nav > .ce-label {
+  display: block;
   margin-bottom: 14px;
 }
 
-/* Tarjeta */
-
-.ce-root .ce-skill {
+/* Lista y categorías */
+.ce-root .ce-skills-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 40px;
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.ce-root .ce-skill-category {
+  margin-bottom: clamp(44px, 6vw, 64px);
+}
+
+.ce-root .ce-skill-category:last-child {
+  margin-bottom: 0;
+}
+
+.ce-root .ce-skill-category > .ce-label {
+  display: block;
+  margin-bottom: 18px;
+}
+
+/* Tarjeta: columna ancha con el texto y columna estrecha con la acción.
+   .ce-card fija display:flex más abajo; por eso hace falta .ce-card.ce-skill. */
+.ce-root .ce-card.ce-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 230px);
+  grid-template-areas:
+    "main foot"
+    "list foot";
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 0;
   align-items: center;
+  padding: clamp(26px, 3vw, 38px);
 }
 
 .ce-root .ce-skill-main {
+  grid-area: main;
   min-width: 0;
+}
+
+.ce-root .ce-skill-main > h3 {
+  margin-bottom: 10px;
+}
+
+.ce-root .ce-skill > .ce-list {
+  grid-area: list;
+  margin-top: 18px;
 }
 
 .ce-root .ce-skill-main .ce-list {
   margin-top: 18px;
+}
+
+.ce-root .ce-skill .ce-list li:last-child {
+  margin-bottom: 0;
+}
+
+.ce-root .ce-card.ce-skill .ce-small {
+  font-size: 16px;
 }
 
 .ce-root .ce-skill-who {
@@ -97,28 +218,97 @@
 }
 
 .ce-root .ce-skill-foot {
+  grid-area: foot;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 14px;
+  padding-left: clamp(20px, 2.6vw, 32px);
+  border-left: 1px solid var(--ce-border);
 }
 
-.ce-root .ce-skill-price {
+.ce-root .ce-skill-foot .ce-btn {
+  width: 100%;
+}
+
+.ce-root .ce-skill-foot .ce-skill-price {
+  align-self: center;
   margin: 0;
 }
 
-@media (max-width: 768px) {
+/* Ritmo vertical de la página */
+.ce-root .ce-subhead {
+  margin: clamp(36px, 4.5vw, 56px) 0 clamp(20px, 2.6vw, 28px);
+}
 
-  .ce-root .ce-skill {
+.ce-root .ce-closing {
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
+
+.ce-root .ce-about {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+/* El catálogo y el FAQ se separan del resto con el lienzo lavanda. Se limita
+   a las secciones que contienen esos componentes para no tocar otras páginas. */
+.ce-root .ce-section--canvas:has(.ce-skills-list),
+.ce-root .ce-section--canvas:has(.ce-faq) {
+  background: var(--ce-canvas);
+}
+
+@media (max-width: 768px) {
+  .ce-root.ce-root .ce-skills-hero {
+    min-height: 0;
+  }
+
+  .ce-root.ce-root .ce-skills-hero-bg {
+    object-position: 70% 35%;
+  }
+
+  .ce-root.ce-root .ce-skills-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.86) 62%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+  }
+
+  .ce-root.ce-root .ce-skills-hero .ce-head {
+    max-width: 100%;
+  }
+
+  .ce-root.ce-root .ce-skills-hero .ce-container {
+    padding-left: clamp(18px, 5vw, 28px);
+    padding-right: clamp(18px, 5vw, 28px);
+  }
+
+  .ce-root .ce-card.ce-skill {
     grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-areas:
+      "main"
+      "list"
+      "foot";
   }
 
   .ce-root .ce-skill-foot {
     align-items: flex-start;
+    margin-top: 22px;
+    padding-top: 20px;
+    padding-left: 0;
+    border-top: 1px solid var(--ce-border);
+    border-left: 0;
   }
 
+  .ce-root .ce-skill-foot .ce-btn {
+    width: auto;
+  }
+
+  .ce-root .ce-skill-foot .ce-skill-price {
+    align-self: flex-start;
+  }
 }
 
 /* Buttons */
