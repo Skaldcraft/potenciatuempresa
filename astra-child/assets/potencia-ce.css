@@ -73,8 +73,9 @@
   align-items: center;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  /* El menú del sitio es fijo: se reserva su altura para que no tape la foto */
-  margin-top: 90px;
+  /* El menú del sitio es fijo (89 px): se reserva su altura más un respiro
+     para que no tape la foto. */
+  margin-top: 104px;
   min-height: clamp(340px, 32vw, 440px);
   overflow: hidden;
 }
@@ -306,7 +307,7 @@
 @media (max-width: 768px) {
   .ce-root.ce-root .ce-skills-hero {
     min-height: 0;
-    margin-top: 70px;
+    margin-top: 78px;
   }
 
   .ce-root.ce-root .ce-skills-hero-bg {
