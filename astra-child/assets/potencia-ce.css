@@ -75,11 +75,28 @@
   margin-bottom: 14px;
 }
 
-.ce-root .ce-skill-price {
+/* Tarjeta */
+
+.ce-root .ce-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 40px;
+  align-items: center;
+}
+
+.ce-root .ce-skill-main {
+  min-width: 0;
+}
+
+.ce-root .ce-skill-main .ce-list {
+  margin-top: 18px;
+}
+
+.ce-root .ce-skill-who {
   margin-top: 12px;
 }
 
-.ce-skill-foot {
+.ce-root .ce-skill-foot {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -87,20 +104,22 @@
   gap: 14px;
 }
 
-.ce-root .ce-skills-intro {
-  padding-bottom: 70px;
+.ce-root .ce-skill-price {
+  margin: 0;
 }
 
-/* Containers */
-.ce-root .ce-container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-.ce-root .ce-content { max-width: 640px; }
+@media (max-width: 768px) {
 
-/* Sections: white / lavender / fade / indigo */
-.ce-root .ce-section { padding: clamp(56px, 8vw, 112px) 0; background: var(--ce-white); }
-.ce-root .ce-section--canvas { background: var(--ce-canvas); }
-.ce-root .ce-section--fade { background: linear-gradient(90deg, var(--ce-canvas) 0%, var(--ce-white) 70%); }
-.ce-root .ce-section--indigo { background: var(--ce-indigo); }
-.ce-root.ce-root .ce-text-light { color: var(--ce-white); }
+  .ce-root .ce-skill {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ce-root .ce-skill-foot {
+    align-items: flex-start;
+  }
+
+}
 
 /* Buttons */
 .ce-root .ce-btn {
