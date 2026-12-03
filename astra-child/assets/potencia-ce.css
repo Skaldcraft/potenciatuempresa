@@ -8,6 +8,7 @@
    v2.6: "Para quién es" y citas: el filete índigo se sustituye por un punto discreto alineado con la primera línea.
    v2.7: páginas de skill: aire lateral y contenedores centrados; enlaces de contacto del cierre.
    v2.8: hero de skills: foto justo bajo el menú fijo y bloque de texto desplazado a la derecha; aviso más pequeño; skill individual con más aire lateral.
+   v2.9: bloque "En Potencia tu empresa": un solo párrafo centrado con realce suave del encabezado.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -955,3 +956,40 @@ body:has(.ce-skills-hero) {
 .ce-root.ce-root .ce-section--navy :is(h1, h2, h3, h4, p) { color: var(--ce-white); }
 .ce-root.ce-root .ce-section--navy a.ce-link { color: var(--ce-white); }
 .ce-root .ce-btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+
+/* "En Potencia tu empresa" (solo catálogo de skills): una sola línea de
+   lectura, centrada, con el encabezado integrado y un realce de rotulador
+   muy suave. */
+.ce-root:has(.ce-skills-hero) .ce-about {
+  display: block;
+  max-width: 820px;
+  margin: clamp(36px, 5vw, 64px) auto 0;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.ce-root:has(.ce-skills-hero) .ce-about > div {
+  display: contents;
+}
+
+.ce-root:has(.ce-skills-hero) .ce-about h3,
+.ce-root:has(.ce-skills-hero) .ce-about p {
+  display: inline;
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 20px);
+}
+
+.ce-root:has(.ce-skills-hero) .ce-about h3 {
+  color: var(--ce-ink);
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 62%, rgba(34, 53, 221, 0.12) 62%);
+}
+
+.ce-root:has(.ce-skills-hero) .ce-about h3::after,
+.ce-root:has(.ce-skills-hero) .ce-about p + p::before {
+  content: " ";
+}
+
+.ce-root:has(.ce-skills-hero) .ce-about-text::before {
+  content: none;
+}
