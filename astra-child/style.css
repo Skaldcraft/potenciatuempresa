@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.14
+Version: 1.1.15
 Text Domain: astra-child
 */
 
@@ -564,7 +564,10 @@ select option:hover,
   html,
   body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: hidden; /* respaldo */
+    /* clip evita el scroll horizontal sin crear un contenedor que anule
+       el menú sticky. */
+    overflow-x: clip;
   }
 
   .elementor .e-con,
@@ -650,6 +653,18 @@ select option:hover,
   #ast-mobile-header .ast-header-button-1 .ast-custom-button-link {
     font-size: 15px !important;
     letter-spacing: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Menú móvil fijo al hacer scroll, como en escritorio. `sticky` mantiene su
+     altura en el flujo normal, así que no tapa el contenido de la página.
+     La segunda regla gana a la cabecera transparente de Astra en la home. */
+  #masthead,
+  body.ast-theme-transparent-header #masthead {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
   }
 }
 

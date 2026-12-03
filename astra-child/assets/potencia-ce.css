@@ -10,6 +10,7 @@
    v2.8: hero de skills: foto justo bajo el menú fijo y bloque de texto desplazado a la derecha; aviso más pequeño; skill individual con más aire lateral.
    v2.9: bloque "En Potencia tu empresa": un solo párrafo centrado con realce suave del encabezado.
    v2.10: móvil: el hero de skills se pega al menú (el menú ya ocupa su altura en el flujo).
+   v2.11: móvil: recorte horizontal con clip para que el menú sticky funcione.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -42,7 +43,10 @@
    en .ce-root (la caja de Elementor), la foto y el texto quedarían cortados en
    pantallas anchas. */
 body:has(.ce-skills-hero) {
-  overflow-x: hidden;
+  overflow-x: hidden; /* respaldo para navegadores antiguos */
+  /* clip recorta igual pero no crea un contenedor de scroll, que rompería
+     el menú sticky de móvil. */
+  overflow-x: clip;
 }
 
 .ce-root:has(.ce-skills-hero) {
