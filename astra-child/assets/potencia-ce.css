@@ -11,6 +11,7 @@
    v2.9: bloque "En Potencia tu empresa": un solo párrafo centrado con realce suave del encabezado.
    v2.10: móvil: el hero de skills se pega al menú (el menú ya ocupa su altura en el flujo).
    v2.11: móvil: recorte horizontal con clip para que el menú sticky funcione.
+   v2.12: skills: márgenes laterales algo mayores (catálogo y skill individual, sin tocar el hero), frase de cierre de "Cómo funciona" centrada y acordeón FAQ restaurado.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -147,13 +148,13 @@ body:has(.ce-skills-hero) {
    su padding izquierdo. */
 .ce-root:has(.ce-skills-hero) > .ce-section:not(.ce-skills-hero) > .ce-container,
 .ce-root.ce-root--compact > .ce-section:not(.ce-skills-hero) > .ce-container {
-  padding-inline: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(24px, 6vw, 88px);
   margin-inline: auto;
 }
 
 /* Página de skill individual: un poco más de aire lateral que el catálogo. */
-.ce-root.ce-root--compact:not(:has(.ce-skills-hero)) > .ce-section > .ce-container {
-  padding-inline: clamp(24px, 5vw, 56px);
+.ce-root.ce-root--compact:not(:has(.ce-skills-hero)) > .ce-section:not(.ce-section--hero) > .ce-container {
+  padding-inline: clamp(24px, 7vw, 104px);
 }
 
 .ce-root.ce-root--compact .ce-section.ce-skills-hero {
@@ -881,13 +882,6 @@ body:has(.ce-skills-hero) {
 .ce-root .ce-faq details[open] summary::after { content: "−"; }
 .ce-root .ce-faq details > :not(summary) { margin: 0 0 14px; }
 .ce-root .ce-faq details > :last-child { margin-bottom: 22px; }
-.ce-faq details {
-  padding-bottom: 18px;
-}
-.ce-faq details:not(:last-child) {
-  border-bottom: 1px solid rgba(0,0,0,.08);
-  margin-bottom: 18px;
-}
 
 /* Cita con punto índigo discreto: ver el bloque compartido de "Para quién es". */
 
@@ -1000,3 +994,25 @@ body:has(.ce-skills-hero) {
 .ce-root:has(.ce-skills-hero) .ce-about-text::before {
   content: none;
 }
+
+/* v2.12 — Frase tras los pasos de "Cómo funciona" (catálogo de skills):
+   centrada, con ancho de lectura y aire arriba. Cubre tanto el párrafo suelto
+   como el que va dentro de .ce-closing. */
+.ce-root:has(.ce-skills-hero) .ce-steps + p,
+.ce-root:has(.ce-skills-hero) .ce-closing,
+.ce-root:has(.ce-skills-hero) .ce-closing p {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ce-root:has(.ce-skills-hero) .ce-steps + p,
+.ce-root:has(.ce-skills-hero) .ce-closing {
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
+
+/* v2.12 — Acordeón: cada pregunta es una tarjeta; el desplegable no hereda
+   estilos de Astra/Elementor para details y summary. */
+.ce-root .ce-faq details > summary { list-style: none; }
+.ce-root .ce-faq details > summary::marker { content: ""; }
+.ce-root .ce-faq details:last-child { margin-bottom: 0; }
