@@ -7,6 +7,7 @@
    v2.5: skills: el recorte horizontal del hero pasa al body (antes la caja de Elementor cortaba foto y texto en pantallas anchas) y el resto de secciones recibe aire lateral.
    v2.6: "Para quién es" y citas: el filete índigo se sustituye por un punto discreto alineado con la primera línea.
    v2.7: páginas de skill: aire lateral y contenedores centrados; enlaces de contacto del cierre.
+   v2.8: hero de skills: foto justo bajo el menú fijo y bloque de texto desplazado a la derecha; aviso más pequeño; skill individual con más aire lateral.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -86,9 +87,9 @@ body:has(.ce-skills-hero) {
   align-items: center;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  /* El menú del sitio es fijo (89 px): se reserva su altura más un respiro
-     para que no tape la foto. */
-  margin-top: 100px;
+  /* El menú del sitio es fijo y mide 89 px. El contenedor de Elementor añade
+     10 px arriba, así que con 79 px la foto arranca exactamente bajo el menú. */
+  margin-top: 79px;
   min-height: clamp(340px, 32vw, 440px);
   overflow: hidden;
 }
@@ -126,7 +127,7 @@ body:has(.ce-skills-hero) {
   /* En pantallas anchas el bloque se desplaza a la derecha hasta que su borde
      derecho cae cerca de la mitad de la foto; en pantallas pequeñas manda el
      margen mínimo. */
-  padding-left: max(clamp(24px, 6vw, 96px), calc(50vw - 620px));
+  padding-left: max(clamp(32px, 8vw, 110px), calc(50vw - 560px));
   padding-right: clamp(20px, 4vw, 64px);
 }
 
@@ -136,11 +137,17 @@ body:has(.ce-skills-hero) {
 }
 
 /* Resto de secciones: aire lateral para que textos y tarjetas no toquen el
-   borde de la caja de Elementor. */
+   borde de la caja de Elementor. El hero queda fuera para que no se sobrescriba
+   su padding izquierdo. */
 .ce-root:has(.ce-skills-hero) > .ce-section:not(.ce-skills-hero) > .ce-container,
-.ce-root.ce-root--compact > .ce-section > .ce-container {
+.ce-root.ce-root--compact > .ce-section:not(.ce-skills-hero) > .ce-container {
   padding-inline: clamp(20px, 4vw, 40px);
   margin-inline: auto;
+}
+
+/* Página de skill individual: un poco más de aire lateral que el catálogo. */
+.ce-root.ce-root--compact:not(:has(.ce-skills-hero)) > .ce-section > .ce-container {
+  padding-inline: clamp(24px, 5vw, 56px);
 }
 
 .ce-root.ce-root--compact .ce-section.ce-skills-hero {
@@ -183,7 +190,7 @@ body:has(.ce-skills-hero) {
 }
 
 .ce-root .ce-skills-intro .ce-notice p {
-  font-size: clamp(18px, 1.6vw, 22px);
+  font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.6;
 }
 
