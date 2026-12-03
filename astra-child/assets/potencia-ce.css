@@ -9,6 +9,7 @@
    v2.7: páginas de skill: aire lateral y contenedores centrados; enlaces de contacto del cierre.
    v2.8: hero de skills: foto justo bajo el menú fijo y bloque de texto desplazado a la derecha; aviso más pequeño; skill individual con más aire lateral.
    v2.9: bloque "En Potencia tu empresa": un solo párrafo centrado con realce suave del encabezado.
+   v2.10: móvil: el hero de skills se pega al menú (el menú ya ocupa su altura en el flujo).
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -336,7 +337,9 @@ body:has(.ce-skills-hero) {
 @media (max-width: 768px) {
   .ce-root.ce-root .ce-skills-hero {
     min-height: 0;
-    margin-top: 78px;
+    /* El menú móvil ya ocupa su altura en el flujo: no hay que reservarla
+       otra vez, o aparecería un hueco de ~88 px antes de la foto. */
+    margin-top: 0;
   }
 
   .ce-root.ce-root .ce-skills-hero-bg {
