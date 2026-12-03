@@ -1016,3 +1016,6 @@ body:has(.ce-skills-hero) {
 .ce-root .ce-faq details > summary { list-style: none; }
 .ce-root .ce-faq details > summary::marker { content: ""; }
 .ce-root .ce-faq details:last-child { margin-bottom: 0; }
+
+/* v2.12 — Aviso de salud: separación entre sus dos párrafos. */
+.ce-root .ce-skills-intro .ce-notice p + p { margin-top: 16px; }
