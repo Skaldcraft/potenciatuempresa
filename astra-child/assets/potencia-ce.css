@@ -5,6 +5,7 @@
    v2.3: página de skills: hero sobre la niebla de la fotografía, tarjetas a dos columnas (texto + acción) y fondo canvas para las secciones del catálogo.
    v2.4: skills: hueco para el menú fijo, bloque de cabecera desplazado hacia el centro de la foto, aviso de salud como entradilla, chips con más contorno y botón de skill invertido.
    v2.5: skills: el recorte horizontal del hero pasa al body (antes la caja de Elementor cortaba foto y texto en pantallas anchas) y el resto de secciones recibe aire lateral.
+   v2.6: "Para quién es" y citas: el filete índigo se sustituye por un punto discreto alineado con la primera línea.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
 
@@ -762,21 +763,18 @@ body:has(.ce-skills-hero) {
   line-height: 1;
 }
 
-/* Punto índigo discreto */
+/* "Para quién es": título a la izquierda, texto a la derecha con punto índigo discreto */
 .ce-root .ce-about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .ce-root .ce-about-text .ce-lead { font-size: clamp(18px, 1.5vw, 20px); margin-bottom: 18px; }
-@media (min-width: 769px) { .ce-root .ce-about-text { padding-left: clamp(24px, 3vw, 40px); } }
-
-/* A. Punto índigo discreto */
 .ce-root .ce-about-text,
-.ce-root .ce-quote { padding-left: 16px; margin: 0; }
-
+.ce-root .ce-quote {
+  position: relative;
+  border: 0;
+}
 @media (min-width: 769px) {
   .ce-root .ce-about-text { padding-left: clamp(24px, 3vw, 40px); }
 }
-
 .ce-root .ce-quote { padding-left: 22px; margin: 0; }
-
 .ce-root .ce-about-text::before,
 .ce-root .ce-quote::before {
   content: "";
@@ -835,8 +833,7 @@ body:has(.ce-skills-hero) {
   margin-bottom: 18px;
 }
 
-/* Cita con filete índigo */
-.ce-root .ce-quote { border-top: 3px solid var(--ce-indigo); padding-left: 16px; margin: 0; }
+/* Cita con punto índigo discreto: ver el bloque compartido de "Para quién es". */
 
 /* Lista con marca: <ul class="ce-list ce-list--check"> (✓) o "ce-list ce-list--check ce-list--no" (–) */
 .ce-root .ce-list--check li { position: relative; padding-left: 24px; }
