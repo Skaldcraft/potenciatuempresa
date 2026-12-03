@@ -881,7 +881,8 @@ body:has(.ce-skills-hero) {
 .ce-root .ce-faq summary::after { content: "+"; flex: none; font-size: 24px; line-height: 1; font-weight: 600; color: var(--ce-indigo); }
 .ce-root .ce-faq details[open] summary::after { content: "−"; }
 .ce-root .ce-faq details > :not(summary) { margin: 0 0 14px; }
-.ce-root .ce-faq details > :last-child { margin-bottom: 22px; }
+.ce-root .ce-faq details > :last-child { margin-bottom: 0; }
+.ce-root .ce-faq details[open] { padding-bottom: 28px; }
 
 /* Cita con punto índigo discreto: ver el bloque compartido de "Para quién es". */
 
