@@ -133,7 +133,7 @@ body:has(.ce-skills-hero) {
   /* En pantallas anchas el bloque se desplaza a la derecha hasta que su borde
      derecho cae cerca de la mitad de la foto; en pantallas pequeñas manda el
      margen mínimo. */
-  padding-left: max(clamp(36px, 9vw, 120px), calc(50vw - 500px));
+  padding-left: max(clamp(36px, 9vw, 120px), calc(50vw - 560px));
   padding-right: clamp(20px, 4vw, 64px);
 }
 
