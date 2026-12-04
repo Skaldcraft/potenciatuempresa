@@ -154,23 +154,204 @@ function potencia_add_body_flags( $classes ) {
 add_filter( 'body_class', 'potencia_add_body_flags' );
 
 /**
+ * Google Analytics 4 measurement ID.
+ */
+if ( ! defined( 'POTENCIA_GA4_ID' ) ) {
+	define( 'POTENCIA_GA4_ID', 'G-827BG0HQ7Z' );
+}
+
+/**
+ * Add the Google Search Console verification meta tag.
+ *
+ * The same token is already published as a DNS TXT record. Keep the HTML
+ * tag as an additional verification method for the property.
+ */
+function potencia_google_site_verification() {
+	$token = 'zHIRZxGPstl8xL0dESJ_Z5J2fSFXWYCXAvfKulQTZgk';
+	echo '<meta name="google-site-verification" content="' . esc_attr( $token ) . '" />' . "\n";
+}
+add_action( 'wp_head', 'potencia_google_site_verification', 1 );
+
+/**
+ * Avoid a trailing separator when WordPress has no site name configured.
+ *
+ * Once the site name is set in Settings > General this filter stops
+ * changing the title.
+ */
+function potencia_fix_empty_site_name_title( $title ) {
+	if ( '' !== trim( (string) get_bloginfo( 'name' ) ) ) {
+		return $title;
+	}
+
+	$trimmed = preg_replace( '/\s*[-–—|]\s*$/u', '', (string) $title );
+
+	if ( null !== $trimmed ) {
+		$title = $trimmed;
+	}
+
+	if ( $title && false !== stripos( $title, 'Potencia tu empresa' ) ) {
+		return $title;
+	}
+
+	return $title ? $title . ' | Potencia tu empresa' : 'Potencia tu empresa';
+}
+add_filter( 'wpseo_title', 'potencia_fix_empty_site_name_title', 20 );
+add_filter( 'wpseo_opengraph_title', 'potencia_fix_empty_site_name_title', 20 );
+add_filter( 'wpseo_twitter_title', 'potencia_fix_empty_site_name_title', 20 );
+add_filter( 'pre_get_document_title', 'potencia_fix_empty_site_name_title', 20 );
+
+/**
+ * Set Consent Mode v2 defaults and keep them in sync with CookieAlert.
+ *
+ * This runs before the analytics placeholder is activated, so Google tags
+ * never use analytics or advertising storage without consent.
+ */
+function potencia_consent_mode_defaults() {
+	?>
+	<script>
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+	gtag('consent', 'default', {
+		ad_storage: 'denied',
+		ad_user_data: 'denied',
+		ad_personalization: 'denied',
+		analytics_storage: 'denied',
+		functionality_storage: 'granted',
+		personalization_storage: 'denied',
+		security_storage: 'granted',
+		wait_for_update: 500
+	});
+	(function () {
+		function readConsent() {
+			try {
+				var match = document.cookie.match(/(?:^|;\s*)cookiealert_consent=([^;]+)/);
+				return match ? JSON.parse(decodeURIComponent(match[1])) : null;
+			} catch (e) {
+				return null;
+			}
+		}
+		function updateConsent(state) {
+			if (!state || typeof state.analytics !== 'boolean') { return; }
+			var analytics = state.analytics === true ? 'granted' : 'denied';
+			var marketing = state.marketing === true ? 'granted' : 'denied';
+			gtag('consent', 'update', {
+				analytics_storage: analytics,
+				ad_storage: marketing,
+				ad_user_data: marketing,
+				ad_personalization: marketing,
+				personalization_storage: marketing
+			});
+		}
+		updateConsent(readConsent());
+		window.addEventListener('cookiealert:updated', function (event) {
+			updateConsent(event && event.detail ? event.detail : null);
+		});
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'potencia_consent_mode_defaults', 2 );
+
+/**
  * Add guarded tracking scripts to the head.
+ *
+ * Site Kit first-party mode may already load gtag.js from /04z5/. In that
+ * case we only send the consent-gated config command and avoid a second
+ * gtag.js download. The external loader remains as a fallback.
  */
 function potencia_cookiealert_head_scripts() {
-    ?>
-    <script
-      type="text/plain"
-      data-cookiealert-category="analytics"
-      data-cookiealert-src="https://www.googletagmanager.com/gtag/js?id=G-827BG0HQ7Z"
-      data-cookiealert-async="true">
-    </script>
-    <script type="text/plain" data-cookiealert-category="analytics">
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag("js", new Date());
-      gtag("config", "G-827BG0HQ7Z");
-    </script>
-    <?php
+	$ga4_id = defined( 'POTENCIA_GA4_ID' ) ? POTENCIA_GA4_ID : 'G-827BG0HQ7Z';
+	?>
+	<script type="text/plain" data-cookiealert-category="analytics">
+	(function () {
+		var id = <?php echo wp_json_encode( $ga4_id ); ?>;
+
+		function readConsent() {
+			try {
+				var match = document.cookie.match(/(?:^|;\s*)cookiealert_consent=([^;]+)/);
+				return match ? JSON.parse(decodeURIComponent(match[1])) : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function alreadyConfigured() {
+			try {
+				return (window.dataLayer || []).some(function (entry) {
+					return entry && entry[0] === 'config' && entry[1] === id;
+				});
+			} catch (e) {
+				return false;
+			}
+		}
+
+		function configure() {
+			if (alreadyConfigured()) { return; }
+			var state = readConsent();
+			if (!state || state.analytics !== true) { return; }
+			var marketing = state.marketing === true;
+			gtag('consent', 'update', {
+				analytics_storage: 'granted',
+				ad_storage: marketing ? 'granted' : 'denied',
+				ad_user_data: marketing ? 'granted' : 'denied',
+				ad_personalization: marketing ? 'granted' : 'denied',
+				personalization_storage: marketing ? 'granted' : 'denied'
+			});
+			gtag('config', id, {
+				allow_google_signals: marketing,
+				allow_ad_personalization_signals: marketing
+			});
+		}
+
+		var fallbackRequested = false;
+
+		function loadFallback() {
+			if (window.google_tag_manager) {
+				configure();
+				return;
+			}
+			if (fallbackRequested) { return; }
+			fallbackRequested = true;
+			var script = document.createElement('script');
+			script.async = true;
+			script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+			script.onload = function () {
+				gtag('js', new Date());
+				configure();
+			};
+			(document.head || document.body).appendChild(script);
+		}
+
+		if (window.google_tag_manager) {
+			configure();
+			return;
+		}
+
+		var siteKitTag = document.querySelector('script[src*="/04z5/"]')
+			|| (Array.isArray(window.google_tags_first_party) && window.google_tags_first_party.indexOf(id) !== -1);
+
+		if (siteKitTag) {
+			// The Site Kit container is asynchronous. Give it a few seconds
+			// to register before falling back to a second gtag.js download.
+			var siteKitWaits = 0;
+			(function waitForSiteKit() {
+				if (window.google_tag_manager) {
+					configure();
+					return;
+				}
+				if (siteKitWaits++ < 20) {
+					window.setTimeout(waitForSiteKit, 250);
+					return;
+				}
+				loadFallback();
+			})();
+			return;
+		}
+
+		loadFallback();
+	})();
+	</script>
+	<?php
 }
 add_action( 'wp_head', 'potencia_cookiealert_head_scripts' );
 
