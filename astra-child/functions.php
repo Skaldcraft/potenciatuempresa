@@ -235,6 +235,15 @@ function potencia_noindex_thin_archives( $robots ) {
 		return 'noindex, follow';
 	}
 
+	// Categorías con una sola entrada: se quedan fuera hasta que crezcan.
+	if ( is_category() ) {
+		$term = get_queried_object();
+
+		if ( $term instanceof WP_Term && (int) $term->count < 2 ) {
+			return 'noindex, follow';
+		}
+	}
+
 	return $robots;
 }
 add_filter( 'wpseo_robots', 'potencia_noindex_thin_archives', 20 );
@@ -287,6 +296,87 @@ function potencia_exclude_test_page_from_sitemap( $ids ) {
 	return $ids;
 }
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'potencia_exclude_test_page_from_sitemap' );
+
+/**
+ * Keep categories with fewer than two posts out of the XML sitemap.
+ *
+ * The rule reads the live term count, so a category re-enters the sitemap
+ * automatically as soon as it reaches two published posts.
+ */
+function potencia_exclude_thin_categories_from_sitemap( $url, $type, $term ) {
+	if ( 'term' === $type && $term instanceof WP_Term && 'category' === $term->taxonomy && (int) $term->count < 2 ) {
+		return false;
+	}
+
+	return $url;
+}
+add_filter( 'wpseo_sitemap_entry', 'potencia_exclude_thin_categories_from_sitemap', 10, 3 );
+
+/**
+ * One-time category cleanup (December 2026).
+ *
+ * Moves "asesoria-acompanamiento-ia" from "General" to the existing
+ * "Más ingresos…" category, switches the default category away from
+ * "Uncategorized" and removes both empty catch-all categories. The flag
+ * option makes it run once and the code can be deleted afterwards.
+ */
+function potencia_migrate_categories_once() {
+	$flag = 'potencia_categories_migrated_2026_12';
+
+	if ( get_option( $flag ) ) {
+		return;
+	}
+
+	$post    = get_page_by_path( 'asesoria-acompanamiento-ia', OBJECT, 'post' );
+	$target  = get_term_by( 'slug', 'mas-ingresos-estables-retencion-y-estrategia-ia', 'category' );
+	$general = get_term_by( 'slug', 'general', 'category' );
+	$uncat   = get_term_by( 'slug', 'uncategorized', 'category' );
+
+	// No tocar nada si el escenario esperado no está presente.
+	if ( ! $post instanceof WP_Post || ! $target instanceof WP_Term ) {
+		return;
+	}
+
+	$general_id = $general instanceof WP_Term ? (int) $general->term_id : 0;
+	$uncat_id   = $uncat instanceof WP_Term ? (int) $uncat->term_id : 0;
+
+	// 1) Mover la entrada a la categoría objetivo sin perder otras.
+	$current = array_map( 'intval', (array) wp_get_post_categories( $post->ID, array( 'fields' => 'ids' ) ) );
+	$updated = array_values( array_unique( array_diff( $current, array( $general_id, $uncat_id ) ) ) );
+	$updated[] = (int) $target->term_id;
+
+	if ( $updated !== $current ) {
+		$result = wp_set_post_categories( $post->ID, $updated );
+
+		// Si falla, no marcar como hecho y reintentar en otra petición.
+		if ( is_wp_error( $result ) ) {
+			return;
+		}
+	}
+
+	// 2) Cambiar la categoría por defecto antes de borrar.
+	$default = (int) get_option( 'default_category' );
+	if ( in_array( $default, array( $general_id, $uncat_id ), true ) ) {
+		update_option( 'default_category', (int) $target->term_id );
+	}
+
+	// 3) Borrar solo si ya no conservan entradas.
+	foreach ( array( $general_id, $uncat_id ) as $term_id ) {
+		if ( ! $term_id ) {
+			continue;
+		}
+
+		$fresh = get_term( $term_id, 'category' );
+		if ( $fresh instanceof WP_Term && (int) $fresh->count > 0 ) {
+			continue;
+		}
+
+		wp_delete_term( $term_id, 'category' );
+	}
+
+	update_option( $flag, 1 );
+}
+add_action( 'init', 'potencia_migrate_categories_once', 20 );
 
 /**
  * Set Consent Mode v2 defaults and keep them in sync with CookieAlert.
@@ -1234,6 +1324,8 @@ function potencia_redirect_known_404s() {
 		'/diagnostico-personalizado'                              => '/contacto/',
 		'/prueba-aplicacion-salud'                                => '/herramientas/happyschedule/',
 		'/wp-content/uploads/descargables/guia-resenas-google.pdf' => '/recursos/',
+		'/category/general'                                       => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
+		'/category/uncategorized'                                 => '/',
 	);
 
 	if ( isset( $redirects[ $path ] ) ) {
