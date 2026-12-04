@@ -468,6 +468,138 @@ function potencia_cookiealert_head_scripts() {
 add_action( 'wp_head', 'potencia_cookiealert_head_scripts' );
 
 /**
+ * Send GA4 conversion events for the contact form and contact links.
+ *
+ * The form submission uses the GA4 recommended event `generate_lead`.
+ * Phone, WhatsApp and email clicks use `contact` with a `method` parameter.
+ * Events are only pushed once analytics consent has been granted.
+ */
+function potencia_ga4_event_tracking_footer() {
+	?>
+	<script>
+	(function () {
+		'use strict';
+
+		function readConsent() {
+			try {
+				var match = document.cookie.match(/(?:^|;\s*)cookiealert_consent=([^;]+)/);
+				return match ? JSON.parse(decodeURIComponent(match[1])) : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function analyticsAllowed() {
+			var state = readConsent();
+			return !!(state && state.analytics === true);
+		}
+
+		function track(name, params) {
+			if (!analyticsAllowed()) { return; }
+			if (typeof window.gtag === 'function') {
+				window.gtag('event', name, params || {});
+				return;
+			}
+			window.dataLayer = window.dataLayer || [];
+			var payload = params || {};
+			payload.event = name;
+			window.dataLayer.push(payload);
+		}
+
+		// Clicks on phone, WhatsApp and email links.
+		document.addEventListener('click', function (event) {
+			var target = event.target;
+			if (!target || !target.closest) { return; }
+			var link = target.closest('a[href]');
+			if (!link) { return; }
+
+			var href = link.getAttribute('href') || '';
+			var method = '';
+
+			if (/^tel:/i.test(href)) {
+				method = 'phone';
+			} else if (/^mailto:/i.test(href)) {
+				method = 'email';
+			} else if (/(?:wa\.me|whatsapp\.com|whatsapp:\/\/)/i.test(href)) {
+				method = 'whatsapp';
+			}
+
+			if (method) {
+				track('contact', { method: method });
+			}
+		}, true);
+
+		var genericLeadFired = false;
+
+		function fireLead(form) {
+			if (!form) {
+				if (genericLeadFired) { return; }
+				genericLeadFired = true;
+			} else {
+				if (form.getAttribute && form.getAttribute('data-potencia-lead-fired') === '1') {
+					return;
+				}
+				if (form.setAttribute) {
+					form.setAttribute('data-potencia-lead-fired', '1');
+				}
+			}
+
+			track('generate_lead', {
+				form_id: form && form.getAttribute ? (form.getAttribute('data-id') || form.getAttribute('id') || '') : '',
+				form_name: form && form.getAttribute ? (form.getAttribute('data-form-name') || '') : ''
+			});
+		}
+
+		function watchAtomicForm(form) {
+			function check() {
+				if (form.classList && form.classList.contains('form-state-success')) {
+					fireLead(form);
+				}
+			}
+
+			if (window.MutationObserver) {
+				var observer = new MutationObserver(check);
+				observer.observe(form, { attributes: true, attributeFilter: ['class'] });
+			}
+
+			check();
+		}
+
+		function init() {
+			var forms = document.querySelectorAll('form[data-element_type="e-form"], form.e-form-base');
+			for (var i = 0; i < forms.length; i++) {
+				watchAtomicForm(forms[i]);
+			}
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', init);
+		} else {
+			init();
+		}
+
+		// Elementor Pro classic forms (fallback for other pages).
+		if (window.jQuery) {
+			window.jQuery(document).on('submit_success', function (event) {
+				var form = event && event.target && event.target.tagName === 'FORM'
+					? event.target
+					: document.querySelector('form.elementor-form');
+				fireLead(form || null);
+			});
+		}
+
+		// Fluent Forms (fallback if a form is added with that plugin).
+		document.addEventListener('fluentform_submission_success', function (event) {
+			var form = event.target && event.target.closest ? event.target.closest('form') : null;
+			fireLead(form || null);
+		}, true);
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
+
+/**
  * Add the CookieAlert banner to the footer.
  */
 function potencia_cookiealert_banner_footer() {
