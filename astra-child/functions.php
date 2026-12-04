@@ -201,6 +201,48 @@ add_filter( 'wpseo_twitter_title', 'potencia_fix_empty_site_name_title', 20 );
 add_filter( 'pre_get_document_title', 'potencia_fix_empty_site_name_title', 20 );
 
 /**
+ * Keep thin archives out of the index.
+ *
+ * Tags and the author archive only add one-post pages on this site. The
+ * test completion page is a thank-you page and should not be indexed.
+ */
+function potencia_noindex_thin_archives( $robots ) {
+	if ( is_tag() || is_author() || is_page( 'test-completado' ) ) {
+		return 'noindex, follow';
+	}
+
+	return $robots;
+}
+add_filter( 'wpseo_robots', 'potencia_noindex_thin_archives', 20 );
+
+/**
+ * Remove tag and author archives from the Yoast sitemap.
+ */
+function potencia_exclude_tags_from_sitemap( $exclude, $taxonomy ) {
+	if ( 'post_tag' === $taxonomy ) {
+		return true;
+	}
+
+	return $exclude;
+}
+add_filter( 'wpseo_sitemap_exclude_taxonomy', 'potencia_exclude_tags_from_sitemap', 10, 2 );
+add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+
+/**
+ * Keep the test completion page out of the sitemap.
+ */
+function potencia_exclude_test_page_from_sitemap( $ids ) {
+	$page = get_page_by_path( 'test-completado' );
+
+	if ( $page instanceof WP_Post ) {
+		$ids[] = (int) $page->ID;
+	}
+
+	return $ids;
+}
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'potencia_exclude_test_page_from_sitemap' );
+
+/**
  * Set Consent Mode v2 defaults and keep them in sync with CookieAlert.
  *
  * This runs before the analytics placeholder is activated, so Google tags
@@ -1123,6 +1165,42 @@ function potencia_redirect_legacy_herramientas() {
 	}
 }
 add_action( 'template_redirect', 'potencia_redirect_legacy_herramientas', 5 );
+
+/**
+ * Redirige URLs antiguas o rotas a su página actual más cercana.
+ */
+function potencia_redirect_known_404s() {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+
+	$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	$path        = $request_uri ? wp_parse_url( $request_uri, PHP_URL_PATH ) : '';
+
+	if ( ! $path ) {
+		return;
+	}
+
+	$path = untrailingslashit( $path );
+
+	$redirects = array(
+		'/automatizacion-administrativa-salud'                    => '/contacto/',
+		'/diagnostico-personalizado'                              => '/contacto/',
+		'/prueba-aplicacion-salud'                                => '/herramientas/happyschedule/',
+		'/wp-content/uploads/descargables/guia-resenas-google.pdf' => '/recursos/',
+	);
+
+	if ( isset( $redirects[ $path ] ) ) {
+		wp_redirect( home_url( $redirects[ $path ] ), 301 );
+		exit;
+	}
+
+	if ( '/edu.potenciatuempresa.com' === $path ) {
+		wp_redirect( 'https://edu.potenciatuempresa.com/', 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'potencia_redirect_known_404s', 4 );
 
 /**
  * Registra /herramientas/<slug>/ para las Entradas que son herramientas.

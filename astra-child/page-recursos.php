@@ -527,7 +527,7 @@ get_header();
           <span class="rec-tag">Clínicas</span>
           <span class="rec-tag">Google</span>
         </div>
-        <a class="rec-card-link" href="https://potenciatuempresa.com/wp-content/uploads/descargables/guia-resenas-google.pdf">Descargar PDF</a>
+        <a class="rec-card-link" href="#">Descargar PDF</a>
       </div>
     </article>
 
@@ -763,7 +763,7 @@ endif;
 <section class="rec-cta">
   <div class="rec-cta-box">
     <h2>Averigua qué necesitas realmente</h2>
-    <a class="rec-cta-btn" href="https://potenciatuempresa.com/diagnostico-personalizado">Solicitar diagnóstico</a>
+    <a class="rec-cta-btn" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Solicitar diagnóstico</a>
   </div>
 </section>
 
