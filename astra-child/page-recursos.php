@@ -436,6 +436,64 @@ get_header();
   transform: translateY(-1px);
 }
 
+/* ── Estado en construcción ──────────────────────────── */
+.rec-construccion {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  text-align: center;
+}
+.rec-construccion-label {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #f4e2c8;
+  color: #8a5a1a;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.rec-construccion h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+.rec-construccion p {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  color: #40505a;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.rec-construccion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.rec-construccion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 28px;
+  border: 1px solid #295135;
+  border-radius: 12px;
+  color: #295135;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 200ms ease, color 200ms ease;
+}
+.rec-construccion-btn:hover {
+  background: #295135;
+  color: #ffffff;
+}
+
 /* ── Responsive ──────────────────────────────────────── */
 @media (min-width: 600px) {
   .rec-overview-grid { grid-template-columns: repeat(2, 1fr); }
@@ -455,6 +513,8 @@ get_header();
   .rec-cta      { padding: 56px 24px; }
 }
 </style>
+
+<?php if ( potencia_recursos_publicado() ) : ?>
 
 <!-- ══════════════════════════════════════════════════════
      Tipos de recursos
@@ -739,6 +799,23 @@ get_header();
 
   </div>
 </section>
+
+<?php else : ?>
+
+<!-- ══════════════════════════════════════════════════════
+     Estado en construcción (mientras POTENCIA_RECURSOS_PUBLICADO sea false)
+════════════════════════════════════════════════════════ -->
+<section class="rec-construccion" role="status">
+  <span class="rec-construccion-label">En construcción</span>
+  <h2>Estamos preparando la biblioteca de recursos</h2>
+  <p>Muy pronto encontrarás aquí guías, plantillas y protocolos descargables para tu clínica. Mientras tanto, puedes descubrir qué necesitas realmente o hablar con nosotros.</p>
+  <div class="rec-construccion-actions">
+    <a class="rec-cta-btn" href="<?php echo esc_url( home_url( '/test-eficiencia/' ) ); ?>">Hacer el test de eficiencia</a>
+    <a class="rec-construccion-btn" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Hablar con nosotros</a>
+  </div>
+</section>
+
+<?php endif; ?>
 
 <?php
 /**

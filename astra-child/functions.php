@@ -201,19 +201,56 @@ add_filter( 'wpseo_twitter_title', 'potencia_fix_empty_site_name_title', 20 );
 add_filter( 'pre_get_document_title', 'potencia_fix_empty_site_name_title', 20 );
 
 /**
- * Keep thin archives out of the index.
+ * Interruptor de publicación de la página de recursos.
+ *
+ * Mientras sea false, /recursos/ queda en noindex, fuera del sitemap y
+ * muestra un aviso de "en construcción". Cuando el contenido real esté
+ * listo, define POTENCIA_RECURSOS_PUBLICADO como true en wp-config.php
+ * (o cambia el valor por defecto aquí) para publicarla sin más cambios.
+ */
+if ( ! defined( 'POTENCIA_RECURSOS_PUBLICADO' ) ) {
+	define( 'POTENCIA_RECURSOS_PUBLICADO', false );
+}
+
+/**
+ * Indica si la página de recursos ya puede indexarse y mostrarse completa.
+ */
+function potencia_recursos_publicado() {
+	return (bool) POTENCIA_RECURSOS_PUBLICADO;
+}
+
+/**
+ * Keep thin archives and unfinished pages out of the index.
  *
  * Tags and the author archive only add one-post pages on this site. The
- * test completion page is a thank-you page and should not be indexed.
+ * test completion page is a thank-you page. The resources page stays out
+ * of the index until its real content is published.
  */
 function potencia_noindex_thin_archives( $robots ) {
 	if ( is_tag() || is_author() || is_page( 'test-completado' ) ) {
 		return 'noindex, follow';
 	}
 
+	if ( is_page( 'recursos' ) && ! potencia_recursos_publicado() ) {
+		return 'noindex, follow';
+	}
+
 	return $robots;
 }
 add_filter( 'wpseo_robots', 'potencia_noindex_thin_archives', 20 );
+
+/**
+ * Send the noindex header for the resources page while it is unfinished.
+ *
+ * The meta tag already covers HTML, but the header keeps the same rule if
+ * a cache layer or a crawler reads the response before rendering it.
+ */
+function potencia_send_recursos_noindex_header() {
+	if ( is_page( 'recursos' ) && ! potencia_recursos_publicado() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+}
+add_action( 'send_headers', 'potencia_send_recursos_noindex_header' );
 
 /**
  * Remove tag and author archives from the Yoast sitemap.
@@ -229,13 +266,22 @@ add_filter( 'wpseo_sitemap_exclude_taxonomy', 'potencia_exclude_tags_from_sitema
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
 
 /**
- * Keep the test completion page out of the sitemap.
+ * Keep the test completion page and the unpublished resources page out of
+ * the sitemap.
  */
 function potencia_exclude_test_page_from_sitemap( $ids ) {
-	$page = get_page_by_path( 'test-completado' );
+	$slugs = array( 'test-completado' );
 
-	if ( $page instanceof WP_Post ) {
-		$ids[] = (int) $page->ID;
+	if ( ! potencia_recursos_publicado() ) {
+		$slugs[] = 'recursos';
+	}
+
+	foreach ( $slugs as $slug ) {
+		$page = get_page_by_path( $slug );
+
+		if ( $page instanceof WP_Post ) {
+			$ids[] = (int) $page->ID;
+		}
 	}
 
 	return $ids;
