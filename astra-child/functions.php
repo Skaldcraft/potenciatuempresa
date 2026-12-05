@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_stylesheet_directory() . '/inc/herramientas.php';
+require_once get_stylesheet_directory() . '/inc/herramientas-listado.php';
 
 /**
  * Enqueue child theme styles.
@@ -247,6 +248,19 @@ function potencia_noindex_thin_archives( $robots ) {
 	return $robots;
 }
 add_filter( 'wpseo_robots', 'potencia_noindex_thin_archives', 20 );
+
+/**
+ * Keep RSS/Atom feeds out of the index.
+ *
+ * Feeds are duplicated content and are not useful landing pages. A header
+ * works for every feed format without depending on the theme output.
+ */
+function potencia_noindex_feeds() {
+	if ( is_feed() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+}
+add_action( 'template_redirect', 'potencia_noindex_feeds', 1 );
 
 /**
  * Send the noindex header for the resources page while it is unfinished.
@@ -1383,24 +1397,42 @@ function potencia_redirect_known_404s() {
 		return;
 	}
 
-	$path = untrailingslashit( $path );
+	$path    = untrailingslashit( $path );
+	$decoded = rawurldecode( $path );
 
 	$redirects = array(
-		'/automatizacion-administrativa-salud'                    => '/contacto/',
-		'/diagnostico-personalizado'                              => '/contacto/',
-		'/prueba-aplicacion-salud'                                => '/herramientas/happyschedule/',
+		'/automatizacion-administrativa-salud'                     => '/contacto/',
+		'/diagnostico-personalizado'                               => '/contacto/',
+		'/prueba-aplicacion-salud'                                 => '/herramientas/happyschedule/',
 		'/wp-content/uploads/descargables/guia-resenas-google.pdf' => '/recursos/',
-		'/category/general'                                       => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
-		'/category/uncategorized'                                 => '/',
+		'/category/general'                                        => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
+		'/category/uncategorized'                                  => '/',
+		'/index.html'                                              => '/',
+		'/gestion-automatica-citas'                                => '/herramientas/happyschedule/',
+		'/asesoría-acompañamiento-ia'                              => '/asesoria-acompanamiento-ia/',
+		'/10-articulos/15-el-costo-de-ventas-parte-i'              => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
+		'/fidelizar-clientes-con-newsletter'                       => '/category/mas-pacientes-captacion-y-marketing/',
+		'/beneficios-email-marketing-en-construccion-sostenible'   => '/herramientas/everpost/',
+		'/lecciones-liderazgo-resiliencia-lincoln'                 => '/',
+		'/wp-content/uploads/*'                                    => '/',
+		'/wp-content/plugins/*'                                    => '/',
+		'/*'                                                       => '/',
 	);
 
-	if ( isset( $redirects[ $path ] ) ) {
-		wp_redirect( home_url( $redirects[ $path ] ), 301 );
-		exit;
+	foreach ( array( $path, $decoded ) as $candidate ) {
+		if ( isset( $redirects[ $candidate ] ) ) {
+			wp_redirect( home_url( $redirects[ $candidate ] ), 301 );
+			exit;
+		}
 	}
 
-	if ( '/edu.potenciatuempresa.com' === $path ) {
-		wp_redirect( 'https://edu.potenciatuempresa.com/', 301 );
+	$external_redirects = array(
+		'/edu.potenciatuempresa.com'      => 'https://edu.potenciatuempresa.com/',
+		'/everpost.potenciatuempresa.com' => 'https://everpost.potenciatuempresa.com/',
+	);
+
+	if ( isset( $external_redirects[ $path ] ) ) {
+		wp_redirect( $external_redirects[ $path ], 301 );
 		exit;
 	}
 }
