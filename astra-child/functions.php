@@ -219,7 +219,7 @@ function potencia_seo_overrides() {
 			'desc'  => 'Genera UTMs correctas en segundos con este creador gratuito. Etiqueta tus campañas y descubre de dónde llegan tus pacientes.',
 		),
 		'automatizacion-administrativa' => array(
-			'title' => 'Automatización de procesos administrativos en tu consulta',
+			'title' => 'Automatización de procesos administrativos',
 			'desc'  => 'Cómo automatizar los procesos administrativos de tu consulta: citas, recordatorios y documentación, sin perder el trato humano.',
 		),
 		'everpost'                      => array(
