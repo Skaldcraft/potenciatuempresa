@@ -294,7 +294,7 @@ function potencia_seo_overrides() {
 function potencia_seo_category_overrides() {
 	return array(
 		'mas-ingresos-estables-retencion-y-estrategia-ia' => array(
-			'title' => 'Más ingresos estables: retención y estrategia IA | Potencia tu empresa',
+			'title' => 'Más ingresos y retención con IA | Potencia tu empresa',
 			'desc'  => 'Contenidos sobre retención de pacientes y estrategia con IA para conseguir ingresos más estables en tu consulta.',
 		),
 		'mas-pacientes-captacion-y-marketing'             => array(
@@ -789,6 +789,19 @@ function potencia_ga4_event_tracking_footer() {
 	<?php
 }
 add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
+
+/**
+ * Keep mockup/landing HTML files inside the theme out of the index.
+ */
+function potencia_robots_txt( $output, $public ) {
+	if ( $public ) {
+		$output .= "\n# Maquetas y landings estáticas del tema\n";
+		$output .= "Disallow: /wp-content/themes/astra-child/assets/potencia-tu-empresa-landing.html\n";
+	}
+
+	return $output;
+}
+add_filter( 'robots_txt', 'potencia_robots_txt', 20, 2 );
 
 /**
  * Add a booking/contact block to the main landing pages.
@@ -1650,7 +1663,7 @@ function potencia_redirect_known_404s() {
 	$decoded = rawurldecode( $path );
 
 	$redirects = array(
-		'/automatizacion-administrativa-salud'                     => '/contacto/',
+		'/automatizacion-administrativa-salud'                     => '/automatizacion-administrativa/',
 		'/diagnostico-personalizado'                               => '/contacto/',
 		'/prueba-aplicacion-salud'                                 => '/herramientas/happyschedule/',
 		'/wp-content/uploads/descargables/guia-resenas-google.pdf' => '/recursos/',
