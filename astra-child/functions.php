@@ -202,6 +202,80 @@ add_filter( 'wpseo_twitter_title', 'potencia_fix_empty_site_name_title', 20 );
 add_filter( 'pre_get_document_title', 'potencia_fix_empty_site_name_title', 20 );
 
 /**
+ * Hand-written titles and meta descriptions for the priority landing pages.
+ *
+ * These pages already rank for real queries but have an empty description, so
+ * Google writes its own snippet and the click-through rate stays at zero. A
+ * description gives Google a better snippet to show under the page.
+ */
+function potencia_seo_overrides() {
+	return array(
+		'test-eficiencia'               => array(
+			'title' => 'Test de eficiencia para tu consulta | Potencia tu empresa',
+			'desc'  => 'Haz el test de eficiencia gratuito y descubre en 2 minutos qué tareas de tu consulta puedes automatizar para ganar tiempo.',
+		),
+		'creador-utm'                   => array(
+			'title' => 'Creador de UTM gratis para tus campañas | Potencia tu empresa',
+			'desc'  => 'Genera UTMs correctas en segundos con este creador gratuito. Etiqueta tus campañas y descubre de dónde llegan tus pacientes.',
+		),
+		'automatizacion-administrativa' => array(
+			'title' => 'Automatización de procesos administrativos en tu consulta',
+			'desc'  => 'Cómo automatizar los procesos administrativos de tu consulta: citas, recordatorios y documentación, sin perder el trato humano.',
+		),
+		'everpost'                      => array(
+			'title' => 'EverPost: contenidos para tu negocio de salud',
+			'desc'  => 'EverPost organiza tus ideas y prepara contenidos para tu negocio de salud con fuentes confirmadas y revisión humana.',
+		),
+		'casos-de-uso-ia-salud'         => array(
+			'title' => 'Casos de uso de IA en salud | Potencia tu empresa',
+			'desc'  => 'Ejemplos reales de IA aplicada a negocios de salud: menos tareas repetitivas y más tiempo para tus pacientes.',
+		),
+		'asesoria-acompanamiento-ia'    => array(
+			'title' => 'Asesoría y acompañamiento en IA | Potencia tu empresa',
+			'desc'  => 'Te acompaño a implantar la IA en tu consulta paso a paso, sin tecnicismos y sin parar tu actividad. Empieza con un diagnóstico.',
+		),
+	);
+}
+
+/**
+ * Slug of the singular page being rendered, used to look up the overrides.
+ */
+function potencia_seo_current_slug() {
+	if ( ! is_singular() ) {
+		return '';
+	}
+
+	$id = get_queried_object_id();
+
+	return $id ? (string) get_post_field( 'post_name', $id ) : '';
+}
+
+function potencia_seo_override_title( $title ) {
+	$overrides = potencia_seo_overrides();
+	$slug      = potencia_seo_current_slug();
+
+	if ( '' !== $slug && isset( $overrides[ $slug ]['title'] ) ) {
+		return $overrides[ $slug ]['title'];
+	}
+
+	return $title;
+}
+add_filter( 'wpseo_title', 'potencia_seo_override_title', 25 );
+
+function potencia_seo_override_description( $description ) {
+	$overrides = potencia_seo_overrides();
+	$slug      = potencia_seo_current_slug();
+
+	if ( '' !== $slug && isset( $overrides[ $slug ]['desc'] ) ) {
+		return $overrides[ $slug ]['desc'];
+	}
+
+	return $description;
+}
+add_filter( 'wpseo_metadesc', 'potencia_seo_override_description', 25 );
+add_filter( 'wpseo_opengraph_desc', 'potencia_seo_override_description', 25 );
+
+/**
  * Interruptor de publicación de la página de recursos.
  *
  * Mientras sea false, /recursos/ queda en noindex, fuera del sitemap y
