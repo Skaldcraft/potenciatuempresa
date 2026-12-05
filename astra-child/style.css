@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.26
+Version: 1.1.27
 Text Domain: astra-child
 */
 
@@ -807,7 +807,7 @@ select option:hover,
   }
 }
 
-/* Bloque de contacto (home y /contacto/): enlaces tel: y WhatsApp que
+/* Bloque de contacto (home y /contacto/): enlace a Cal.com y email que
    disparan el evento GA4 `contact`. */
 .ptc-contact-cta {
   box-sizing: border-box;
@@ -869,24 +869,26 @@ select option:hover,
   flex: none;
 }
 
-.ptc-contact-cta__btn--wa {
-  background-color: #25d366;
-  color: #08331b;
-}
-
-.ptc-contact-cta__btn--wa:hover,
-.ptc-contact-cta__btn--wa:focus {
-  color: #08331b;
-}
-
-.ptc-contact-cta__btn--tel {
+.ptc-contact-cta__btn--booking {
   background-color: #ffffff;
   color: #0f172a;
 }
 
-.ptc-contact-cta__btn--tel:hover,
-.ptc-contact-cta__btn--tel:focus {
+.ptc-contact-cta__btn--booking:hover,
+.ptc-contact-cta__btn--booking:focus {
   color: #0f172a;
+}
+
+.ptc-contact-cta__btn--email {
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.ptc-contact-cta__btn--email:hover,
+.ptc-contact-cta__btn--email:focus {
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 @media (max-width: 544px) {

@@ -234,7 +234,91 @@ function potencia_seo_overrides() {
 			'title' => 'Asesoría y acompañamiento en IA | Potencia tu empresa',
 			'desc'  => 'Te acompaño a implantar la IA en tu consulta paso a paso, sin tecnicismos y sin parar tu actividad. Empieza con un diagnóstico.',
 		),
+		'retencion-pacientes-ia'         => array(
+			'title' => 'Retención de pacientes con IA | Potencia tu empresa',
+			'desc'  => 'Cómo usar la IA para que tus pacientes vuelvan: seguimiento, mensajes personalizados y más recurrencia sin perder el trato humano.',
+		),
+		'documentacion-clinica-automatizada' => array(
+			'title' => 'Documentación clínica automatizada | Potencia tu empresa',
+			'desc'  => 'Transcribe, resume y organiza tus notas clínicas con IA para dedicar menos tiempo a la documentación y más a tus pacientes.',
+		),
+		'happyschedule'                 => array(
+			'title' => 'HappySchedule: agenda y lista de espera | Potencia tu empresa',
+			'desc'  => 'Organiza tus citas y gestiona tu lista de espera con HappySchedule. Consulta las opciones de prueba y los planes disponibles para empezar.',
+		),
+		'education-hub'                 => array(
+			'title' => 'Education Hub: gestión para academias | Potencia tu empresa',
+			'desc'  => 'Gestiona alumnos, cursos, cobros, horarios y salas desde una sola plataforma. Prueba gratis 14 días, sin tarjeta ni permanencia.',
+		),
+		'contacto'                      => array(
+			'title' => 'Contacto y cita previa | Potencia tu empresa',
+			'desc'  => 'Cuéntame tu situación y te propongo el siguiente paso para aplicar IA en tu consulta. También puedes reservar una llamada de 15 minutos.',
+		),
+		'skills'                        => array(
+			'title' => 'Skills de IA para tu consulta | Potencia tu empresa',
+			'desc'  => 'Guías prácticas para aplicar IA en tu consulta: explica tu especialidad, mejora tu ficha de Google o prepara recordatorios de cita.',
+		),
+		'ficha-de-google'               => array(
+			'title' => 'Mejora tu ficha de Google | Potencia tu empresa',
+			'desc'  => 'Guía práctica para completar y optimizar tu ficha de Google Business y aparecer mejor en las búsquedas locales de tu zona.',
+		),
+		'recordatorios-de-cita'         => array(
+			'title' => 'Recordatorios de cita que se leen | Potencia tu empresa',
+			'desc'  => 'Aprende a escribir recordatorios de cita claros y útiles que reduzcan ausencias y mejoren la experiencia de tus pacientes.',
+		),
+		'explica-tu-especialidad'       => array(
+			'title' => 'Explica tu especialidad | Potencia tu empresa',
+			'desc'  => 'Guía para explicar tu especialidad de forma clara y cercana, sin tecnicismos, y atraer a los pacientes adecuados.',
+		),
+		'aviso-legal'                   => array(
+			'desc' => 'Información legal del titular de potenciatuempresa.com: datos identificativos, condiciones de uso y responsabilidades.',
+		),
+		'politica-de-cookies'           => array(
+			'desc' => 'Qué cookies usa potenciatuempresa.com, para qué sirven y cómo puedes aceptarlas, rechazarlas o cambiar tu consentimiento.',
+		),
+		'condiciones-de-contratacion'   => array(
+			'desc' => 'Condiciones de contratación de los servicios y utilidades de Potencia tu empresa: alcance, precios, pagos y cancelación.',
+		),
+		'politica-de-privacidad'        => array(
+			'desc' => 'Cómo tratamos tus datos personales en potenciatuempresa.com: finalidad, base legal, conservación y tus derechos.',
+		),
 	);
+}
+
+/**
+ * Titles and descriptions for the category archives.
+ *
+ * Yoast fallback titles end in "Archives" (in English) and the descriptions
+ * are empty, so Google has to invent the snippet.
+ */
+function potencia_seo_category_overrides() {
+	return array(
+		'mas-ingresos-estables-retencion-y-estrategia-ia' => array(
+			'title' => 'Más ingresos estables: retención y estrategia IA | Potencia tu empresa',
+			'desc'  => 'Contenidos sobre retención de pacientes y estrategia con IA para conseguir ingresos más estables en tu consulta.',
+		),
+		'mas-pacientes-captacion-y-marketing'             => array(
+			'title' => 'Más pacientes: captación y marketing | Potencia tu empresa',
+			'desc'  => 'Ideas y tácticas de captación y marketing para atraer más pacientes a tu consulta o centro de salud.',
+		),
+		'mas-tiempo-automatizacion-y-agenda'              => array(
+			'title' => 'Más tiempo: automatización y agenda | Potencia tu empresa',
+			'desc'  => 'Automatización y gestión de agenda para recuperar tiempo en tu consulta: citas, recordatorios y tareas administrativas.',
+		),
+	);
+}
+
+/**
+ * Slug of the category being rendered, or an empty string.
+ */
+function potencia_seo_current_category_slug() {
+	if ( ! is_category() ) {
+		return '';
+	}
+
+	$term = get_queried_object();
+
+	return $term instanceof WP_Term ? (string) $term->slug : '';
 }
 
 /**
@@ -251,6 +335,13 @@ function potencia_seo_current_slug() {
 }
 
 function potencia_seo_override_title( $title ) {
+	$category_overrides = potencia_seo_category_overrides();
+	$category_slug      = potencia_seo_current_category_slug();
+
+	if ( '' !== $category_slug && isset( $category_overrides[ $category_slug ]['title'] ) ) {
+		return $category_overrides[ $category_slug ]['title'];
+	}
+
 	$overrides = potencia_seo_overrides();
 	$slug      = potencia_seo_current_slug();
 
@@ -263,6 +354,13 @@ function potencia_seo_override_title( $title ) {
 add_filter( 'wpseo_title', 'potencia_seo_override_title', 25 );
 
 function potencia_seo_override_description( $description ) {
+	$category_overrides = potencia_seo_category_overrides();
+	$category_slug      = potencia_seo_current_category_slug();
+
+	if ( '' !== $category_slug && isset( $category_overrides[ $category_slug ]['desc'] ) ) {
+		return $category_overrides[ $category_slug ]['desc'];
+	}
+
 	$overrides = potencia_seo_overrides();
 	$slug      = potencia_seo_current_slug();
 
@@ -610,6 +708,8 @@ function potencia_ga4_event_tracking_footer() {
 				method = 'email';
 			} else if (/(?:wa\.me|whatsapp\.com|whatsapp:\/\/)/i.test(href)) {
 				method = 'whatsapp';
+			} else if (/cal\.com/i.test(href)) {
+				method = 'booking';
 			}
 
 			if (method) {
@@ -688,11 +788,11 @@ function potencia_ga4_event_tracking_footer() {
 add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
 
 /**
- * Add a contact block with phone and WhatsApp links to the main landing pages.
+ * Add a booking/contact block to the main landing pages.
  *
- * The links are the trigger for the GA4 `contact` event. They are rendered
- * inside the page content (not floating) so they never overlap the cookie
- * banner or the scroll-to-top button.
+ * The booking link and the email link are the trigger for the GA4 `contact`
+ * event. They are rendered inside the page content (not floating) so they
+ * never overlap the cookie banner or the scroll-to-top button.
  */
 function potencia_contact_cta_block( $content ) {
 	if ( is_admin() || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
@@ -703,23 +803,22 @@ function potencia_contact_cta_block( $content ) {
 		return $content;
 	}
 
-	$phone_display = '+34 623 80 87 68';
-	$phone_href    = 'tel:+34623808768';
-	$whatsapp_href = 'https://wa.me/34623808768?text=' . rawurlencode( 'Hola, he visto la web de Potencia tu Empresa y quiero una consulta sobre IA para mi negocio de salud.' );
+	$booking_href = 'https://cal.com/skaldcraft-qyjnsb/15min';
+	$email_href   = 'mailto:contacto@potenciatuempresa.com';
 
 	ob_start();
 	?>
 	<section class="ptc-contact-cta" aria-labelledby="ptc-contact-cta-title">
 		<h2 class="ptc-contact-cta__title" id="ptc-contact-cta-title">¿Hablamos?</h2>
-		<p class="ptc-contact-cta__subtitle">Cuéntame tu caso por WhatsApp o por teléfono. Te respondo en horario laboral.</p>
+		<p class="ptc-contact-cta__subtitle">Reserva una llamada de 15 minutos o escríbeme por email. Te respondo en horario laboral.</p>
 		<div class="ptc-contact-cta__actions">
-			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--wa" href="<?php echo esc_url( $whatsapp_href ); ?>" target="_blank" rel="noopener noreferrer">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg>
-				<span>Escríbeme por WhatsApp</span>
+			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--booking" href="<?php echo esc_url( $booking_href ); ?>" target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm14 8H3v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9zM5 6a1 1 0 0 0-1 1v1h16V7a1 1 0 0 0-1-1H5z"/><path fill="currentColor" d="M11 11h2v2h-2zm-4 0h2v2H7zm8 0h2v2h-2zm-4 4h2v2h-2zm-4 0h2v2H7z"/></svg>
+				<span>Concertar cita</span>
 			</a>
-			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--tel" href="<?php echo esc_url( $phone_href ); ?>">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.54 15.54 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
-				<span>Llamar al <?php echo esc_html( $phone_display ); ?></span>
+			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--email" href="<?php echo esc_url( $email_href ); ?>">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.5 2L12 12.4 19.5 7h-15zM4 8.4V17h16V8.4l-8 5.8-8-5.8z"/></svg>
+				<span>Escríbeme por email</span>
 			</a>
 		</div>
 	</section>
@@ -727,6 +826,26 @@ function potencia_contact_cta_block( $content ) {
 	return $content . ob_get_clean();
 }
 add_filter( 'the_content', 'potencia_contact_cta_block', 20 );
+
+/**
+ * Fix legacy links stored in the page builder content.
+ *
+ * The homepage still points "Contáctame" to /contacto//#contactar, which
+ * triggers a 301 and loses the anchor, and links to the retired
+ * /automatizar-agenda-ia/ landing. Rewrite them at render time so the stored
+ * content does not have to be edited page by page.
+ */
+function potencia_fix_content_links( $content ) {
+	if ( is_admin() ) {
+		return $content;
+	}
+
+	$content = str_replace( '/contacto//#contactar', '/contacto/#contactar', $content );
+	$content = str_replace( '/automatizar-agenda-ia/', '/herramientas/happyschedule/', $content );
+
+	return $content;
+}
+add_filter( 'the_content', 'potencia_fix_content_links', 5 );
 
 /**
  * Add the CookieAlert banner to the footer.
