@@ -710,6 +710,9 @@ function potencia_ga4_event_tracking_footer() {
 				method = 'whatsapp';
 			} else if (/cal\.com/i.test(href)) {
 				method = 'booking';
+			} else if (/\/cdn-cgi\/l\/email-protection/i.test(href)) {
+				// Cloudflare rewrites mailto: links to this obfuscated URL.
+				method = 'email';
 			}
 
 			if (method) {
@@ -828,24 +831,36 @@ function potencia_contact_cta_block( $content ) {
 add_filter( 'the_content', 'potencia_contact_cta_block', 20 );
 
 /**
- * Fix legacy links stored in the page builder content.
+ * Fix legacy links that bypass the_content.
  *
- * The homepage still points "Contáctame" to /contacto//#contactar, which
- * triggers a 301 and loses the anchor, and links to the retired
- * /automatizar-agenda-ia/ landing. Rewrite them at render time so the stored
- * content does not have to be edited page by page.
+ * The homepage stores /contacto//#contactar inside an Elementor widget and
+ * the Astra header button points to the retired /automatizar-agenda-ia/
+ * landing. Both are rendered outside the_content (Elementor element cache and
+ * the theme header), so rewrite the final HTML as a safety net.
  */
-function potencia_fix_content_links( $content ) {
-	if ( is_admin() ) {
-		return $content;
+function potencia_start_link_rewrite_buffer() {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || is_feed() || is_robots() || is_trackback() ) {
+		return;
 	}
 
-	$content = str_replace( '/contacto//#contactar', '/contacto/#contactar', $content );
-	$content = str_replace( '/automatizar-agenda-ia/', '/herramientas/happyschedule/', $content );
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		return;
+	}
 
-	return $content;
+	ob_start( 'potencia_rewrite_output_links' );
 }
-add_filter( 'the_content', 'potencia_fix_content_links', 5 );
+add_action( 'template_redirect', 'potencia_start_link_rewrite_buffer', 1 );
+
+function potencia_rewrite_output_links( $html ) {
+	if ( ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
+
+	$html = str_replace( '/contacto//#contactar', '/contacto/#contactar', $html );
+	$html = str_replace( '/automatizar-agenda-ia/', '/herramientas/happyschedule/', $html );
+
+	return $html;
+}
 
 /**
  * Add the CookieAlert banner to the footer.
