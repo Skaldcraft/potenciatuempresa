@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.25
+Version: 1.1.26
 Text Domain: astra-child
 */
 
@@ -804,5 +804,102 @@ select option:hover,
 @media (max-width: 544px) {
   .site-footer {
     padding: 20px 24px;
+  }
+}
+
+/* Bloque de contacto (home y /contacto/): enlaces tel: y WhatsApp que
+   disparan el evento GA4 `contact`. */
+.ptc-contact-cta {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 48px auto 24px;
+  padding: 36px 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.ptc-contact-cta__title {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ptc-contact-cta__subtitle {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+}
+
+.ptc-contact-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ptc-contact-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ptc-contact-cta__btn:hover,
+.ptc-contact-cta__btn:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+}
+
+.ptc-contact-cta__btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.ptc-contact-cta__btn--wa {
+  background-color: #25d366;
+  color: #08331b;
+}
+
+.ptc-contact-cta__btn--wa:hover,
+.ptc-contact-cta__btn--wa:focus {
+  color: #08331b;
+}
+
+.ptc-contact-cta__btn--tel {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.ptc-contact-cta__btn--tel:hover,
+.ptc-contact-cta__btn--tel:focus {
+  color: #0f172a;
+}
+
+@media (max-width: 544px) {
+  .ptc-contact-cta {
+    margin: 32px 12px 16px;
+    padding: 26px 18px;
+  }
+
+  .ptc-contact-cta__actions {
+    flex-direction: column;
+  }
+
+  .ptc-contact-cta__btn {
+    width: 100%;
   }
 }

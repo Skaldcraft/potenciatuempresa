@@ -688,6 +688,47 @@ function potencia_ga4_event_tracking_footer() {
 add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
 
 /**
+ * Add a contact block with phone and WhatsApp links to the main landing pages.
+ *
+ * The links are the trigger for the GA4 `contact` event. They are rendered
+ * inside the page content (not floating) so they never overlap the cookie
+ * banner or the scroll-to-top button.
+ */
+function potencia_contact_cta_block( $content ) {
+	if ( is_admin() || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+
+	if ( ! ( is_front_page() || is_page( 'contacto' ) ) ) {
+		return $content;
+	}
+
+	$phone_display = '+34 623 80 87 68';
+	$phone_href    = 'tel:+34623808768';
+	$whatsapp_href = 'https://wa.me/34623808768?text=' . rawurlencode( 'Hola, he visto la web de Potencia tu Empresa y quiero una consulta sobre IA para mi negocio de salud.' );
+
+	ob_start();
+	?>
+	<section class="ptc-contact-cta" aria-labelledby="ptc-contact-cta-title">
+		<h2 class="ptc-contact-cta__title" id="ptc-contact-cta-title">¿Hablamos?</h2>
+		<p class="ptc-contact-cta__subtitle">Cuéntame tu caso por WhatsApp o por teléfono. Te respondo en horario laboral.</p>
+		<div class="ptc-contact-cta__actions">
+			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--wa" href="<?php echo esc_url( $whatsapp_href ); ?>" target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg>
+				<span>Escríbeme por WhatsApp</span>
+			</a>
+			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--tel" href="<?php echo esc_url( $phone_href ); ?>">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.54 15.54 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+				<span>Llamar al <?php echo esc_html( $phone_display ); ?></span>
+			</a>
+		</div>
+	</section>
+	<?php
+	return $content . ob_get_clean();
+}
+add_filter( 'the_content', 'potencia_contact_cta_block', 20 );
+
+/**
  * Add the CookieAlert banner to the footer.
  */
 function potencia_cookiealert_banner_footer() {
