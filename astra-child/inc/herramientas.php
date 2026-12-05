@@ -16,6 +16,10 @@ return array(
 	'happyschedule' => array(
 		'nombre'    => 'HappySchedule',
 		'slug'      => 'happyschedule',
+		'titulo'  => 'Gestión de citas y recordatorios',
+		'resumen' => 'Reduce ausencias, automatiza confirmaciones y libera horas cada semana.',
+		'icono'   => 'calendario',
+		'fecha'   => '2026-10-01',
 		'estado'    => 'activa',
 		'landing'   => '/herramientas/happyschedule/',
 		'anchor'    => 'planes',
@@ -31,6 +35,7 @@ return array(
 		'fecha'     => '', // AAAA-MM-DD de lanzamiento: ordena "las últimas".
 		'redirects' => array(
 			'/automatizar-agenda-ia/' => '/herramientas/happyschedule/',
+
 		),
 	),
 
@@ -47,7 +52,6 @@ return array(
 		'icono'     => 'educacion',
 		'fecha'     => '',
 		'redirects' => array(),
-		'notas'     => 'Sin landing interna: crear /herramientas/edu/ y confirmar precio y estado de pago.',
 	),
 
 	'clientflow' => array(
