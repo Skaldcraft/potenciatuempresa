@@ -820,22 +820,25 @@ function potencia_contact_cta_block( $content ) {
 	}
 
 	$booking_href = 'https://cal.com/skaldcraft-qyjnsb/15min';
-	$email_href   = 'mailto:contacto@potenciatuempresa.com';
+	$form_href    = home_url( '/contacto/#contactar' );
+	$is_contact   = is_page( 'contacto' );
 
 	ob_start();
 	?>
 	<section class="ptc-contact-cta" aria-labelledby="ptc-contact-cta-title">
 		<h2 class="ptc-contact-cta__title" id="ptc-contact-cta-title">¿Hablamos?</h2>
-		<p class="ptc-contact-cta__subtitle">Reserva una llamada de 15 minutos o escríbeme por email. Te respondo en horario laboral.</p>
+		<p class="ptc-contact-cta__subtitle"><?php echo $is_contact ? 'Reserva una llamada de 15 minutos y vemos tu caso en directo.' : 'Reserva una llamada de 15 minutos o escríbeme desde el formulario de contacto.'; ?></p>
 		<div class="ptc-contact-cta__actions">
 			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--booking" href="<?php echo esc_url( $booking_href ); ?>" target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm14 8H3v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9zM5 6a1 1 0 0 0-1 1v1h16V7a1 1 0 0 0-1-1H5z"/><path fill="currentColor" d="M11 11h2v2h-2zm-4 0h2v2H7zm8 0h2v2h-2zm-4 4h2v2h-2zm-4 0h2v2H7z"/></svg>
 				<span>Concertar cita</span>
 			</a>
-			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--email" href="<?php echo esc_url( $email_href ); ?>">
+			<?php if ( ! $is_contact ) : ?>
+			<a class="ptc-contact-cta__btn ptc-contact-cta__btn--email" href="<?php echo esc_url( $form_href ); ?>">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.5 2L12 12.4 19.5 7h-15zM4 8.4V17h16V8.4l-8 5.8-8-5.8z"/></svg>
 				<span>Escríbeme por email</span>
 			</a>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php
