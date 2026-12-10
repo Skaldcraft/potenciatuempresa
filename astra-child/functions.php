@@ -872,6 +872,13 @@ function potencia_rewrite_output_links( $html ) {
 	$html = str_replace( '/contacto//#contactar', '/contacto/#contactar', $html );
 	$html = str_replace( '/automatizar-agenda-ia/', '/herramientas/happyschedule/', $html );
 
+	// Homepage CTA: "Contáctame" must behave like "Saber más" (same tab, same URL).
+	$html = str_replace(
+		' href="https://potenciatuempresa.com/contacto/#contactar" target="_blank"',
+		' href="https://potenciatuempresa.com/contacto/"',
+		$html
+	);
+
 	return $html;
 }
 
@@ -1007,7 +1014,10 @@ function potencia_cookiealert_banner_footer() {
           'position' => 'bottom-right',
           'manageTabPosition' => 'bottom-left',
           'cookieName' => 'cookiealert_consent',
-          'cookieMaxAge' => 7776000,
+          // 180 días: no se vuelve a mostrar hasta que expire o el usuario cambie preferencias.
+          // Cumple la normativa (consentimiento revocable en cualquier momento desde la pestaña)
+          // y minimiza molestias. Si cambias la política/categorías, sube consentVersion.
+          'cookieMaxAge' => 15552000,
           'consentVersion' => 1,
           'showManageTab' => true,
           'texts' => $translations[$lang]['texts'],
