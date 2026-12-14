@@ -435,35 +435,6 @@ function potencia_noindex_feeds() {
 add_action( 'template_redirect', 'potencia_noindex_feeds', 1 );
 
 /**
- * Amplía robots.txt con rutas que no deben rastrearse.
- *
- * /cdn-cgi/l/email-protection lo genera Cloudflare al ofuscar el correo y
- * devuelve 404 en el origen: bloquearlo evita que Google lo registre como
- * página no encontrada. Los feeds ya llevan noindex; aquí se ahorra rastreo.
- */
-function potencia_robots_txt( $output, $public ) {
-	if ( ! $public ) {
-		return $output;
-	}
-
-	$extra = array(
-		'Disallow: /cdn-cgi/l/email-protection',
-		'Disallow: /feed/',
-		'Disallow: /*/feed/',
-		'Disallow: /comments/feed/',
-	);
-
-	foreach ( $extra as $line ) {
-		if ( false === strpos( $output, $line ) ) {
-			$output .= $line . "\n";
-		}
-	}
-
-	return $output;
-}
-add_filter( 'robots_txt', 'potencia_robots_txt', 20, 2 );
-
-/**
  * Elimina el script de emojis de WordPress.
  *
  * Ya no se usa en el contenido y añadía una petición extra que Googlebot
@@ -844,12 +815,31 @@ function potencia_ga4_event_tracking_footer() {
 add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
 
 /**
- * Keep mockup/landing HTML files inside the theme out of the index.
+ * Ajusta robots.txt: excluye la maqueta del tema y rutas que no deben rastrearse.
+ *
+ * /cdn-cgi/l/email-protection lo genera Cloudflare al ofuscar el correo y
+ * devuelve 404 en el origen: bloquearlo evita que Google lo registre como
+ * página no encontrada. Los feeds ya llevan noindex; aquí se ahorra rastreo.
  */
 function potencia_robots_txt( $output, $public ) {
-	if ( $public ) {
-		$output .= "\n# Maquetas y landings estáticas del tema\n";
-		$output .= "Disallow: /wp-content/themes/astra-child/assets/potencia-tu-empresa-landing.html\n";
+	if ( ! $public ) {
+		return $output;
+	}
+
+	$output .= "\n# Maquetas y landings estáticas del tema\n";
+	$output .= "Disallow: /wp-content/themes/astra-child/assets/potencia-tu-empresa-landing.html\n";
+
+	$extra = array(
+		'Disallow: /cdn-cgi/l/email-protection',
+		'Disallow: /feed/',
+		'Disallow: /*/feed/',
+		'Disallow: /comments/feed/',
+	);
+
+	foreach ( $extra as $line ) {
+		if ( false === strpos( $output, $line ) ) {
+			$output .= $line . "\n";
+		}
 	}
 
 	return $output;
