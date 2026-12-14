@@ -834,6 +834,9 @@ function potencia_robots_txt( $output, $public ) {
 		'Disallow: /feed/',
 		'Disallow: /*/feed/',
 		'Disallow: /comments/feed/',
+		'Disallow: /tag/',
+		'Disallow: /author/',
+		'Disallow: /wp-login.php',
 	);
 
 	foreach ( $extra as $line ) {
