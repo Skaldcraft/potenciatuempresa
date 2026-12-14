@@ -435,6 +435,59 @@ function potencia_noindex_feeds() {
 add_action( 'template_redirect', 'potencia_noindex_feeds', 1 );
 
 /**
+ * Amplía robots.txt con rutas que no deben rastrearse.
+ *
+ * /cdn-cgi/l/email-protection lo genera Cloudflare al ofuscar el correo y
+ * devuelve 404 en el origen: bloquearlo evita que Google lo registre como
+ * página no encontrada. Los feeds ya llevan noindex; aquí se ahorra rastreo.
+ */
+function potencia_robots_txt( $output, $public ) {
+	if ( ! $public ) {
+		return $output;
+	}
+
+	$extra = array(
+		'Disallow: /cdn-cgi/l/email-protection',
+		'Disallow: /feed/',
+		'Disallow: /*/feed/',
+		'Disallow: /comments/feed/',
+	);
+
+	foreach ( $extra as $line ) {
+		if ( false === strpos( $output, $line ) ) {
+			$output .= $line . "\n";
+		}
+	}
+
+	return $output;
+}
+add_filter( 'robots_txt', 'potencia_robots_txt', 20, 2 );
+
+/**
+ * Elimina el script de emojis de WordPress.
+ *
+ * Ya no se usa en el contenido y añadía una petición extra que Googlebot
+ * rastreaba en cada versión (wp-emoji-release.min.js?ver=...).
+ */
+function potencia_disable_wp_emoji() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+	add_filter(
+		'tiny_mce_plugins',
+		function ( $plugins ) {
+			return is_array( $plugins ) ? array_diff( $plugins, array( 'wpemoji' ) ) : $plugins;
+		}
+	);
+}
+add_action( 'init', 'potencia_disable_wp_emoji' );
+
+/**
  * Send the noindex header for the resources page while it is unfinished.
  *
  * The meta tag already covers HTML, but the header keeps the same rule if
