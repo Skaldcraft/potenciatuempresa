@@ -1732,6 +1732,7 @@ function potencia_redirect_known_404s() {
 		'/gestion-automatica-citas'                                => '/herramientas/happyschedule/',
 		'/asesoría-acompañamiento-ia'                              => '/asesoria-acompanamiento-ia/',
 		'/10-articulos/15-el-costo-de-ventas-parte-i'              => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
+		'/10-'                                                     => '/category/mas-ingresos-estables-retencion-y-estrategia-ia/',
 		'/fidelizar-clientes-con-newsletter'                       => '/category/mas-pacientes-captacion-y-marketing/',
 		'/beneficios-email-marketing-en-construccion-sostenible'   => '/herramientas/everpost/',
 		'/lecciones-liderazgo-resiliencia-lincoln'                 => '/',
