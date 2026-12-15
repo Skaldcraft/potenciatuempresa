@@ -1,4 +1,4 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.1
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.15
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
@@ -13,7 +13,9 @@
    v2.11: móvil: recorte horizontal con clip para que el menú sticky funcione.
    v2.12: skills: márgenes laterales algo mayores (catálogo y skill individual, sin tocar el hero), frase de cierre de "Cómo funciona" centrada y acordeón FAQ restaurado.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
-   Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
+   Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. 
+   v2.13–v2.15: landings de utilidad (.ce-root--utility): escala compacta, ancho --ce-wrap y sistema de color integrado (azul oscuro = rótulos, verde #355E3B = contenido, índigo = acción; botón principal invertido en hover; panel «Para quién es»)
+*/
 
 :root {
   --ce-indigo: #2235DD;       /* measured from the live site */
@@ -1020,3 +1022,84 @@ body:has(.ce-skills-hero) {
 
 /* v2.12 — Aviso de salud: separación entre sus dos párrafos. */
 .ce-root .ce-skills-intro .ce-notice p + p { margin-top: 16px; }
+
+/* v2.15 — Landings de utilidad (.ce-root--utility): sistema de color integrado + escala compacta.
+   Reparto de roles (aplica a toda la página, no solo a un bloque):
+   · Índigo  = acción: botones principales (se invierten al pasar el cursor: fondo blanco, texto azul), foco, cierre.
+   · Azul oscuro = rótulos de sección (eyebrows) y títulos de bloque.
+   · Verde   = contenido: enlaces, iconos, números, checks, línea de tarjetas, avisos, fondos suaves, botones secundarios.
+   · Lavanda / blanco = fondos neutros · Navy = solo el cierre.
+   Ancho: variable --ce-wrap (1040 estrecho · 1120 por defecto · 1200 amplio). */
+.ce-root.ce-root--utility{
+  --ce-green:#355E3B; --ce-green-dark:#2B4A30; --ce-green-soft:#F3F7F3; --ce-green-line:#D5E3D6; --ce-blue-deep:#18238F;
+  --ce-wrap:1120px;
+  font-size:16px;
+  width:100vw; max-width:100vw; margin-left:calc(50% - 50vw);
+}
+body:has(.ce-root--utility){ overflow-x:clip; }
+
+/* Contenedor y ritmo */
+.ce-root.ce-root--utility .ce-container{ max-width:var(--ce-wrap); margin-inline:auto; padding-inline:clamp(20px,4vw,40px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section{ padding-block:clamp(36px,4.2vw,60px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section--hero{ padding-block:clamp(24px,3vw,40px) clamp(32px,3.5vw,48px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section--navy{ padding-block:clamp(48px,5vw,72px); }
+.ce-root.ce-root--utility .ce-grid-2,.ce-root.ce-root--utility .ce-grid-3{ gap:clamp(14px,1.8vw,22px); }
+.ce-root.ce-root--utility .ce-split{ gap:clamp(24px,4vw,56px); }
+.ce-root.ce-root--utility .ce-head--wide,.ce-root.ce-root--utility .ce-head--center.ce-head--wide{ max-width:720px; margin-bottom:24px; }
+
+/* Tipografía */
+.ce-root.ce-root--utility.ce-root--compact.ce-root h1{ font-size:clamp(28px,2.8vw,36px); line-height:1.15; }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h2{ font-size:clamp(22px,2vw,27px); line-height:1.22; }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h3{ font-size:clamp(17px,1.2vw,19px); }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h4{ font-size:16px; }
+.ce-root.ce-root--utility .ce-lead{ font-size:clamp(16px,1.15vw,18px); }
+.ce-root.ce-root--utility p{ margin-bottom:12px; }
+.ce-root.ce-root--utility .ce-card p{ font-size:15px; }
+.ce-root.ce-root--utility .ce-small{ font-size:14px; }
+.ce-root.ce-root--utility .ce-label{ font-size:13px; letter-spacing:.12em; margin-bottom:10px; }
+.ce-root.ce-root--utility .ce-list li{ font-size:15px; margin-bottom:10px; }
+
+/* Botones y tarjetas */
+.ce-root.ce-root--utility .ce-btn{ min-height:46px; padding:10px 22px; font-size:15px; border:1.5px solid var(--ce-indigo); }
+.ce-root.ce-root--utility .ce-btn--secondary{ border-color:var(--ce-green); }
+/* Botón principal azul: se invierte al pasar el cursor (fondo blanco, texto azul) */
+.ce-root.ce-root--utility .ce-btn{ transition:background 180ms ease,color 180ms ease,border-color 180ms ease; }
+.ce-root.ce-root.ce-root--utility a.ce-btn:not(.ce-btn--secondary):is(:hover,:focus-visible){ background:#ffffff; color:var(--ce-indigo); border-color:var(--ce-indigo); filter:none; transform:none; }
+.ce-root.ce-root--utility.ce-root--compact .ce-card{ border-radius:12px; padding:clamp(18px,2vw,26px); border-top:3px solid var(--ce-green); }
+.ce-root.ce-root--utility .ce-icon-circle{ width:44px; height:44px; margin-bottom:14px; background:var(--ce-green-soft); color:var(--ce-green); }
+.ce-root.ce-root--utility .ce-icon-circle svg{ width:20px; height:20px; }
+.ce-root.ce-root--utility .ce-step{ gap:16px; }
+.ce-root.ce-root--utility .ce-step-num{ width:44px; height:44px; font-size:20px; background:var(--ce-green-soft); color:var(--ce-green); }
+
+/* Verde = contenido (integrado en toda la página) */
+.ce-root.ce-root--utility .ce-label--indigo{ color:var(--ce-blue-deep); }
+.ce-root.ce-root--utility .ce-head h2::after{ content:""; display:block; width:40px; height:3px; margin-top:12px; background:var(--ce-green); border-radius:2px; }
+.ce-root.ce-root--utility .ce-head--center h2::after{ margin-inline:auto; }
+.ce-root.ce-root.ce-root--utility .ce-section:not(.ce-section--navy) a.ce-link:is(:link,:visited,:active){ color:var(--ce-green); }
+.ce-root.ce-root.ce-root--utility .ce-section:not(.ce-section--navy) a.ce-link:is(:hover,:focus){ color:var(--ce-green-dark); }
+.ce-root.ce-root--utility .ce-list--check li::before,.ce-root.ce-root--utility .ce-list li svg{ color:var(--ce-green); }
+.ce-root.ce-root--utility .ce-notice{ background:var(--ce-green-soft); border:1px solid var(--ce-green-line); border-left:3px solid var(--ce-green); border-radius:10px; }
+.ce-root.ce-root--utility .ce-about-text::before,.ce-root.ce-root--utility .ce-quote::before{ background:var(--ce-green); opacity:.7; }
+.ce-root.ce-root--utility .ce-shot{ border-color:rgba(53,94,59,.28); }
+.ce-root.ce-root--utility .ce-faq details{ border-radius:12px; border-left:3px solid var(--ce-green); }
+.ce-root.ce-root--utility .ce-faq summary{ font-size:16px; }
+.ce-root.ce-root--utility .ce-faq summary::after{ color:var(--ce-green); }
+.ce-root.ce-root--utility .ce-hero-note{ color:var(--ce-green-dark); font-weight:500; }
+.ce-root.ce-root.ce-root--utility a.ce-btn--secondary:is(:link,:visited,:active){ color:var(--ce-green); border-color:var(--ce-green); }
+.ce-root.ce-root.ce-root--utility a.ce-btn--secondary:is(:hover,:focus){ background:var(--ce-green-dark); border-color:var(--ce-green-dark); color:#fff; filter:none; }
+.ce-root.ce-root--utility .ce-section--soft{ background:var(--ce-green-soft); }
+
+/* «Para quién es»: panel en dos mitades (cabecera verde suave + texto) */
+.ce-root.ce-root--utility .ce-about--panel{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:0; align-items:stretch; background:#ffffff; border-radius:16px; box-shadow:var(--ce-shadow); overflow:hidden; border-top:3px solid var(--ce-green); }
+.ce-root.ce-root--utility .ce-about--panel .ep-about-head{ background:var(--ce-green-soft); padding:clamp(22px,3vw,36px); border-right:1px solid var(--ce-green-line); display:flex; flex-direction:column; justify-content:center; }
+.ce-root.ce-root.ce-root--utility .ce-about--panel .ce-about-text{ padding:clamp(22px,3vw,36px); align-self:center; }
+.ce-root.ce-root.ce-root--utility .ce-about--panel .ce-about-text::before{ display:none; }
+.ce-root.ce-root--utility .ce-about--panel .ce-icon-circle{ background:#ffffff; margin-bottom:14px; }
+
+@media (max-width:768px){
+  .ce-root.ce-root--utility{ font-size:16px; }
+  .ce-root.ce-root--utility.ce-root--compact .ce-section{ padding-block:28px; }
+  .ce-root.ce-root--utility .ce-btn{ width:100%; }
+  .ce-root.ce-root--utility .ce-about--panel{ grid-template-columns:1fr; }
+  .ce-root.ce-root--utility .ce-about--panel .ep-about-head{ border-right:0; border-bottom:1px solid var(--ce-green-line); }
+}
