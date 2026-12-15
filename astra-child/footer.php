@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a href="<?php echo esc_url( home_url( '/condiciones-de-contratacion/' ) ); ?>">Condiciones de contratación</a>
 			</div>
 			<div class="footer-copyright">
-				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a> | <a href="<?php echo esc_url( home_url( '/education-hub/' ) ); ?>">Education Hub</a> &mdash; Plataforma de gestión para academias y centros de formación.
+				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a> | <a href="<?php echo esc_url( home_url( '/herramientas/education-hub/' ) ); ?>">Education Hub</a> &mdash; Plataforma de gestión para academias y centros de formación.
 			</div>
 		</div>
 	</div><!-- .site-info -->

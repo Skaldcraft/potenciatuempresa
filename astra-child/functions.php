@@ -1774,15 +1774,30 @@ function potencia_add_herramientas_rewrite_rules() {
 add_action( 'init', 'potencia_add_herramientas_rewrite_rules' );
 
 /**
- * Volca las reglas una sola vez tras el despliegue.
+ * Volca las reglas cuando cambia el conjunto de landings del registro.
+ *
+ * Sin esto, una herramienta nueva (o trasladada a /herramientas/) no
+ * resolveria su URL hasta guardar los enlaces permanentes a mano.
  */
 function potencia_flush_herramientas_rewrites() {
-	if ( get_option( 'potencia_herramientas_rewrites_flushed' ) ) {
+	$registry = potencia_herramientas_registry();
+	$slugs    = array();
+
+	foreach ( $registry as $slug => $tool ) {
+		if ( ! empty( $tool['landing'] ) ) {
+			$slugs[] = $slug;
+		}
+	}
+
+	sort( $slugs );
+	$hash = md5( implode( ',', $slugs ) );
+
+	if ( get_option( 'potencia_herramientas_rewrites_flushed' ) === $hash ) {
 		return;
 	}
 
 	flush_rewrite_rules( false );
-	update_option( 'potencia_herramientas_rewrites_flushed', '1' );
+	update_option( 'potencia_herramientas_rewrites_flushed', $hash );
 }
 add_action( 'init', 'potencia_flush_herramientas_rewrites', 20 );
 

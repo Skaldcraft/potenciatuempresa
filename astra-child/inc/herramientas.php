@@ -35,19 +35,25 @@ return array(
 		),
 	),
 
-	'edu' => array(
-		'nombre'    => 'Formadores en salud',
-		'slug'      => 'edu',
+	'education-hub' => array(
+		'nombre'    => 'Education Hub',
+		'slug'      => 'education-hub',
 		'estado'    => 'activa',
-		'landing'   => '',
-		'card_url'  => 'https://edu.potenciatuempresa.com/',
+		'landing'   => '/herramientas/education-hub/',
+		'anchor'    => 'planes',
 		'app'       => 'https://edu.potenciatuempresa.com/',
+		'login'     => 'https://edu.potenciatuempresa.com/login',
+		'registro'  => 'https://edu.potenciatuempresa.com/trial',
+		'demo'      => '',
+		'precio'    => 'Prueba gratuita de 14 dias; planes en la landing. Fuente de verdad: la aplicacion.',
 		'marca'     => 'Skaldcraft',
 		'titulo'    => 'Para formadores en salud',
 		'resumen'   => 'Controla todo lo relacionado con tus alumnos de forma sencilla y con toda la información al día.',
 		'icono'     => 'educacion',
 		'fecha'     => '',
-		'redirects' => array(),
+		'redirects' => array(
+			'/education-hub/' => '/herramientas/education-hub/',
+		),
 	),
 
 	'clientflow' => array(
