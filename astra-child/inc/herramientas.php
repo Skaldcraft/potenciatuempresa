@@ -29,10 +29,6 @@ return array(
 		'demo'      => 'https://happyschedule.potenciatuempresa.com/demo',
 		'precio'    => 'Demo libre sin registro; prueba de 14 dias y plan de pago. Fuente de verdad: la aplicacion.',
 		'marca'     => 'Skaldcraft',
-		'titulo'    => 'Gestión de citas y recordatorios',
-		'resumen'   => 'Reduce ausencias, automatiza confirmaciones y libera horas cada semana.',
-		'icono'     => 'calendario',
-		'fecha'     => '', // AAAA-MM-DD de lanzamiento: ordena "las últimas".
 		'redirects' => array(
 			'/automatizar-agenda-ia/' => '/herramientas/happyschedule/',
 
