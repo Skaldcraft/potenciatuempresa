@@ -815,7 +815,7 @@ function potencia_ga4_event_tracking_footer() {
 add_action( 'wp_footer', 'potencia_ga4_event_tracking_footer', 20 );
 
 /**
- * Ajusta robots.txt: excluye la maqueta del tema y rutas que no deben rastrearse.
+ * Ajusta robots.txt: excluye rutas que no deben rastrearse.
  *
  * /cdn-cgi/l/email-protection lo genera Cloudflare al ofuscar el correo y
  * devuelve 404 en el origen: bloquearlo evita que Google lo registre como
@@ -826,15 +826,11 @@ function potencia_robots_txt( $output, $public ) {
 		return $output;
 	}
 
-	$output .= "\n# Maquetas y landings estáticas del tema\n";
-	$output .= "Disallow: /wp-content/themes/astra-child/assets/potencia-tu-empresa-landing.html\n";
-
 	$extra = array(
 		'Disallow: /cdn-cgi/l/email-protection',
 		'Disallow: /feed/',
 		'Disallow: /*/feed/',
 		'Disallow: /comments/feed/',
-		'Disallow: /tag/',
 		'Disallow: /author/',
 		'Disallow: /wp-login.php',
 	);
@@ -1736,9 +1732,6 @@ function potencia_redirect_known_404s() {
 		'/fidelizar-clientes-con-newsletter'                       => '/category/mas-pacientes-captacion-y-marketing/',
 		'/beneficios-email-marketing-en-construccion-sostenible'   => '/herramientas/everpost/',
 		'/lecciones-liderazgo-resiliencia-lincoln'                 => '/',
-		'/wp-content/uploads/*'                                    => '/',
-		'/wp-content/plugins/*'                                    => '/',
-		'/*'                                                       => '/',
 	);
 
 	foreach ( array( $path, $decoded ) as $candidate ) {
