@@ -1,4 +1,4 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.1
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.13
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
@@ -13,7 +13,9 @@
    v2.11: móvil: recorte horizontal con clip para que el menú sticky funcione.
    v2.12: skills: márgenes laterales algo mayores (catálogo y skill individual, sin tocar el hero), frase de cierre de "Cómo funciona" centrada y acordeón FAQ restaurado.
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
-   Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. */
+   Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. 
+   v2.13: landings de utilidad (.ce-root--utility): escala más contenida, contenedor 1160 px y verde de acento #355E3B
+*/
 
 :root {
   --ce-indigo: #2235DD;       /* measured from the live site */
@@ -1020,3 +1022,56 @@ body:has(.ce-skills-hero) {
 
 /* v2.12 — Aviso de salud: separación entre sus dos párrafos. */
 .ce-root .ce-skills-intro .ce-notice p + p { margin-top: 16px; }
+
+/* v2.13 — Landings de utilidad: escala más madura, contenedor acotado y verde de acento.
+   Opt-in con .ce-root--utility (junto a .ce-root--compact). No afecta a otras páginas.
+   Verde #355E3B = acento secundario (≈10 %): detalles, iconos, fondos suaves y botones secundarios.
+   El índigo sigue siendo el color de los CTA principales, enlaces y foco; el navy, solo el cierre. */
+.ce-root.ce-root--utility{
+  --ce-green: #355E3B;
+  --ce-green-dark: #2B4A30;
+  --ce-green-soft: #F3F7F3;
+  --ce-green-line: #D5E3D6;
+  font-size: 17px;
+}
+/* Contenedor y ritmo */
+.ce-root.ce-root--utility .ce-container{ max-width: 1160px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section{ padding-block: clamp(40px, 5vw, 72px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section--hero{ padding-block: clamp(28px, 3.5vw, 48px) clamp(36px, 4vw, 56px); }
+.ce-root.ce-root--utility.ce-root--compact .ce-section--navy{ padding-block: clamp(56px, 6vw, 88px); }
+.ce-root.ce-root--utility .ce-grid-2, .ce-root.ce-root--utility .ce-grid-3{ gap: clamp(16px, 2vw, 24px); }
+.ce-root.ce-root--utility .ce-split{ gap: clamp(28px, 4.5vw, 64px); }
+.ce-root.ce-root--utility .ce-head--wide, .ce-root.ce-root--utility .ce-head--center.ce-head--wide{ max-width: 760px; }
+/* Tipografía */
+.ce-root.ce-root--utility.ce-root--compact.ce-root h1{ font-size: clamp(30px, 3.2vw, 40px); }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h2{ font-size: clamp(24px, 2.3vw, 30px); }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h3{ font-size: clamp(18px, 1.4vw, 20px); }
+.ce-root.ce-root--utility.ce-root--compact.ce-root h4{ font-size: clamp(17px, 1.2vw, 18px); }
+.ce-root.ce-root--utility .ce-lead{ font-size: clamp(17px, 1.3vw, 19px); }
+.ce-root.ce-root--utility .ce-card p{ font-size: 16px; }
+.ce-root.ce-root--utility .ce-small{ font-size: 15px; }
+.ce-root.ce-root--utility .ce-label{ font-size: 14px; letter-spacing: 0.12em; }
+.ce-root.ce-root--utility .ce-label--indigo{ color: var(--ce-green); }
+/* Botones, tarjetas e iconos más sobrios */
+.ce-root.ce-root--utility .ce-btn{ min-height: 48px; padding: 11px 26px; font-size: 16px; }
+.ce-root.ce-root--utility.ce-root--compact .ce-card{ border-radius: 12px; padding: clamp(22px, 2.2vw, 30px); border-top: 3px solid var(--ce-green); }
+.ce-root.ce-root--utility .ce-icon-circle{ width: 48px; height: 48px; margin-bottom: 16px; background: var(--ce-green-soft); color: var(--ce-green); }
+.ce-root.ce-root--utility .ce-icon-circle svg{ width: 22px; height: 22px; }
+.ce-root.ce-root--utility .ce-step{ gap: 18px; }
+.ce-root.ce-root--utility .ce-step-num{ width: 52px; height: 52px; font-size: 22px; background: var(--ce-green-soft); color: var(--ce-green); }
+/* Verde en listas, avisos y acordeón */
+.ce-root.ce-root--utility .ce-list--check li::before, .ce-root.ce-root--utility .ce-list li svg{ color: var(--ce-green); }
+.ce-root.ce-root--utility .ce-notice{ background: var(--ce-green-soft); border-color: var(--ce-green-line); }
+.ce-root.ce-root--utility .ce-faq details{ border-radius: 12px; border-left: 3px solid var(--ce-green); }
+.ce-root.ce-root--utility .ce-faq summary::after{ color: var(--ce-green); }
+/* Botón secundario verde (los CTA principales siguen en índigo) */
+.ce-root.ce-root.ce-root--utility a.ce-btn--secondary:is(:link, :visited, :active){ color: var(--ce-green); border-color: var(--ce-green); }
+.ce-root.ce-root.ce-root--utility a.ce-btn--secondary:is(:hover, :focus){ background: var(--ce-green-dark); border-color: var(--ce-green-dark); color: #ffffff; filter: none; }
+/* Fondo verde suave: máx. 1 sección por página, nunca junto a otra canvas */
+.ce-root.ce-root--utility .ce-section--soft{ background: var(--ce-green-soft); }
+@media (max-width: 768px){
+  .ce-root.ce-root--utility{ font-size: 16px; }
+  .ce-root.ce-root--utility.ce-root--compact .ce-section{ padding-block: 32px; }
+  .ce-root.ce-root--utility .ce-btn{ width: 100%; }
+  .ce-root.ce-root--utility .ce-btn-row{ flex-direction: column; }
+}

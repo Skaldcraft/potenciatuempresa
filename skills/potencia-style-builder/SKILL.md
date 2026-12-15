@@ -16,11 +16,11 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 | File | When to read |
 |---|---|
 | `references/section-patterns.md` | **Always**: canonical HTML per section and the page-type → sequence table |
-| `assets/potencia-ce.css` | **Always** to check class names (copy of the live child-theme stylesheet, v2.12; the theme is the source of truth) |
+| `assets/potencia-ce.css` | **Always** to check class names (copy of the live child-theme stylesheet, v2.13; the theme is the source of truth) |
 | `references/landing-utility.md` + `assets/plantilla-landing-utilidad.html` | The page is the landing of a utility or tool: intake sheet, section map, flexibility rules, WordPress/registry steps |
 | `references/design-system.md` | A creative call isn't covered by a pattern; colours, type, radii, icon library, overrides block, forms |
 | `references/wordpress-astra.md` | Installing/reinstalling the stylesheet, Astra/Elementor conflicts, posts vs pages |
-| `scripts/verificar_pagina.py` | **Always** before delivering |
+| `scripts/verificar_pagina.py` | **Always** before delivering (v2.13: also checks palette, `ce-section--soft` rules, wrapper modifiers, legacy classes, inline styles, links, consent and FAQ JSON-LD) |
 
 ---
 
@@ -29,21 +29,21 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 | Topic | Rule |
 |---|---|
 | **Hero** | Pick by content. **Photo hero** (tinted full-bleed photo + overlap cards) for brand pages (home, services, about) when a real, bright, human photo exists. **Split hero** (text left; 3:2 image, buttons and guarantees line right; optional brand card) for any page about a concrete product/utility or whose visual is an app screenshot. **Plain hero** (compact, lavender) for forms, catalogs, confirmations and pages without imagery |
-| **Rhythm** | White ↔ lavender alternation; at most one indigo full-bleed section; the page closes with one navy band; indigo and navy are never adjacent |
+| **Rhythm** | White ↔ lavender alternation (utility landings: the demonstration section may use soft green `ce-section--soft`, max. 1 per page, never adjacent to a canvas section); at most one indigo full-bleed section; the page closes with one navy band; indigo and navy are never adjacent |
 | **Closing** | One closing band per content page: navy (`ce-section--navy` + `ce-cta`). The photo band (`ce-hero--band`) only when the user supplies a real photo for it. Form and confirmation pages have none |
-| **Eyebrows** | Small uppercase labels are **indigo** (`ce-label ce-label--indigo`); white on indigo, navy and photo backgrounds |
-| **Density** | `ce-root ce-root--compact` is the default rhythm; omit it only on pages that open with the photo hero, which keeps its large headline |
-| **Cards and icons** | White, 16px radius, soft shadow, no border; icons in lavender circles (bare solid indigo on the indigo section); icon library in `design-system.md` |
+| **Eyebrows** | Small uppercase labels use `ce-label ce-label--indigo` (the class name is kept); on utility landings (`ce-root--utility`) it renders **green**, elsewhere indigo; white on indigo, navy and photo backgrounds |
+| **Density** | `ce-root ce-root--compact` is the default rhythm; utility landings add `ce-root--utility` (h1 ≤ 40 px, h2 ≤ 30 px, body 17 px / 16 px mobile, container 1160 px, buttons 48 px, radius 12 px); omit it only on pages that open with the photo hero, which keeps its large headline |
+| **Cards and icons** | White, 16px radius, soft shadow, no border (utility landings: 12px radius, 3px green top line, icons 48px in soft-green circles); elsewhere icons in lavender circles (bare solid indigo on the indigo section); icon library in `design-system.md` |
 | **Quotes and examples** | Guillemets «…» always; no straight quotes in visible text |
 | **Imagery** | Hero image 3:2 (1200×800, `fetchpriority="high"`); supporting images 4:3 (1200×900, `loading="lazy"`); app screenshots with `ce-photo ce-shot`; real brand photos with square corners; always a descriptive `alt` |
 | **Components** | Steps 2×2, notice, check list, FAQ, about block, demonstration flow and plan cards are standard; reuse them instead of inventing new ones |
-| **Output mode** | Site mode by default (the stylesheet is installed in the child theme): `<div class="ce-root ce-root--compact">` + the small overrides block + sections. Standalone (full stylesheet inline) only if the user asks |
+| **Output mode** | Site mode by default (the stylesheet is installed in the child theme): `<div class="ce-root ce-root--compact">` (utility landings: `<div class="ce-root ce-root--compact ce-root--utility">`) + the small overrides block + sections. Standalone (full stylesheet inline) only if the user asks |
 
 ---
 
 ## Non-negotiable rules
 
-- **Indigo `#2235DD` is the only accent** (buttons, links, icons, focus; text on indigo is white). **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF` or lavender `#F0F1FD`. No other colours, including red/green status colours; errors use an ink border + bold message.
+- **Indigo `#2235DD` is the primary accent** (primary buttons, links, focus; text on indigo is white). **Forest green `#355E3B` is the one secondary accent**, only on utility landings (`ce-root--utility`, stylesheet v2.13): eyebrows, icons, checks, step numbers, card top line, soft-green background `#F3F7F3`, secondary buttons (hover `#2B4A30`). Target mix ≈ 85 % neutrals, 10 % green, 5 % indigo CTA. **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF`, lavender `#F0F1FD` or (utilities, max. 1 section) soft green. No other colours, including red/green status colours; errors use an ink border + bold message. Green never replaces the indigo of primary CTAs and is never body text on lavender.
 - **Headings Poppins 600 in ink `#05060F`; body DM Sans in `#444444`.**
 - **Photos are real, bright, human.** Never put text over a photo without the tint.
 - **Header and footer belong to the theme** (fixed, translucent indigo header on desktop). Don't output them unless asked; the first section must clear the fixed header.
@@ -52,6 +52,17 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 - **Health context:** the tool helps, the professional decides. No clinical promises or guaranteed results. A utility that handles personal data, generates content or recommends must have the «Criterios y garantías» section.
 - **No placeholders left behind:** no `{{…}}`, empty or `#` links, sample text or instruction comments in the final page (keep «PROVISIONAL IMAGE» notices).
 - Superseded systems, `pg-`, `pt-` and the old navy `#071A3A` / `#2F3FE7` of earlier `ce-` versions, must never be mixed in.
+
+---
+
+## Configuration safety (avoid losing settings)
+
+- **Never overwrite site configuration.** Do not output or suggest replacing Additional CSS, `functions.php`, `style.css` or Elementor kit settings; they hold the header rules and `#textos-intro`. Only `potencia-ce.css` is replaced, after saving the previous version (see `wordpress-astra.md` → Updating the stylesheet).
+- **New styles are opt-in modifiers** (`ce-root--compact`, `ce-root--utility`), appended at the end of the stylesheet; existing pages are never restyled silently. To extend a look to other pages, change the modifier on that page, not the base rules.
+- **Mirror files:** `assets/potencia-ce.css` is a copy; the live theme file is the source of truth. If the user supplies a newer stylesheet, update the version number in this document and in `wordpress-astra.md`.
+- **Fallbacks:** page-level colours use `var(--ce-green, #355E3B)`-style fallbacks so a stale cache or older stylesheet degrades gracefully.
+- **Deliver diffs, not guesses:** when changing an existing page, keep the user's copy and URLs, and tell them which file(s) changed and what to back up.
+- **Verify, don't claim:** run `scripts/verificar_pagina.py` (utilities: `--tipo utilidad`); it checks structure, palette, soft-green rules and the `ce-root--utility` wrapper. Report real results only.
 
 ---
 
@@ -80,8 +91,8 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 - [ ] `.ce-root` wrapper (`ce-root--compact` unless photo hero); no `pg-` / `pt-` classes
 - [ ] Overrides block present when the page uses canvas sections, the navy band or the split hero
 - [ ] Hero matches the content (photo / split / plain); split hero has `ce-split ce-hero-split`
-- [ ] Eyebrows indigo (white on dark); one navy closing band, last; backgrounds alternate
-- [ ] Indigo is never body text; cards 16px radius, soft shadow, no border; icons in lavender circles
+- [ ] Eyebrows indigo, or green on `ce-root--utility` pages (white on dark); utility pages: `ce-root--utility` present, at most one `ce-section--soft`, CTA principal still indigo; one navy closing band, last; backgrounds alternate
+- [ ] Indigo and green are never body text; cards 16px radius, soft shadow, no border (utility: 12px + green top line); icons in lavender circles (utility: soft-green)
 - [ ] Hero image 3:2 with `fetchpriority="high"`, the rest `loading="lazy"`, all with `alt`
 - [ ] Buttons and inputs ≥ 44px tall; body ≥ 16px on mobile; secondary text ≥ 15px (tags and the hero guarantees line 13px)
 - [ ] Forms: labels linked to inputs, consent checkbox present, no red error colour

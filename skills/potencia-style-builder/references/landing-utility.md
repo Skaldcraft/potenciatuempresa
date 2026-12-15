@@ -1,6 +1,6 @@
 # Utility landing pages (`/herramientas/slug/`)
 
-The landing of each utility (HappySchedule, EverPost, ClientFlow, edu…) is built from `assets/plantilla-landing-utilidad.html`, the approved EverPost landing turned into a flexible template. It follows exactly the same visual system as every other page of the site (`SKILL.md` → Unified decisions). **The template serves the content: sections are removed, repeated or renamed to fit what the utility offers; nothing is invented to fill a slot.**
+The landing of each utility (HappySchedule, EverPost, ClientFlow, edu…) is built from `assets/plantilla-landing-utilidad.html`, the approved EverPost landing turned into a flexible template. It follows the same visual system as every other page of the site (`SKILL.md` → Unified decisions), plus the utility modifier `ce-root--utility` (stylesheet v2.13): tighter type scale, 1160px container and the forest-green secondary accent. Wrapper: `<div class="ce-root ce-root--compact ce-root--utility">`; never drop `--utility` from the template. **The template serves the content: sections are removed, repeated or renamed to fit what the utility offers; nothing is invented to fill a slot.**
 
 ## 1. Intake sheet
 
@@ -45,7 +45,7 @@ Blank sheet to paste: `Utility · slug · problem and audience · promise in one
 - **Labels and headlines** are editable and must talk about the utility. H2s are sentences with meaning, not generic labels.
 - **Demonstration steps:** rename them to tell the real process (e.g. «Pedido recibido → Recordatorio enviado → Cita confirmada»). The last step is always the **result**.
 - **Non-health utilities:** keep the structure, adapt the vocabulary («pacientes» → «clientes»). Simplify section 5 if there are no risks to explain, but keep a «you decide» sentence whenever AI is involved.
-- **Background alternation:** after assembling, recompute: hero white, middle sections alternating `ce-section--canvas` / plain starting with canvas, closing navy. If removing a section leaves two equal backgrounds in a row, flip the next one.
+- **Background alternation:** after assembling, recompute: hero white, middle sections alternating `ce-section--canvas` / plain starting with canvas, closing navy. If removing a section leaves two equal backgrounds in a row, flip the next one. The demonstration uses `ce-section--soft` (soft green) instead of canvas: at most one per page, never next to a canvas section; if the demonstration is removed, no other section takes the soft-green background.
 - **If a section asks for more than the content gives, delete it**; never stretch it.
 
 ## 4. Writing guide (Spanish copy)
@@ -91,11 +91,14 @@ Blank sheet to paste: `Utility · slug · problem and audience · promise in one
 
 ## 6. Final check
 
+Before touching WordPress: keep the previous landing HTML (copy it from the widget) so you can roll back. The checker also reports off-palette colours, legacy `pg-`/`pt-` classes, inline colour/size styles, links without scheme, images without `width`/`height`, forms without consent and a FAQ without its JSON-LD.
+
 Run `python scripts/verificar_pagina.py landing.html --tipo utilidad --render /tmp/capturas` and fix every error; then look at the 1366 px and 390 px screenshots. If rendering isn't possible, say so and don't claim the look was checked. Also confirm:
 
 - [ ] Everything claimed comes from the sheet or the registry.
 - [ ] Quotes and examples use «…»; no straight quotes in visible text.
-- [ ] Eyebrows blue (white in the closing); dark band only in the closing; backgrounds alternate.
+- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows green (white in the closing); dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
+- [ ] Primary and closing CTAs stay indigo; green only on secondary buttons and details; no colour outside the palette.
 - [ ] Hero image 3:2 with `fetchpriority="high"`; every other image `loading="lazy"` with `alt`.
 - [ ] Primary CTA and closing CTA share the same real URL; login link only if it exists.
 - [ ] Criteria section present when there is personal data, generated content or health recommendations.

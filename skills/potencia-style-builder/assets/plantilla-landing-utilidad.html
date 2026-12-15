@@ -13,15 +13,17 @@ CONVENTIONS
   Instruction comments are deleted from the final page; only «PROVISIONAL IMAGE» notices stay.
 FIXED ORDER: hero → benefits → how it works → [demonstration] → [criteria] → [audience]
              → [plans] → [FAQ] → closing. Sections may be omitted, never reordered.
-Backgrounds alternate white / canvas (see references/landing-utility.md); recompute after removing sections.
+Backgrounds alternate white / canvas (lavender); the demonstration uses ce-section--soft (soft green), max. 1 per page and never next to a canvas section.
+Recompute after removing sections (see references/landing-utility.md). Green #355E3B is a secondary accent: eyebrows, icons, checks, soft backgrounds, secondary buttons. Primary CTAs stay indigo.
 ==========================================================================
 -->
-<div class="ce-root ce-root--compact">
+<div class="ce-root ce-root--compact ce-root--utility">
   <style>
-    /* Page overrides block (do not remove) */
+    /* Page overrides block (do not remove). Green rules carry fallbacks (var(--ce-green, #355E3B)) so the page stays correct if the site stylesheet is older than v2.13 or the cache is stale. */
     .ce-root.ce-root .ce-section--navy .ce-label { color: #ffffff; opacity: 0.85; }
     .ce-root .ce-hero-visual .ce-photo { aspect-ratio: 3 / 2; }
     .ce-root .ce-section--canvas { background: var(--ce-canvas); }
+    .ce-root .ce-section--soft { background: var(--ce-green-soft, #F3F7F3); }
     /* Hero: brand card under the text, centred actions, one-line guarantees note */
     .ce-root .ce-hero-card.ep-hero-card { margin: 28px 0 0; }
     .ce-root .ce-btn-row.ep-hero-actions { justify-content: center; margin-top: 28px; }
@@ -31,21 +33,21 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
     .ce-root .ep-who .ce-about { margin-top: 0; }
 
     /* Demonstration: 2-4 step flow (columns set with --ep-cols) */
-    .ce-root .ep-ex { padding: clamp(22px, 2.6vw, 32px); margin-bottom: 24px; }
+    .ce-root .ep-ex { padding: clamp(20px, 2.2vw, 28px); margin-bottom: 20px; }
     .ce-root .ep-ex:last-child { margin-bottom: 0; }
-    .ce-root .ep-tag { display: block; margin-bottom: 18px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ce-indigo); }
-    .ce-root .ep-flow { display: grid; grid-template-columns: var(--ep-cols, 0.8fr 1fr 1.6fr); gap: 28px; align-items: stretch; }
-    .ce-root .ep-step { display: flex; flex-direction: column; gap: 12px; }
+    .ce-root .ep-tag { display: block; margin-bottom: 16px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ce-green, #355E3B); }
+    .ce-root .ep-flow { display: grid; grid-template-columns: var(--ep-cols, 0.8fr 1fr 1.6fr); gap: 24px; align-items: stretch; }
+    .ce-root .ep-step { display: flex; flex-direction: column; gap: 10px; }
     .ce-root .ep-step p { margin: 0; }
-    .ce-root .ep-label { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 700; color: var(--ce-ink); }
-    .ce-root .ep-n { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ce-canvas); color: var(--ce-indigo); font-size: 0.9rem; }
-    .ce-root .ep-q { font-family: "Poppins", sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ce-ink); }
-    .ce-root .ep-result { padding: 22px; border-radius: var(--ce-radius-sm); background: var(--ce-canvas); }
-    .ce-root .ep-result .ep-n { background: var(--ce-indigo); color: #ffffff; }
+    .ce-root .ep-label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 700; color: var(--ce-ink); }
+    .ce-root .ep-n { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ce-green-soft, #F3F7F3); color: var(--ce-green, #355E3B); font-size: 0.8rem; }
+    .ce-root .ep-q { font-family: "Poppins", sans-serif; font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--ce-ink); }
+    .ce-root .ep-result { padding: 20px; border-radius: var(--ce-radius-sm); background: var(--ce-green-soft, #F3F7F3); border-left: 3px solid var(--ce-green, #355E3B); }
+    .ce-root .ep-result .ep-n { background: var(--ce-green, #355E3B); color: #ffffff; }
 
     /* Plans */
-    .ce-root .ce-card p.ep-price { margin: 8px 0 12px; font-family: "Poppins", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--ce-ink); }
-    .ce-root .ce-card p.ep-price span { font-size: 1rem; font-weight: 500; color: var(--ce-body); }
+    .ce-root .ce-card p.ep-price { margin: 8px 0 12px; font-family: "Poppins", sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--ce-ink); }
+    .ce-root .ce-card p.ep-price span { font-size: 0.95rem; font-weight: 500; color: var(--ce-body); }
 
     @media (max-width: 1024px) {
       .ce-root .ep-flow { grid-template-columns: 1fr; gap: 14px; }
@@ -151,6 +153,7 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
   <!-- ===================================================================
        4 · DEMONSTRATION · [OPTIONAL] (recommended when real examples exist)
        Purpose: proof the utility works, shown as an input → result journey.
+       Background: ce-section--soft (soft green). If this section is removed, no other section takes the soft-green background.
        Part A (text + image): LABEL free («Punto de partida», «Un ejemplo», «Así se ve»…) · H2 ≤ 16 words
               · LEAD ≤ 40 words · SUPPORT ≤ 35 words · optional 4:3 image (1200×900).
        Part B (examples): [REPEATABLE x1-4] each example is a 2-4 step flow; the last step is the RESULT
@@ -160,7 +163,7 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
        Variants (replace part B): see the commented blocks at the end of this section.
        No image: drop the image column and keep the text in .ce-head ce-head--wide.
        =================================================================== -->
-  <section class="ce-section ce-section--canvas">
+  <section class="ce-section ce-section--soft">
     <div class="ce-container">
       <div class="ce-split">
         <div>

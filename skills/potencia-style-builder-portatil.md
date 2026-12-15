@@ -1,10 +1,15 @@
 # Potencia Style Builder · versión portátil (un solo archivo)
 
-Guía para generar páginas y landings de utilidades de potenciatuempresa.com con cualquier modelo o herramienta de IA. Contiene las instrucciones, las referencias y la plantilla HTML. El CSS del sitio (`potencia-ce.css`) ya está instalado en el tema de WordPress: no hace falta pegarlo; los nombres de clases están documentados abajo. Donde se mencionan archivos (`references/…`, `assets/…`), su contenido está en este mismo documento, en la sección con ese nombre.
+Guía para generar páginas y landings de utilidades de potenciatuempresa.com con cualquier modelo o herramienta de IA. Contiene las instrucciones, las referencias, la plantilla HTML y el script comprobador (v2.13). El CSS del sitio (`potencia-ce.css`) ya está instalado en el tema de WordPress: no hace falta pegarlo; los nombres de clases están documentados abajo. Donde se mencionan archivos (`references/…`, `assets/…`), su contenido está en este mismo documento, en la sección con ese nombre.
 
 ---
 
 # 1. Instrucciones principales (SKILL.md)
+
+---
+name: potencia-style-builder
+description: "Builds, adapts and reviews HTML pages, sections and landing pages for potenciatuempresa.com in its single visual system, Clinical Editorial (indigo, lavender, white cards, navy closing band, Poppins and DM Sans). Covers every page type: home, services, about, contact, forms, resources, skills, and the landing page of each utility or tool at /herramientas/slug/ (HappySchedule, EverPost, ClientFlow, edu and new ones) with a flexible template, structured data and the herramientas.php registry entry. Use whenever the user asks for a page, section, landing, sales page or 'usa la plantilla' for this site, a new utility or tool for the web, or to restyle or review an existing page, even without naming the style."
+---
 
 # Potencia Style Builder
 
@@ -19,11 +24,11 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 | File | When to read |
 |---|---|
 | `references/section-patterns.md` | **Always**: canonical HTML per section and the page-type → sequence table |
-| `assets/potencia-ce.css` | **Always** to check class names (copy of the live child-theme stylesheet, v2.12; the theme is the source of truth) |
+| `assets/potencia-ce.css` | **Always** to check class names (copy of the live child-theme stylesheet, v2.13; the theme is the source of truth) |
 | `references/landing-utility.md` + `assets/plantilla-landing-utilidad.html` | The page is the landing of a utility or tool: intake sheet, section map, flexibility rules, WordPress/registry steps |
 | `references/design-system.md` | A creative call isn't covered by a pattern; colours, type, radii, icon library, overrides block, forms |
 | `references/wordpress-astra.md` | Installing/reinstalling the stylesheet, Astra/Elementor conflicts, posts vs pages |
-| `scripts/verificar_pagina.py` | **Always** before delivering |
+| `scripts/verificar_pagina.py` | **Always** before delivering (v2.13: also checks palette, `ce-section--soft` rules, wrapper modifiers, legacy classes, inline styles, links, consent and FAQ JSON-LD) |
 
 ---
 
@@ -32,21 +37,21 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 | Topic | Rule |
 |---|---|
 | **Hero** | Pick by content. **Photo hero** (tinted full-bleed photo + overlap cards) for brand pages (home, services, about) when a real, bright, human photo exists. **Split hero** (text left; 3:2 image, buttons and guarantees line right; optional brand card) for any page about a concrete product/utility or whose visual is an app screenshot. **Plain hero** (compact, lavender) for forms, catalogs, confirmations and pages without imagery |
-| **Rhythm** | White ↔ lavender alternation; at most one indigo full-bleed section; the page closes with one navy band; indigo and navy are never adjacent |
+| **Rhythm** | White ↔ lavender alternation (utility landings: the demonstration section may use soft green `ce-section--soft`, max. 1 per page, never adjacent to a canvas section); at most one indigo full-bleed section; the page closes with one navy band; indigo and navy are never adjacent |
 | **Closing** | One closing band per content page: navy (`ce-section--navy` + `ce-cta`). The photo band (`ce-hero--band`) only when the user supplies a real photo for it. Form and confirmation pages have none |
-| **Eyebrows** | Small uppercase labels are **indigo** (`ce-label ce-label--indigo`); white on indigo, navy and photo backgrounds |
-| **Density** | `ce-root ce-root--compact` is the default rhythm; omit it only on pages that open with the photo hero, which keeps its large headline |
-| **Cards and icons** | White, 16px radius, soft shadow, no border; icons in lavender circles (bare solid indigo on the indigo section); icon library in `design-system.md` |
+| **Eyebrows** | Small uppercase labels use `ce-label ce-label--indigo` (the class name is kept); on utility landings (`ce-root--utility`) it renders **green**, elsewhere indigo; white on indigo, navy and photo backgrounds |
+| **Density** | `ce-root ce-root--compact` is the default rhythm; utility landings add `ce-root--utility` (h1 ≤ 40 px, h2 ≤ 30 px, body 17 px / 16 px mobile, container 1160 px, buttons 48 px, radius 12 px); omit it only on pages that open with the photo hero, which keeps its large headline |
+| **Cards and icons** | White, 16px radius, soft shadow, no border (utility landings: 12px radius, 3px green top line, icons 48px in soft-green circles); elsewhere icons in lavender circles (bare solid indigo on the indigo section); icon library in `design-system.md` |
 | **Quotes and examples** | Guillemets «…» always; no straight quotes in visible text |
 | **Imagery** | Hero image 3:2 (1200×800, `fetchpriority="high"`); supporting images 4:3 (1200×900, `loading="lazy"`); app screenshots with `ce-photo ce-shot`; real brand photos with square corners; always a descriptive `alt` |
 | **Components** | Steps 2×2, notice, check list, FAQ, about block, demonstration flow and plan cards are standard; reuse them instead of inventing new ones |
-| **Output mode** | Site mode by default (the stylesheet is installed in the child theme): `<div class="ce-root ce-root--compact">` + the small overrides block + sections. Standalone (full stylesheet inline) only if the user asks |
+| **Output mode** | Site mode by default (the stylesheet is installed in the child theme): `<div class="ce-root ce-root--compact">` (utility landings: `<div class="ce-root ce-root--compact ce-root--utility">`) + the small overrides block + sections. Standalone (full stylesheet inline) only if the user asks |
 
 ---
 
 ## Non-negotiable rules
 
-- **Indigo `#2235DD` is the only accent** (buttons, links, icons, focus; text on indigo is white). **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF` or lavender `#F0F1FD`. No other colours, including red/green status colours; errors use an ink border + bold message.
+- **Indigo `#2235DD` is the primary accent** (primary buttons, links, focus; text on indigo is white). **Forest green `#355E3B` is the one secondary accent**, only on utility landings (`ce-root--utility`, stylesheet v2.13): eyebrows, icons, checks, step numbers, card top line, soft-green background `#F3F7F3`, secondary buttons (hover `#2B4A30`). Target mix ≈ 85 % neutrals, 10 % green, 5 % indigo CTA. **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF`, lavender `#F0F1FD` or (utilities, max. 1 section) soft green. No other colours, including red/green status colours; errors use an ink border + bold message. Green never replaces the indigo of primary CTAs and is never body text on lavender.
 - **Headings Poppins 600 in ink `#05060F`; body DM Sans in `#444444`.**
 - **Photos are real, bright, human.** Never put text over a photo without the tint.
 - **Header and footer belong to the theme** (fixed, translucent indigo header on desktop). Don't output them unless asked; the first section must clear the fixed header.
@@ -55,6 +60,17 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 - **Health context:** the tool helps, the professional decides. No clinical promises or guaranteed results. A utility that handles personal data, generates content or recommends must have the «Criterios y garantías» section.
 - **No placeholders left behind:** no `{{…}}`, empty or `#` links, sample text or instruction comments in the final page (keep «PROVISIONAL IMAGE» notices).
 - Superseded systems, `pg-`, `pt-` and the old navy `#071A3A` / `#2F3FE7` of earlier `ce-` versions, must never be mixed in.
+
+---
+
+## Configuration safety (avoid losing settings)
+
+- **Never overwrite site configuration.** Do not output or suggest replacing Additional CSS, `functions.php`, `style.css` or Elementor kit settings; they hold the header rules and `#textos-intro`. Only `potencia-ce.css` is replaced, after saving the previous version (see `wordpress-astra.md` → Updating the stylesheet).
+- **New styles are opt-in modifiers** (`ce-root--compact`, `ce-root--utility`), appended at the end of the stylesheet; existing pages are never restyled silently. To extend a look to other pages, change the modifier on that page, not the base rules.
+- **Mirror files:** `assets/potencia-ce.css` is a copy; the live theme file is the source of truth. If the user supplies a newer stylesheet, update the version number in this document and in `wordpress-astra.md`.
+- **Fallbacks:** page-level colours use `var(--ce-green, #355E3B)`-style fallbacks so a stale cache or older stylesheet degrades gracefully.
+- **Deliver diffs, not guesses:** when changing an existing page, keep the user's copy and URLs, and tell them which file(s) changed and what to back up.
+- **Verify, don't claim:** run `scripts/verificar_pagina.py` (utilities: `--tipo utilidad`); it checks structure, palette, soft-green rules and the `ce-root--utility` wrapper. Report real results only.
 
 ---
 
@@ -83,8 +99,8 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 - [ ] `.ce-root` wrapper (`ce-root--compact` unless photo hero); no `pg-` / `pt-` classes
 - [ ] Overrides block present when the page uses canvas sections, the navy band or the split hero
 - [ ] Hero matches the content (photo / split / plain); split hero has `ce-split ce-hero-split`
-- [ ] Eyebrows indigo (white on dark); one navy closing band, last; backgrounds alternate
-- [ ] Indigo is never body text; cards 16px radius, soft shadow, no border; icons in lavender circles
+- [ ] Eyebrows indigo, or green on `ce-root--utility` pages (white on dark); utility pages: `ce-root--utility` present, at most one `ce-section--soft`, CTA principal still indigo; one navy closing band, last; backgrounds alternate
+- [ ] Indigo and green are never body text; cards 16px radius, soft shadow, no border (utility: 12px + green top line); icons in lavender circles (utility: soft-green)
 - [ ] Hero image 3:2 with `fetchpriority="high"`, the rest `loading="lazy"`, all with `alt`
 - [ ] Buttons and inputs ≥ 44px tall; body ≥ 16px on mobile; secondary text ≥ 15px (tags and the hero guarantees line 13px)
 - [ ] Forms: labels linked to inputs, consent checkbox present, no red error colour
@@ -98,7 +114,7 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 
 # Utility landing pages (`/herramientas/slug/`)
 
-The landing of each utility (HappySchedule, EverPost, ClientFlow, edu…) is built from `assets/plantilla-landing-utilidad.html`, the approved EverPost landing turned into a flexible template. It follows exactly the same visual system as every other page of the site (`SKILL.md` → Unified decisions). **The template serves the content: sections are removed, repeated or renamed to fit what the utility offers; nothing is invented to fill a slot.**
+The landing of each utility (HappySchedule, EverPost, ClientFlow, edu…) is built from `assets/plantilla-landing-utilidad.html`, the approved EverPost landing turned into a flexible template. It follows the same visual system as every other page of the site (`SKILL.md` → Unified decisions), plus the utility modifier `ce-root--utility` (stylesheet v2.13): tighter type scale, 1160px container and the forest-green secondary accent. Wrapper: `<div class="ce-root ce-root--compact ce-root--utility">`; never drop `--utility` from the template. **The template serves the content: sections are removed, repeated or renamed to fit what the utility offers; nothing is invented to fill a slot.**
 
 ## 1. Intake sheet
 
@@ -143,7 +159,7 @@ Blank sheet to paste: `Utility · slug · problem and audience · promise in one
 - **Labels and headlines** are editable and must talk about the utility. H2s are sentences with meaning, not generic labels.
 - **Demonstration steps:** rename them to tell the real process (e.g. «Pedido recibido → Recordatorio enviado → Cita confirmada»). The last step is always the **result**.
 - **Non-health utilities:** keep the structure, adapt the vocabulary («pacientes» → «clientes»). Simplify section 5 if there are no risks to explain, but keep a «you decide» sentence whenever AI is involved.
-- **Background alternation:** after assembling, recompute: hero white, middle sections alternating `ce-section--canvas` / plain starting with canvas, closing navy. If removing a section leaves two equal backgrounds in a row, flip the next one.
+- **Background alternation:** after assembling, recompute: hero white, middle sections alternating `ce-section--canvas` / plain starting with canvas, closing navy. If removing a section leaves two equal backgrounds in a row, flip the next one. The demonstration uses `ce-section--soft` (soft green) instead of canvas: at most one per page, never next to a canvas section; if the demonstration is removed, no other section takes the soft-green background.
 - **If a section asks for more than the content gives, delete it**; never stretch it.
 
 ## 4. Writing guide (Spanish copy)
@@ -189,11 +205,14 @@ Blank sheet to paste: `Utility · slug · problem and audience · promise in one
 
 ## 6. Final check
 
+Before touching WordPress: keep the previous landing HTML (copy it from the widget) so you can roll back. The checker also reports off-palette colours, legacy `pg-`/`pt-` classes, inline colour/size styles, links without scheme, images without `width`/`height`, forms without consent and a FAQ without its JSON-LD.
+
 Run `python scripts/verificar_pagina.py landing.html --tipo utilidad --render /tmp/capturas` and fix every error; then look at the 1366 px and 390 px screenshots. If rendering isn't possible, say so and don't claim the look was checked. Also confirm:
 
 - [ ] Everything claimed comes from the sheet or the registry.
 - [ ] Quotes and examples use «…»; no straight quotes in visible text.
-- [ ] Eyebrows blue (white in the closing); dark band only in the closing; backgrounds alternate.
+- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows green (white in the closing); dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
+- [ ] Primary and closing CTAs stay indigo; green only on secondary buttons and details; no colour outside the palette.
 - [ ] Hero image 3:2 with `fetchpriority="high"`; every other image `loading="lazy"` with `alt`.
 - [ ] Primary CTA and closing CTA share the same real URL; login link only if it exists.
 - [ ] Criteria section present when there is personal data, generated content or health recommendations.
@@ -212,7 +231,7 @@ Canonical HTML for the "Clinical Editorial" system as seen on the live site. All
 
 **Header / Footer:** on the live site the header (fixed, translucent indigo) and footer come from the WordPress theme — see `wordpress-astra.md` → Site chrome. Only output the Header and Footer patterns for standalone pages or when asked. The footer pattern is an assumption (not seen in the reference screenshots).
 
-**Section rhythm:** hero → content sections alternating white / lavender (one indigo solutions section at most) → closing band. The closing band is navy by default; indigo and navy are never adjacent. Site-mode pages start with the overrides block (`design-system.md` → Page Overrides Block) and use `ce-root ce-root--compact` unless they open with the photo hero.
+**Section rhythm:** hero → content sections alternating white / lavender (one indigo solutions section at most) → closing band. The closing band is navy by default; indigo and navy are never adjacent. Site-mode pages start with the overrides block (`design-system.md` → Page Overrides Block) and use `ce-root ce-root--compact` unless they open with the photo hero. Utility landings add `ce-root--utility` (green accent, tighter scale) and may give the demonstration section `ce-section--soft`; eyebrows keep the class `ce-label--indigo` but render green there.
 
 ## Header (standalone only)
 
@@ -769,7 +788,7 @@ Header and footer come from the theme unless the page is standalone. Not every s
 
 # 4. references/design-system.md
 
-# Design System — "Clinical Editorial" (Indigo / Lavender)
+# Design System — "Clinical Editorial" (Indigo / Lavender, green accent on utilities)
 
 Reference for creative decisions not covered by a section pattern. Read `assets/potencia-ce.css` and `section-patterns.md` first. Everything here is about look and structure only — page copy is never part of the design system.
 
@@ -777,15 +796,18 @@ Values marked **measured** were sampled from reference screenshots of the live s
 
 ## Design Character
 
-Calm healthcare-tech editorial: bright, human photography; one strong indigo; lavender canvas; white cards with soft shadows; generous spacing; large friendly type. Trustworthy and contemporary, not futuristic. The technology stays invisible — the people are the subject.
+Calm healthcare-tech editorial: bright, human photography; one strong indigo, with a restrained forest-green secondary accent on utility landings; lavender canvas; white cards with soft shadows; generous spacing; large friendly type. Trustworthy and contemporary, not futuristic. The technology stays invisible — the people are the subject.
 
-Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, multiple accent colours, decorative clutter.
+Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, more than the two accents (indigo + utility green), decorative clutter.
 
 ## Color Palette
 
 | Role | Hex | Usage |
 |---|---:|---|
-| Indigo | `#2235DD` (measured) | Primary buttons, links, icons, full-bleed indigo sections, theme header (at 65% opacity) |
+| Indigo | `#2235DD` (measured) | Primary buttons, links, focus, full-bleed indigo sections, theme header (at 65% opacity); icons outside utility pages |
+| Forest green | `#355E3B` (`--ce-green`, v2.13) | **Utility landings only** (`ce-root--utility`): eyebrows, icons, checks, step numbers, card top line, accordion marker, secondary buttons |
+| Green hover | `#2B4A30` (`--ce-green-dark`) | Hover of green buttons |
+| Soft green | `#F3F7F3` (`--ce-green-soft`) / line `#D5E3D6` | Notice, result block, demonstration section (`ce-section--soft`, max. 1 per page) |
 | Lavender canvas | `#F0F1FD` (measured) | Page/section background, icon circles, tags, form-field fills |
 | White | `#FFFFFF` | Default section background, cards, form wrapper |
 | Navy | `#0B1B2F` (live stylesheet, `--ce-navy`) | The closing band only (`ce-section--navy`), one per page |
@@ -796,10 +818,11 @@ Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, mult
 | Photo tint | `rgba(20,24,60,0.55)` (approx.) | Overlay over hero and CTA-band photos |
 
 Rules:
-- Indigo is the only accent. It may fill a whole section (solutions block) and every primary button. Text on indigo is white.
+- Two accents only: indigo (primary) and, on utility landings, forest green `#355E3B` (secondary, ≈10 % of the page: 85 % neutrals, 10 % green, 5 % indigo CTA). Green never replaces the indigo of primary CTAs. Indigo may fill a whole section (solutions block) and every primary button. Text on indigo is white.
 - Alternate section backgrounds white → lavender → (indigo once) → … → navy closing band. There is never more than one indigo section or one navy band, and they are never adjacent.
 - A soft left-to-right fade lavender → white (`.ce-section--fade`) is allowed for editorial split sections. No other gradients.
-- No other colours. Navy `#0B1B2F` is used only for the closing band; no red/green status colours.
+- No other colours. Navy `#0B1B2F` is used only for the closing band; green is an accent, never a status colour (no red/green status colours).
+- `ce-section--soft` (soft green): utility landings only, at most one per page, normally the demonstration; never adjacent to a canvas section.
 
 ## Typography
 
@@ -823,10 +846,30 @@ Two families (confirm in Astra → Global → Typography and Elementor → Site 
 | Hint, error message, form note, footer legal | 15px | 400 (msg 700) | smallest running text; keep line-height ≥ 1.5 |
 | Tag | 13px | 700 | UPPERCASE, +0.08em |
 
+## Utility landings (`ce-root--utility`, stylesheet v2.13)
+
+Opt-in modifier next to `ce-root--compact`: `<div class="ce-root ce-root--compact ce-root--utility">`. Everything below applies only inside it; other pages are unchanged.
+
+| Element | Utility value |
+|---|---|
+| Body | 17px (16px ≤ 768px) |
+| h1 / h2 / h3 / h4 | 30–40 / 24–30 / 18–20 / 17–18px |
+| Lead | 17–19px |
+| Eyebrow | 14px, +0.12em, green |
+| Container | max-width 1160px, padding 20–40px |
+| Section padding | 40–72px (32px mobile) |
+| Cards | 12px radius, 3px green top line, padding 22–30px |
+| Icon circle | 48px, soft-green fill, green glyph |
+| Step number | 52px circle, 22px |
+| Buttons | min-height 48px, 16px; secondary = green outline, green fill on hover; full width on mobile |
+| Numeral badges / tags | 13px (decorative, tag exception) |
+
+Page-level `ep-*` rules use `var(--ce-green, #355E3B)` fallbacks, so a stale cache or an older stylesheet degrades gracefully instead of losing colour.
+
 ## Layout
 
-- Container max-width ~1240px; horizontal padding 20–48px.
-- Section padding 56px (mobile) to ~112px (desktop).
+- Container max-width ~1240px (utility landings: 1160px); horizontal padding 20–48px.
+- Section padding 56px (mobile) to ~112px (desktop); utility landings 40–72px.
 - Editorial content left-aligned; centered only for the CTA band and isolated statements.
 - Grids: 3 columns → 2 → 1. Solutions block is 3×2.
 
@@ -891,7 +934,7 @@ A plugin-rendered form can't have its markup changed; restyle it with CSS. Selec
 
 ## Responsive Rules
 
-- Horizontal padding 20–24px on mobile; h1 drops to ~40px; body ≥ 17px.
+- Horizontal padding 20–24px on mobile; h1 drops to ~30–40px; body ≥ 16px (17px on non-utility pages).
 - Overlap cards stack to one column; overlap distance shrinks (96 → 64px).
 - Buttons ≥ 52px tall; touch targets ≥ 44px.
 - Header nav links hide on mobile in standalone headers (`.ce-nav-link`).
@@ -900,8 +943,8 @@ A plugin-rendered form can't have its markup changed; restyle it with CSS. Selec
 
 - Navy anywhere except the closing band; `#2F3FE7`, `#071A3A` (the old navy), Manrope, Cormorant Garamond (superseded systems)
 - Gradients other than the lavender → white fade; glass effects; neon glows; hard shadows
-- Card radius below ~12px or above ~20px
-- More than one accent colour; red/green status colours
+- Card radius below 12px or above ~20px
+- More than the two accents (indigo + utility green); green on non-utility pages; green or indigo as body-text colour; red/green status colours
 - Multiple competing CTAs in one area
 - Text below 15px (tags 13px excepted) or inline `font-size` overrides on secondary text — use `.ce-small`. The 12px header pill is the only exception: it mirrors the live theme
 - Inline `style` for spacing, alignment or widths — use the utilities above
@@ -916,6 +959,7 @@ The stylesheet is installed in the child theme, so site-mode pages carry only th
   .ce-root.ce-root .ce-section--navy .ce-label { color: #ffffff; opacity: 0.85; }   /* eyebrow on the navy band */
   .ce-root .ce-section--canvas { background: var(--ce-canvas); }                    /* lavender sections */
   .ce-root .ce-hero-visual .ce-photo { aspect-ratio: 3 / 2; }                       /* split-hero image */
+  .ce-root .ce-section--soft { background: var(--ce-green-soft, #F3F7F3); }          /* utility landings: soft-green section */
 </style>
 ```
 
@@ -976,7 +1020,7 @@ The stylesheet deliberately does **not** restyle bare `h1`/`p`/`a`: that is laye
 
 ## 2. Installing the stylesheet (site uses a child theme)
 
-**Status (Dec 2026): already installed.** `functions.php` of `astra-child` enqueues `assets/potencia-ce.css` (stylesheet v2.12), so site mode is the default. The steps below are kept for reinstalling on another environment.
+**Status (Dec 2026): already installed.** `functions.php` of `astra-child` enqueues `assets/potencia-ce.css` (stylesheet v2.13; v2.13 adds the opt-in `.ce-root--utility` block at the very end, so older pages are unaffected), so site mode is the default. The steps below are kept for reinstalling on another environment.
 
 Best fit: **child-theme file**, because the child stylesheet already loads after Elementor's CSS and gets a cache-busting version.
 
@@ -999,6 +1043,15 @@ add_action( 'wp_enqueue_scripts', function () {
 
 Alternatives: Customizer → Additional CSS (prints last, inline on every page; already used for chrome rules) or a snippet plugin. Elementor Site Settings → Custom CSS reaches Elementor pages only.
 
+### Updating the stylesheet without losing configuration
+
+1. **Back up first:** download the current `potencia-ce.css` from `astra-child/assets/` (keep it as `potencia-ce.v2.12.css`) and copy Additional CSS (it holds `#textos-intro` and the fixed-header rules) to a text file.
+2. Replace **only** `potencia-ce.css`; do not touch `functions.php`, `style.css` or Additional CSS. The `filemtime()` version in the enqueue already busts the browser cache.
+3. v2.13 is additive and scoped to `.ce-root--utility`; the existing landings (HappySchedule, EverPost, ClientFlow, edu) do not change until their wrapper gains that class. Switch them one at a time and compare 1366 / 1024 / 390px.
+4. Purge page cache, server cache and Cloudflare; confirm `potencia-ce-css` loads after `astra-child-style-css`.
+5. **Rollback:** upload the saved v2.12 file and purge again. Pages with the `ce-root--utility` class simply fall back to the old look; the template's inline `ep-*` rules keep `var(--ce-green, #355E3B)` fallbacks, so nothing becomes invisible.
+6. Keep the stylesheet header (`v2.x` lines) in sync with the copy bundled in the skill; the skill's copy is a mirror and the live theme file is the source of truth.
+
 ## 3. Live vs skill — mismatches to decide on
 
 Values below are what Astra emits in the page HTML; Elementor's kit may override some for Elementor widgets (check with DevTools on a rendered element before changing anything).
@@ -1007,13 +1060,13 @@ Values below are what Astra emits in the page HTML; Elementor's kit may override
 |---|---|---|---|
 | Headings font | DM Sans 600 (Elementor also loads Poppins) | Poppins 600 | Astra → Global → Typography (Headings); Elementor Site Settings → Global Fonts |
 | Body text colour | `#131739` (global colour 3) | `#444444` | Astra Global Colors / Elementor kit |
-| Body size on phones | **14px** at ≤544px; rem base shrinks to 91.2% at ≤921px | ≥ 17px | Astra → Global → Typography (responsive) |
+| Body size on phones | **14px** at ≤544px; rem base shrinks to 91.2% at ≤921px | ≥ 16px (17px non-utility, 16px utility) | Astra → Global → Typography (responsive) |
 | H1 / H2 on phones | 36px / 24px | h1 ≈ 40px | same |
 | Buttons | text colour = hover colour `#1a2bc6` on indigo; hover text = hover background (text vanishes); radius 8px; 18px/700 | white text; radius 12px; min-height 56px | Astra → Global → Buttons |
 | Header CTA | 24px desktop, 16px tablet, **10px phone**, radius 6px, uppercase | 12px pill (measured) | Astra header builder → Button |
 | Form fields | radius 4px, 40px high; focus border `#046BD2` (off-palette blue); labels 14px/500 | radius 12px; labels 16px/700; focus indigo | Astra → Global → Forms; or Fluent Forms override CSS in `design-system.md` |
 | Footer | Astra builder, white background | indigo standalone footer (assumption) | pattern is for standalone pages only |
-| Palette | slots 3 and 7 = `#131739` (dark navy), slot 6 `#E4E7FD`, slot 8 `#222222` | navy `#0B1B2F` only for the closing band; border `#E4E5F0` | Astra Global Colors |
+| Palette | slots 3 and 7 = `#131739` (dark navy), slot 6 `#E4E7FD`, slot 8 `#222222` | navy `#0B1B2F` only for the closing band; border `#E4E5F0`; utility green `#355E3B` / `#2B4A30` / `#F3F7F3` (only inside `.ce-root--utility`, not an Astra global colour) | Astra Global Colors |
 | Fonts loading | Astra: DM Sans 400/600/700 from Google; Elementor: DM Sans + Poppins, every weight and italic, from Google | Poppins 600; DM Sans 400/500/700 | Astra local fonts option; Elementor font-loading setting (names vary by version) |
 | Legacy `.ia-card` grid | radius 14px, border, fixed 260px height, `overflow:hidden` + `max-height` (clips text), hover scale 1.02 / −6px | `ce-card`: 16px, no border, 3px lift | rebuild with `ce-` markup, or remove the height/overflow clamps |
 
@@ -1075,15 +1128,17 @@ CONVENTIONS
   Instruction comments are deleted from the final page; only «PROVISIONAL IMAGE» notices stay.
 FIXED ORDER: hero → benefits → how it works → [demonstration] → [criteria] → [audience]
              → [plans] → [FAQ] → closing. Sections may be omitted, never reordered.
-Backgrounds alternate white / canvas (see references/landing-utility.md); recompute after removing sections.
+Backgrounds alternate white / canvas (lavender); the demonstration uses ce-section--soft (soft green), max. 1 per page and never next to a canvas section.
+Recompute after removing sections (see references/landing-utility.md). Green #355E3B is a secondary accent: eyebrows, icons, checks, soft backgrounds, secondary buttons. Primary CTAs stay indigo.
 ==========================================================================
 -->
-<div class="ce-root ce-root--compact">
+<div class="ce-root ce-root--compact ce-root--utility">
   <style>
-    /* Page overrides block (do not remove) */
+    /* Page overrides block (do not remove). Green rules carry fallbacks (var(--ce-green, #355E3B)) so the page stays correct if the site stylesheet is older than v2.13 or the cache is stale. */
     .ce-root.ce-root .ce-section--navy .ce-label { color: #ffffff; opacity: 0.85; }
     .ce-root .ce-hero-visual .ce-photo { aspect-ratio: 3 / 2; }
     .ce-root .ce-section--canvas { background: var(--ce-canvas); }
+    .ce-root .ce-section--soft { background: var(--ce-green-soft, #F3F7F3); }
     /* Hero: brand card under the text, centred actions, one-line guarantees note */
     .ce-root .ce-hero-card.ep-hero-card { margin: 28px 0 0; }
     .ce-root .ce-btn-row.ep-hero-actions { justify-content: center; margin-top: 28px; }
@@ -1093,21 +1148,21 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
     .ce-root .ep-who .ce-about { margin-top: 0; }
 
     /* Demonstration: 2-4 step flow (columns set with --ep-cols) */
-    .ce-root .ep-ex { padding: clamp(22px, 2.6vw, 32px); margin-bottom: 24px; }
+    .ce-root .ep-ex { padding: clamp(20px, 2.2vw, 28px); margin-bottom: 20px; }
     .ce-root .ep-ex:last-child { margin-bottom: 0; }
-    .ce-root .ep-tag { display: block; margin-bottom: 18px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ce-indigo); }
-    .ce-root .ep-flow { display: grid; grid-template-columns: var(--ep-cols, 0.8fr 1fr 1.6fr); gap: 28px; align-items: stretch; }
-    .ce-root .ep-step { display: flex; flex-direction: column; gap: 12px; }
+    .ce-root .ep-tag { display: block; margin-bottom: 16px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ce-green, #355E3B); }
+    .ce-root .ep-flow { display: grid; grid-template-columns: var(--ep-cols, 0.8fr 1fr 1.6fr); gap: 24px; align-items: stretch; }
+    .ce-root .ep-step { display: flex; flex-direction: column; gap: 10px; }
     .ce-root .ep-step p { margin: 0; }
-    .ce-root .ep-label { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 700; color: var(--ce-ink); }
-    .ce-root .ep-n { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ce-canvas); color: var(--ce-indigo); font-size: 0.9rem; }
-    .ce-root .ep-q { font-family: "Poppins", sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ce-ink); }
-    .ce-root .ep-result { padding: 22px; border-radius: var(--ce-radius-sm); background: var(--ce-canvas); }
-    .ce-root .ep-result .ep-n { background: var(--ce-indigo); color: #ffffff; }
+    .ce-root .ep-label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 700; color: var(--ce-ink); }
+    .ce-root .ep-n { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ce-green-soft, #F3F7F3); color: var(--ce-green, #355E3B); font-size: 0.8rem; }
+    .ce-root .ep-q { font-family: "Poppins", sans-serif; font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--ce-ink); }
+    .ce-root .ep-result { padding: 20px; border-radius: var(--ce-radius-sm); background: var(--ce-green-soft, #F3F7F3); border-left: 3px solid var(--ce-green, #355E3B); }
+    .ce-root .ep-result .ep-n { background: var(--ce-green, #355E3B); color: #ffffff; }
 
     /* Plans */
-    .ce-root .ce-card p.ep-price { margin: 8px 0 12px; font-family: "Poppins", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--ce-ink); }
-    .ce-root .ce-card p.ep-price span { font-size: 1rem; font-weight: 500; color: var(--ce-body); }
+    .ce-root .ce-card p.ep-price { margin: 8px 0 12px; font-family: "Poppins", sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--ce-ink); }
+    .ce-root .ce-card p.ep-price span { font-size: 0.95rem; font-weight: 500; color: var(--ce-body); }
 
     @media (max-width: 1024px) {
       .ce-root .ep-flow { grid-template-columns: 1fr; gap: 14px; }
@@ -1213,6 +1268,7 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
   <!-- ===================================================================
        4 · DEMONSTRATION · [OPTIONAL] (recommended when real examples exist)
        Purpose: proof the utility works, shown as an input → result journey.
+       Background: ce-section--soft (soft green). If this section is removed, no other section takes the soft-green background.
        Part A (text + image): LABEL free («Punto de partida», «Un ejemplo», «Así se ve»…) · H2 ≤ 16 words
               · LEAD ≤ 40 words · SUPPORT ≤ 35 words · optional 4:3 image (1200×900).
        Part B (examples): [REPEATABLE x1-4] each example is a 2-4 step flow; the last step is the RESULT
@@ -1222,7 +1278,7 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
        Variants (replace part B): see the commented blocks at the end of this section.
        No image: drop the image column and keep the text in .ce-head ce-head--wide.
        =================================================================== -->
-  <section class="ce-section ce-section--canvas">
+  <section class="ce-section ce-section--soft">
     <div class="ce-container">
       <div class="ce-split">
         <div>
@@ -1445,5 +1501,291 @@ Backgrounds alternate white / canvas (see references/landing-utility.md); recomp
   </script>
   -->
 </div>
+```
 
+
+---
+
+# 7. scripts/verificar_pagina.py (comprobador)
+
+```python
+#!/usr/bin/env python3
+"""Verifica una página generada con potencia-style-builder.
+
+Uso:
+  python scripts/verificar_pagina.py pagina.html [--tipo pagina|utilidad] [--render DIR]
+
+ERRORES (salida 1): placeholders {{...}}, etiquetas sin cerrar, número de <h1> distinto de 1,
+  href vacío o "#", imágenes sin alt, más de una sección navy o navy que no es la última.
+  Con --tipo utilidad, además: falta id="como-funciona", falta la sección navy de cierre,
+  JSON-LD ausente o inválido.
+  Con --tipo utilidad (v2.13), además: falta el contenedor .ce-root con ce-root--compact y
+  ce-root--utility; más de una sección ce-section--soft (verde suave).
+AVISOS: comentarios de instrucciones sin borrar, comillas rectas en el texto visible,
+  rótulos sin ce-label--indigo fuera del cierre, fondos repetidos en secciones consecutivas
+  (blanco / canvas / soft / navy), ce-section--soft junto a una canvas o fuera de .ce-root--utility,
+  colores HEX fuera de la paleta, clases heredadas pg-/pt-, estilos inline de color o tamaño de
+  texto, !important, enlaces sin esquema (p. ej. «dominio.com» sin https://), imágenes no WebP o
+  sin width/height, hero sin fetchpriority o resto sin loading="lazy", formularios con datos
+  personales sin casilla de consentimiento, FAQ sin JSON-LD FAQPage.
+--render DIR: guarda capturas a 1366 y 390 px (necesita playwright) usando assets/potencia-ce.css
+  y sustituye las imágenes remotas por un marcador gris; comprueba desbordes horizontales.
+"""
+import argparse, base64, json, re, sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+VOID = {"img", "br", "hr", "meta", "link", "input", "source"}
+ALLOWED_COMMENTS = ("IMAGEN PROVISIONAL", "PROVISIONAL IMAGE", "PRECIO", "PRICE")
+PALETTE = {  # paleta oficial (design-system.md); el verde solo en landings de utilidad
+    "2235dd", "f0f1fd", "ffffff", "05060f", "444444", "e4e5f0", "5a5b6f", "0b1b2f",
+    "355e3b", "2b4a30", "f3f7f3", "d5e3d6",
+}
+
+
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.errors, self.warnings = [], [], []
+        self.h1 = 0
+        self.ids, self.sections, self.texts = set(), [], []
+        self.imgs, self.hrefs, self.jsonld = [], [], []
+        self.root_cls, self.legacy, self.inline_style = None, [], []
+        self.forms, self.consent, self.has_faq = 0, False, False
+        self.personal = False
+        self._script = None
+        self._skip = 0
+
+    def _classes(self, attrs):
+        return (dict(attrs).get("class") or "").split()
+
+    def _open(self, tag, attrs):
+        a = dict(attrs)
+        cls = self._classes(attrs)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        if "ce-root" in cls and self.root_cls is None:
+            self.root_cls = cls
+        self.legacy += [c for c in cls if c.startswith(("pg-", "pt-"))]
+        if a.get("style") and re.search(r"(color|background|font-size)\s*:", a["style"], re.I):
+            self.inline_style.append(a["style"][:60])
+        if tag == "form":
+            self.forms += 1
+        if tag == "input":
+            if a.get("type") == "checkbox" and a.get("name") == "consentimiento":
+                self.consent = True
+            if a.get("type") in ("email", "tel", "text") or a.get("name") in ("nombre", "email", "telefono"):
+                self.personal = True
+        if "ce-faq" in cls:
+            self.has_faq = True
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "section":
+            self.sections.append(cls)
+        if tag == "a":
+            self.hrefs.append(a.get("href"))
+        if tag == "img":
+            a = dict(a)
+            a["_hero"] = any("ce-hero-visual" in c for _, c in self.stack)
+            a["_logo"] = "ce-logo-hs" in cls
+            self.imgs.append(a)
+        if "ce-label" in cls and "ce-label--indigo" not in cls:
+            in_navy = any("ce-section--navy" in c for _, c in self.stack)
+            if not in_navy:
+                self.warnings.append("Rótulo .ce-label sin ce-label--indigo fuera del cierre")
+        return cls
+
+    def handle_starttag(self, tag, attrs):
+        cls = self._open(tag, attrs)
+        if tag in ("script", "style"):
+            self._skip += 1
+            self._script = dict(attrs).get("type") if tag == "script" else None
+            self.jsonld.append("") if self._script == "application/ld+json" else None
+        if tag not in VOID:
+            self.stack.append((tag, cls))
+
+    def handle_startendtag(self, tag, attrs):
+        self._open(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self._skip = max(0, self._skip - 1)
+            self._script = None
+        if tag in VOID:
+            return
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
+        else:
+            self.errors.append(f"Etiqueta de cierre </{tag}> sin su apertura en la línea {self.getpos()[0]}")
+
+    def handle_data(self, data):
+        if self._script == "application/ld+json" and self.jsonld:
+            self.jsonld[-1] += data
+        elif not self._skip:
+            self.texts.append(data)
+
+
+def check(html, tipo="pagina"):
+    errors, warnings = [], []
+    raw_comments = re.findall(r"<!--(.*?)-->", html, re.S)
+    body = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+
+    ph = sorted(set(re.findall(r"\{\{[^}]+\}\}", body)))
+    if ph:
+        errors.append(f"Quedan {len(ph)} placeholders sin sustituir, p. ej. {ph[:4]}")
+    stray = [c.strip()[:70] for c in raw_comments if not any(k in c for k in ALLOWED_COMMENTS)]
+    if stray:
+        warnings.append(f"{len(stray)} comentarios sin borrar (instrucciones o estructura), p. ej. «{stray[0]}»")
+
+    p = P()
+    p.feed(body)
+    p.close()
+    errors += p.errors
+    if p.stack:
+        errors.append("Etiquetas sin cerrar: " + ", ".join(t for t, _ in p.stack[-5:]))
+    warnings += list(dict.fromkeys(p.warnings))
+    if p.h1 != 1:
+        errors.append(f"Debe haber exactamente un <h1> (hay {p.h1})")
+    if tipo == "utilidad" and "como-funciona" not in p.ids:
+        errors.append('Falta el ancla id="como-funciona"')
+    if p.root_cls is None:
+        errors.append("Falta el contenedor <div class=\"ce-root ce-root--compact\">")
+    elif tipo == "utilidad":
+        for need in ("ce-root--compact", "ce-root--utility"):
+            if need not in p.root_cls:
+                errors.append(f"El contenedor .ce-root de una utilidad debe llevar {need}")
+    if p.legacy:
+        warnings.append("Clases de sistemas anteriores (no mezclar): " + ", ".join(sorted(set(p.legacy))[:4]))
+    if p.inline_style:
+        warnings.append(f"Estilos inline de color/tamaño de texto (usar clases): {p.inline_style[0]}")
+    if "!important" in body:
+        warnings.append("Hay !important: subir la especificidad con .ce-root.ce-root en su lugar")
+    off = sorted({h.lower().lstrip("#") if len(h) == 7 else "".join(ch * 2 for ch in h.lower().lstrip("#"))
+                  for h in re.findall(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", body)} - PALETTE)
+    if off:
+        warnings.append("Colores fuera de la paleta: " + ", ".join("#" + o for o in off[:6]))
+    if p.forms and p.personal and not p.consent:
+        warnings.append("Formulario con datos personales sin casilla de consentimiento (name=\"consentimiento\")")
+    odd = [h for h in p.hrefs if h and not h.startswith(("http://", "https://", "/", "#", "mailto:", "tel:"))]
+    if odd:
+        warnings.append(f"Enlaces sin esquema ni barra inicial (se romperían): {odd[0][:50]}")
+    bad = [h for h in p.hrefs if h in (None, "", "#")]
+    if bad:
+        errors.append(f"{len(bad)} enlaces con href vacío o «#»")
+    hero_found = False
+    for im in p.imgs:
+        if not (im.get("alt") or "").strip():
+            errors.append(f"Imagen sin alt: {(im.get('src') or '')[-50:]}")
+        src = im.get("src") or ""
+        if src.startswith("http") and not src.lower().split("?")[0].endswith(".webp"):
+            warnings.append(f"Imagen no WebP: {src[-50:]}")
+        if src.startswith("http") and not (im.get("width") and im.get("height")) and not im["_logo"]:
+            warnings.append(f"Imagen sin width/height (provoca saltos de maquetación): {src[-50:]}")
+        if im["_logo"]:
+            continue
+        if im["_hero"]:
+            hero_found = True
+            if im.get("fetchpriority") != "high":
+                warnings.append('La imagen de cabecera debería llevar fetchpriority="high"')
+        elif im.get("loading") != "lazy":
+            warnings.append(f'Imagen sin loading="lazy": {src[-50:]}')
+    if not hero_found and tipo == "utilidad":
+        warnings.append("No se encuentra la imagen de cabecera dentro de .ce-hero-visual")
+
+    navy = [i for i, c in enumerate(p.sections) if "ce-section--navy" in c]
+    if len(navy) > 1 or (tipo == "utilidad" and len(navy) != 1):
+        errors.append(f"Debe haber una sola sección navy de cierre (hay {len(navy)})")
+    elif navy and navy[0] != len(p.sections) - 1:
+        errors.append("La sección navy debe ser la última")
+
+    def bg(c):
+        return ("navy" if "ce-section--navy" in c else "canvas" if "ce-section--canvas" in c
+                else "soft" if "ce-section--soft" in c else "blanco")
+    seq = [bg(c) for c in p.sections]
+    for a, b in zip(seq, seq[1:]):
+        if a == b and a != "navy":
+            warnings.append(f"Dos secciones seguidas con fondo {a}: revisar la alternancia")
+            break
+    soft = [i for i, s in enumerate(seq) if s == "soft"]
+    if len(soft) > 1:
+        errors.append(f"Solo puede haber una sección ce-section--soft (hay {len(soft)})")
+    if soft and not (p.root_cls and "ce-root--utility" in p.root_cls):
+        warnings.append("ce-section--soft solo existe dentro de .ce-root--utility (si no, se ve blanca)")
+    for i in soft:
+        if any(0 <= j < len(seq) and seq[j] == "canvas" for j in (i - 1, i + 1)):
+            warnings.append("ce-section--soft junto a una sección canvas: separar con una sección blanca")
+            break
+
+    text = " ".join(p.texts)
+    if '"' in text:
+        warnings.append("Hay comillas rectas (\") en el texto visible: usar «…»")
+
+    if tipo == "utilidad" and not p.jsonld:
+        errors.append("Falta el bloque JSON-LD")
+    if p.has_faq and not any("FAQPage" in j for j in p.jsonld):
+        warnings.append("Hay FAQ pero falta el JSON-LD FAQPage")
+    for raw in p.jsonld:
+        try:
+            d = json.loads(raw)
+            if not d.get("description") or not d.get("url"):
+                errors.append("JSON-LD sin description o url")
+        except Exception as e:
+            errors.append(f"JSON-LD inválido: {e}")
+    return errors, warnings
+
+
+def render(html, outdir):
+    from playwright.sync_api import sync_playwright
+    here = Path(__file__).resolve().parent
+    css = next((c for c in (here.parent / "assets" / "potencia-ce.css", here / "potencia-ce.css") if c.exists()), None)
+    if css is None:
+        raise FileNotFoundError("no se encuentra potencia-ce.css (assets/ o junto al script)")
+    svg = "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='100%' height='100%' fill='#c9cbe6'/></svg>"
+    uri = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    page = re.sub(r'src="https?://[^"]+"', f'src="{uri}"', html)
+    doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8">'
+           f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+           f'<link rel="stylesheet" href="file://{css}"></head><body style="margin:0">{page}</body></html>')
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "render.html").write_text(doc, encoding="utf-8")
+    msgs = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for w in (1366, 1024, 390):
+            pg = b.new_page(viewport={"width": w, "height": 900})
+            pg.goto(f"file://{out / 'render.html'}")
+            pg.wait_for_timeout(300)
+            pg.add_style_tag(content=".ce-animate{opacity:1!important;transform:none!important;animation:none!important}")
+            if pg.evaluate("document.documentElement.scrollWidth>window.innerWidth"):
+                msgs.append(f"Desborde horizontal a {w}px")
+            pg.screenshot(path=str(out / f"landing_{w}.png"), full_page=True)
+        b.close()
+    return msgs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("archivo")
+    ap.add_argument("--tipo", choices=["pagina", "utilidad"], default="pagina")
+    ap.add_argument("--render", metavar="DIR")
+    a = ap.parse_args()
+    html = Path(a.archivo).read_text(encoding="utf-8")
+    errors, warnings = check(html, a.tipo)
+    if a.render:
+        try:
+            errors += render(html, a.render)
+            print(f"Capturas en {a.render} (landing_1366.png, landing_1024.png, landing_390.png)")
+        except Exception as e:
+            warnings.append(f"No se pudo renderizar: {e}")
+    for e in errors:
+        print("ERROR  ", e)
+    for w in warnings:
+        print("AVISO  ", w)
+    print(f"\n{len(errors)} errores · {len(warnings)} avisos")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()
 ```

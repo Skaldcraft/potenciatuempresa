@@ -6,7 +6,7 @@ Canonical HTML for the "Clinical Editorial" system as seen on the live site. All
 
 **Header / Footer:** on the live site the header (fixed, translucent indigo) and footer come from the WordPress theme — see `wordpress-astra.md` → Site chrome. Only output the Header and Footer patterns for standalone pages or when asked. The footer pattern is an assumption (not seen in the reference screenshots).
 
-**Section rhythm:** hero → content sections alternating white / lavender (one indigo solutions section at most) → closing band. The closing band is navy by default; indigo and navy are never adjacent. Site-mode pages start with the overrides block (`design-system.md` → Page Overrides Block) and use `ce-root ce-root--compact` unless they open with the photo hero.
+**Section rhythm:** hero → content sections alternating white / lavender (one indigo solutions section at most) → closing band. The closing band is navy by default; indigo and navy are never adjacent. Site-mode pages start with the overrides block (`design-system.md` → Page Overrides Block) and use `ce-root ce-root--compact` unless they open with the photo hero. Utility landings add `ce-root--utility` (green accent, tighter scale) and may give the demonstration section `ce-section--soft`; eyebrows keep the class `ce-label--indigo` but render green there.
 
 ## Header (standalone only)
 

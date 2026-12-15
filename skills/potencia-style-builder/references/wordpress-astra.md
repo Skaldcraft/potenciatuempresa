@@ -23,7 +23,7 @@ The stylesheet deliberately does **not** restyle bare `h1`/`p`/`a`: that is laye
 
 ## 2. Installing the stylesheet (site uses a child theme)
 
-**Status (Dec 2026): already installed.** `functions.php` of `astra-child` enqueues `assets/potencia-ce.css` (stylesheet v2.12), so site mode is the default. The steps below are kept for reinstalling on another environment.
+**Status (Dec 2026): already installed.** `functions.php` of `astra-child` enqueues `assets/potencia-ce.css` (stylesheet v2.13; v2.13 adds the opt-in `.ce-root--utility` block at the very end, so older pages are unaffected), so site mode is the default. The steps below are kept for reinstalling on another environment.
 
 Best fit: **child-theme file**, because the child stylesheet already loads after Elementor's CSS and gets a cache-busting version.
 
@@ -46,6 +46,15 @@ add_action( 'wp_enqueue_scripts', function () {
 
 Alternatives: Customizer → Additional CSS (prints last, inline on every page; already used for chrome rules) or a snippet plugin. Elementor Site Settings → Custom CSS reaches Elementor pages only.
 
+### Updating the stylesheet without losing configuration
+
+1. **Back up first:** download the current `potencia-ce.css` from `astra-child/assets/` (keep it as `potencia-ce.v2.12.css`) and copy Additional CSS (it holds `#textos-intro` and the fixed-header rules) to a text file.
+2. Replace **only** `potencia-ce.css`; do not touch `functions.php`, `style.css` or Additional CSS. The `filemtime()` version in the enqueue already busts the browser cache.
+3. v2.13 is additive and scoped to `.ce-root--utility`; the existing landings (HappySchedule, EverPost, ClientFlow, edu) do not change until their wrapper gains that class. Switch them one at a time and compare 1366 / 1024 / 390px.
+4. Purge page cache, server cache and Cloudflare; confirm `potencia-ce-css` loads after `astra-child-style-css`.
+5. **Rollback:** upload the saved v2.12 file and purge again. Pages with the `ce-root--utility` class simply fall back to the old look; the template's inline `ep-*` rules keep `var(--ce-green, #355E3B)` fallbacks, so nothing becomes invisible.
+6. Keep the stylesheet header (`v2.x` lines) in sync with the copy bundled in the skill; the skill's copy is a mirror and the live theme file is the source of truth.
+
 ## 3. Live vs skill — mismatches to decide on
 
 Values below are what Astra emits in the page HTML; Elementor's kit may override some for Elementor widgets (check with DevTools on a rendered element before changing anything).
@@ -54,13 +63,13 @@ Values below are what Astra emits in the page HTML; Elementor's kit may override
 |---|---|---|---|
 | Headings font | DM Sans 600 (Elementor also loads Poppins) | Poppins 600 | Astra → Global → Typography (Headings); Elementor Site Settings → Global Fonts |
 | Body text colour | `#131739` (global colour 3) | `#444444` | Astra Global Colors / Elementor kit |
-| Body size on phones | **14px** at ≤544px; rem base shrinks to 91.2% at ≤921px | ≥ 17px | Astra → Global → Typography (responsive) |
+| Body size on phones | **14px** at ≤544px; rem base shrinks to 91.2% at ≤921px | ≥ 16px (17px non-utility, 16px utility) | Astra → Global → Typography (responsive) |
 | H1 / H2 on phones | 36px / 24px | h1 ≈ 40px | same |
 | Buttons | text colour = hover colour `#1a2bc6` on indigo; hover text = hover background (text vanishes); radius 8px; 18px/700 | white text; radius 12px; min-height 56px | Astra → Global → Buttons |
 | Header CTA | 24px desktop, 16px tablet, **10px phone**, radius 6px, uppercase | 12px pill (measured) | Astra header builder → Button |
 | Form fields | radius 4px, 40px high; focus border `#046BD2` (off-palette blue); labels 14px/500 | radius 12px; labels 16px/700; focus indigo | Astra → Global → Forms; or Fluent Forms override CSS in `design-system.md` |
 | Footer | Astra builder, white background | indigo standalone footer (assumption) | pattern is for standalone pages only |
-| Palette | slots 3 and 7 = `#131739` (dark navy), slot 6 `#E4E7FD`, slot 8 `#222222` | navy `#0B1B2F` only for the closing band; border `#E4E5F0` | Astra Global Colors |
+| Palette | slots 3 and 7 = `#131739` (dark navy), slot 6 `#E4E7FD`, slot 8 `#222222` | navy `#0B1B2F` only for the closing band; border `#E4E5F0`; utility green `#355E3B` / `#2B4A30` / `#F3F7F3` (only inside `.ce-root--utility`, not an Astra global colour) | Astra Global Colors |
 | Fonts loading | Astra: DM Sans 400/600/700 from Google; Elementor: DM Sans + Poppins, every weight and italic, from Google | Poppins 600; DM Sans 400/500/700 | Astra local fonts option; Elementor font-loading setting (names vary by version) |
 | Legacy `.ia-card` grid | radius 14px, border, fixed 260px height, `overflow:hidden` + `max-height` (clips text), hover scale 1.02 / −6px | `ce-card`: 16px, no border, 3px lift | rebuild with `ce-` markup, or remove the height/overflow clamps |
 
