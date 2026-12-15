@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.37
+Version: 1.1.38
 Text Domain: astra-child
 */
 
@@ -801,6 +801,57 @@ select option:hover,
 
 .site-footer .footer-copyright {
   line-height: 1.5;
+}
+
+/* Columnas del pie: utilidades, servicios y empresa/legal. */
+.site-footer .footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 48px;
+  width: 100%;
+  max-width: 960px;
+  text-align: left;
+}
+
+.site-footer .footer-column-title {
+  margin: 0 0 12px;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-footer .footer-column-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .footer-column-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer .footer-column-links a:hover,
+.site-footer .footer-column-links a:focus {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .site-footer .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .site-footer .footer-column-links {
+    align-items: center;
+  }
 }
 
 .site-footer .footer-copyright a {
