@@ -71,7 +71,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</nav>
 			</div>
 			<div class="footer-copyright">
-				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a>
+				&copy; 2026 <a href="https://skaldcraft.com/" target="_blank" rel="noopener">Skaldcraft</a>
 			</div>
 		</div>
 	</div><!-- .site-info -->
