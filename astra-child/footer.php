@@ -20,23 +20,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 	astra_content_after();
 
 	astra_footer_before();
+
+	// Columna de utilidades generada desde el registro (inc/herramientas.php),
+	// fuente única: las nuevas utilidades aparecerán aquí sin tocar el pie.
+	$pte_footer_herramientas = function_exists( 'potencia_herramientas_registry' ) ? potencia_herramientas_registry() : array();
+	$pte_footer_orden        = array( 'happyschedule', 'everpost', 'clientflow', 'education-hub' );
+	$pte_footer_utilidades   = array();
+
+	foreach ( $pte_footer_orden as $pte_footer_slug ) {
+		if ( isset( $pte_footer_herramientas[ $pte_footer_slug ] ) ) {
+			$pte_footer_utilidades[] = $pte_footer_herramientas[ $pte_footer_slug ];
+		}
+	}
+
+	foreach ( $pte_footer_herramientas as $pte_footer_slug => $pte_footer_herramienta ) {
+		if ( ! in_array( $pte_footer_slug, $pte_footer_orden, true ) ) {
+			$pte_footer_utilidades[] = $pte_footer_herramienta;
+		}
+	}
 ?>
 <footer id="colophon" class="site-footer">
 	<div class="site-info">
 		<div class="footer-bar">
-			<div class="footer-links footer-guides">
-				<a href="<?php echo esc_url( home_url( '/category/mas-ingresos-estables-retencion-y-estrategia-ia/' ) ); ?>">Más ingresos y retención con IA</a>
-				<a href="<?php echo esc_url( home_url( '/category/mas-pacientes-captacion-y-marketing/' ) ); ?>">Más pacientes y captación</a>
-				<a href="<?php echo esc_url( home_url( '/category/mas-tiempo-automatizacion-y-agenda/' ) ); ?>">Más tiempo y automatización</a>
-			</div>
-			<div class="footer-links">
-				<a href="<?php echo esc_url( home_url( '/aviso-legal/' ) ); ?>">Aviso legal</a>
-				<a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>">Política de privacidad</a>
-				<a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>">Política de cookies</a>
-				<a href="<?php echo esc_url( home_url( '/condiciones-de-contratacion/' ) ); ?>">Condiciones de contratación</a>
+			<div class="footer-columns">
+				<nav class="footer-column" aria-labelledby="footer-utilidades">
+					<h2 id="footer-utilidades" class="footer-column-title">Utilidades</h2>
+					<ul class="footer-column-links">
+						<?php foreach ( $pte_footer_utilidades as $pte_footer_herramienta ) : ?>
+							<li><a href="<?php echo esc_url( home_url( $pte_footer_herramienta['landing'] ) ); ?>"><?php echo esc_html( $pte_footer_herramienta['nombre'] ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+				<nav class="footer-column" aria-labelledby="footer-servicios">
+					<h2 id="footer-servicios" class="footer-column-title">Servicios</h2>
+					<ul class="footer-column-links">
+						<li><a href="<?php echo esc_url( home_url( '/asesoria-acompanamiento-ia/' ) ); ?>">Asesoría y acompañamiento en IA</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/test-eficiencia/' ) ); ?>">Test de eficiencia</a></li>
+						<li><a href="https://cal.com/skaldcraft-qyjnsb/15min" target="_blank" rel="noopener">Reservar llamada de 15 minutos</a></li>
+					</ul>
+				</nav>
+				<nav class="footer-column" aria-labelledby="footer-empresa-legal">
+					<h2 id="footer-empresa-legal" class="footer-column-title">Empresa y legal</h2>
+					<ul class="footer-column-links">
+						<li><a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/aviso-legal/' ) ); ?>">Aviso legal</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>">Política de privacidad</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>">Política de cookies</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/condiciones-de-contratacion/' ) ); ?>">Condiciones de contratación</a></li>
+					</ul>
+				</nav>
 			</div>
 			<div class="footer-copyright">
-				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a> | <a href="<?php echo esc_url( home_url( '/herramientas/education-hub/' ) ); ?>">Education Hub</a> &mdash; Plataforma de gestión para academias y centros de formación.
+				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a>
 			</div>
 		</div>
 	</div><!-- .site-info -->
