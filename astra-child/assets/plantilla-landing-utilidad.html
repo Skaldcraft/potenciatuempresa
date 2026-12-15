@@ -1,0 +1,385 @@
+<!--
+==========================================================================
+TEMPLATE · UTILITY LANDING · potenciatuempresa.com/herramientas/{{SLUG}}/
+Pasted into an Elementor HTML widget inside the Post whose slug is {{SLUG}}.
+Site CSS (potencia-ce.css) is already loaded; only the page overrides below are included.
+Full rules: references/landing-utility.md
+
+CONVENTIONS
+  {{FIELD}}            value to replace. No {{...}} may remain in the output.
+  [REQUIRED]           never removed.
+  [OPTIONAL]           removed entirely when there is no real content for it.
+  [REPEATABLE xN-M]    duplicate the block between N and M times.
+  Instruction comments are deleted from the final page; only «PROVISIONAL IMAGE» notices stay.
+FIXED ORDER: hero → benefits → how it works → [demonstration] → [criteria] → [audience]
+             → [plans] → [FAQ] → closing. Sections may be omitted, never reordered.
+Backgrounds alternate white / canvas (see references/landing-utility.md); recompute after removing sections.
+==========================================================================
+-->
+<div class="ce-root ce-root--compact">
+  <style>
+    /* Page overrides block (do not remove) */
+    .ce-root.ce-root .ce-section--navy .ce-label { color: #ffffff; opacity: 0.85; }
+    .ce-root .ce-hero-visual .ce-photo { aspect-ratio: 3 / 2; }
+    .ce-root .ce-section--canvas { background: var(--ce-canvas); }
+    /* Hero: brand card under the text, centred actions, one-line guarantees note */
+    .ce-root .ce-hero-card.ep-hero-card { margin: 28px 0 0; }
+    .ce-root .ce-btn-row.ep-hero-actions { justify-content: center; margin-top: 28px; }
+    .ce-root .ce-hero-note.ep-hero-note { max-width: none; margin-top: 18px; font-size: 13px; text-align: center; }
+    /* «Para quién es» only when it sits right before the closing (class ep-who) */
+    .ce-root.ce-root--compact .ce-section.ep-who { padding-top: clamp(16px, 2vw, 24px); padding-bottom: clamp(56px, 7vw, 96px); }
+    .ce-root .ep-who .ce-about { margin-top: 0; }
+
+    /* Demonstration: 2-4 step flow (columns set with --ep-cols) */
+    .ce-root .ep-ex { padding: clamp(22px, 2.6vw, 32px); margin-bottom: 24px; }
+    .ce-root .ep-ex:last-child { margin-bottom: 0; }
+    .ce-root .ep-tag { display: block; margin-bottom: 18px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ce-indigo); }
+    .ce-root .ep-flow { display: grid; grid-template-columns: var(--ep-cols, 0.8fr 1fr 1.6fr); gap: 28px; align-items: stretch; }
+    .ce-root .ep-step { display: flex; flex-direction: column; gap: 12px; }
+    .ce-root .ep-step p { margin: 0; }
+    .ce-root .ep-label { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 700; color: var(--ce-ink); }
+    .ce-root .ep-n { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ce-canvas); color: var(--ce-indigo); font-size: 0.9rem; }
+    .ce-root .ep-q { font-family: "Poppins", sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ce-ink); }
+    .ce-root .ep-result { padding: 22px; border-radius: var(--ce-radius-sm); background: var(--ce-canvas); }
+    .ce-root .ep-result .ep-n { background: var(--ce-indigo); color: #ffffff; }
+
+    /* Plans */
+    .ce-root .ce-card p.ep-price { margin: 8px 0 12px; font-family: "Poppins", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--ce-ink); }
+    .ce-root .ce-card p.ep-price span { font-size: 1rem; font-weight: 500; color: var(--ce-body); }
+
+    @media (max-width: 1024px) {
+      .ce-root .ep-flow { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+
+  <!-- ===================================================================
+       1 · HERO · [REQUIRED]
+       Purpose: the utility's promise and the main action.
+       Left: eyebrow, h1, lead, supporting paragraph, brand card. Right: 3:2 image + buttons + guarantees line.
+       Limits: EYEBROW ≤ 45 chars · H1 ≤ 14 words · LEAD ≤ 45 words · SUPPORT ≤ 40 words
+               CARD_PHRASE ≤ 15 words · GUARANTEES ≤ 85 chars (3 true ideas separated by « · »)
+       Variants: no logo → delete the .ce-hero-card · free demo → secondary button points to the demo
+                 («Probar la demo») instead of #como-funciona.
+       Image: 3:2 (1200×800); the only image with fetchpriority="high".
+       =================================================================== -->
+  <section class="ce-section ce-section--hero">
+    <div class="ce-container ce-split ce-hero-split">
+      <span class="ce-label ce-label--indigo">{{NOMBRE}} · {{PROMESA_CORTA}}</span>
+
+      <div class="ce-hero-main ce-animate">
+        <h1>{{H1}}</h1>
+        <p class="ce-lead">{{LEAD}}</p>
+        <p>{{PARRAFO_APOYO}}</p>
+        <div class="ce-card ce-hero-card ep-hero-card">
+          <img class="ce-logo-hs" src="{{LOGO_URL}}" alt="Logo de {{NOMBRE}}" width="170">
+          <p>{{FRASE_TARJETA}}</p>
+        </div>
+      </div>
+
+      <div class="ce-hero-visual ce-animate">
+        <div class="ce-photo ce-shot">
+          <img src="{{HERO_IMG_URL}}" alt="{{HERO_ALT}}" width="1200" height="800" fetchpriority="high">
+        </div>
+        <div class="ce-btn-row ce-btn-row--left ep-hero-actions">
+          <a class="ce-btn" href="{{CTA_PRIMARIO_URL}}">{{CTA_PRIMARIO_TEXTO}}</a>
+          <a class="ce-btn ce-btn--secondary" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <p class="ce-small ce-hero-note ep-hero-note">{{NOTA_GARANTIAS}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       2 · PROBLEM AND BENEFITS · [REQUIRED]
+       Purpose: the professional's problem and what the utility solves.
+       Head: LABEL ≤ 5 words · H2 ≤ 16 words · LEAD ≤ 40 words · optional SUPPORT ≤ 40 words.
+       Cards: [REPEATABLE x2-6] icon + title ≤ 7 words + text ≤ 35 words. One distinct benefit each.
+              An even number balances better. Icon: replace the <svg> contents with one from the icon
+              library (references/design-system.md → Icon library).
+       =================================================================== -->
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head ce-head--wide">
+        <span class="ce-label ce-label--indigo">{{BENEF_LABEL}}</span>
+        <h2>{{BENEF_H2}}</h2>
+        <p class="ce-lead">{{BENEF_LEAD}}</p>
+        <p>{{BENEF_APOYO}}</p>
+      </div>
+
+      <div class="ce-grid-2">
+        <!-- [REPEATABLE x2-6] -->
+        <div class="ce-card ce-animate">
+          <div class="ce-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+          </div>
+          <h3 class="ce-mb-12">{{BENEF_TITULO}}</h3>
+          <p>{{BENEF_TEXTO}}</p>
+        </div>
+        <!-- /REPEATABLE -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       3 · HOW IT WORKS · [REQUIRED]
+       Purpose: the real user journey, in the order it happens. Keep id="como-funciona" (hero button targets it).
+       Head: LABEL «Cómo funciona» (editable) · H2 ≤ 14 words · LEAD ≤ 30 words.
+       Steps: [REPEATABLE x2-6] title ≤ 6 words (imperative verb) + text ≤ 35 words.
+              Best 2, 4 or 6. With 3 or 5, the last one gets style="grid-column:1 / -1".
+       =================================================================== -->
+  <section class="ce-section" id="como-funciona">
+    <div class="ce-container">
+      <div class="ce-head ce-head--center ce-head--wide">
+        <span class="ce-label ce-label--indigo">Cómo funciona</span>
+        <h2>{{FUNC_H2}}</h2>
+        <p class="ce-lead">{{FUNC_LEAD}}</p>
+      </div>
+      <div class="ce-steps">
+        <!-- [REPEATABLE x2-6] number 1, 2, 3… -->
+        <div class="ce-card ce-step ce-animate">
+          <span class="ce-step-num">{{N}}</span>
+          <div>
+            <h4>{{PASO_TITULO}}</h4>
+            <p>{{PASO_TEXTO}}</p>
+          </div>
+        </div>
+        <!-- /REPEATABLE -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       4 · DEMONSTRATION · [OPTIONAL] (recommended when real examples exist)
+       Purpose: proof the utility works, shown as an input → result journey.
+       Part A (text + image): LABEL free («Punto de partida», «Un ejemplo», «Así se ve»…) · H2 ≤ 16 words
+              · LEAD ≤ 40 words · SUPPORT ≤ 35 words · optional 4:3 image (1200×900).
+       Part B (examples): [REPEATABLE x1-4] each example is a 2-4 step flow; the last step is the RESULT
+              (class ep-result). Set columns with style="--ep-cols: …":
+                2 steps → 1fr 1.6fr  ·  3 steps → (default)  ·  4 steps → 0.8fr 1fr 1fr 1.5fr
+              Quotes and sample texts use guillemets «…». Only examples supplied or validated by the client.
+       Variants (replace part B): see the commented blocks at the end of this section.
+       No image: drop the image column and keep the text in .ce-head ce-head--wide.
+       =================================================================== -->
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-split">
+        <div>
+          <span class="ce-label ce-label--indigo">{{DEMO_LABEL}}</span>
+          <h2 class="ce-mb-24">{{DEMO_H2}}</h2>
+          <p class="ce-lead ce-mb-20">{{DEMO_LEAD}}</p>
+          <p>{{DEMO_APOYO}}</p>
+        </div>
+        <div class="ce-photo ce-shot">
+          <img src="{{IMG2_URL}}" alt="{{IMG2_ALT}}" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+
+      <div class="ep-examples ce-mt-28">
+        <!-- [REPEATABLE x1-4] -->
+        <div class="ce-card ep-ex ce-animate">
+          <span class="ep-tag">{{EJ_ETIQUETA}}</span>
+          <div class="ep-flow">
+            <div class="ep-step">
+              <span class="ep-label"><span class="ep-n">1</span>{{EJ_PASO1_ETIQUETA}}</span>
+              <p class="ep-q">{{EJ_PASO1_TEXTO}}</p>
+            </div>
+            <div class="ep-step">
+              <span class="ep-label"><span class="ep-n">2</span>{{EJ_PASO2_ETIQUETA}}</span>
+              <p>{{EJ_PASO2_TEXTO}}</p>
+            </div>
+            <div class="ep-step ep-result">
+              <span class="ep-label"><span class="ep-n">3</span>{{EJ_RESULTADO_ETIQUETA}}</span>
+              <p>{{EJ_RESULTADO_TEXTO}}</p>
+            </div>
+          </div>
+        </div>
+        <!-- /REPEATABLE -->
+      </div>
+
+      <!-- VARIANT B · two app screenshots (replaces .ep-examples)
+      <div class="ce-grid-2 ce-mt-28">
+        <img class="ce-shot" src="{{CAPTURA1_URL}}" alt="{{CAPTURA1_ALT}}" width="1200" height="900" loading="lazy">
+        <img class="ce-shot" src="{{CAPTURA2_URL}}" alt="{{CAPTURA2_ALT}}" width="1200" height="900" loading="lazy">
+      </div>
+      -->
+      <!-- VARIANT C · part A only (text + image): delete .ep-examples and any demonstration CSS left unused -->
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       5 · CRITERIA AND GUARANTEES · [OPTIONAL, but REQUIRED when the utility handles personal data,
+           generates content or gives recommendations in a health context]
+       Purpose: the utility's limits and who keeps the judgement. It builds trust, it doesn't weaken the pitch.
+       Text: LABEL ≤ 4 words · H2 ≤ 14 words · LEAD ≤ 35 words.
+       Notice (.ce-notice): one bold sentence + one supporting sentence. Required if the utility can
+              influence clinical decisions.
+       List: [REPEATABLE x2-6] bold phrase (≤ 8 words) + explanation ≤ 30 words. Only true statements about
+              the real utility; never promise regulatory compliance unless confirmed.
+       4:3 image optional: see the no-image variant below.
+       =================================================================== -->
+  <!-- VARIANT · no image: replace the whole <div class="ce-split"> (image + text) with
+         <div class="ce-head ce-head--wide">
+           <span class="ce-label ce-label--indigo">{{CRIT_LABEL}}</span>
+           <h2>{{CRIT_H2}}</h2>
+           <p class="ce-lead">{{CRIT_LEAD}}</p>
+           <div class="ce-notice"><p><strong>{{CRIT_AVISO_NEGRITA}}</strong> {{CRIT_AVISO_TEXTO}}</p></div>
+         </div>
+       and keep the list card as is. -->
+  <section class="ce-section">
+    <div class="ce-container">
+      <div class="ce-split">
+        <div class="ce-photo ce-shot">
+          <img src="{{IMG3_URL}}" alt="{{IMG3_ALT}}" width="1200" height="900" loading="lazy">
+        </div>
+        <div>
+          <span class="ce-label ce-label--indigo">{{CRIT_LABEL}}</span>
+          <h2 class="ce-mb-20">{{CRIT_H2}}</h2>
+          <p class="ce-lead ce-mb-20">{{CRIT_LEAD}}</p>
+          <div class="ce-notice">
+            <p><strong>{{CRIT_AVISO_NEGRITA}}</strong> {{CRIT_AVISO_TEXTO}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ce-card ce-mt-28 ce-animate">
+        <ul class="ce-list ce-list--check">
+          <!-- [REPEATABLE x2-6] the content goes inside a <span> so the text flows in a single column -->
+          <li><span><strong>{{CRIT_ITEM_NEGRITA}}</strong> {{CRIT_ITEM_TEXTO}}</span></li>
+          <!-- /REPEATABLE -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6 · WHO IT IS FOR · [OPTIONAL] (recommended)
+       Purpose: who the utility is for, with the real target client profile.
+       H2 ≤ 8 words · LEAD ≤ 30 words · optional SUPPORT ≤ 30 words.
+       Class ep-who: keep only if this section is the last one before the closing; otherwise remove it.
+       =================================================================== -->
+  <section class="ce-section ce-section--canvas ep-who">
+    <div class="ce-container">
+      <div class="ce-about">
+        <div>
+          <span class="ce-label ce-label--indigo">Para quién es</span>
+          <h2>{{PARA_H2}}</h2>
+        </div>
+        <div class="ce-about-text">
+          <p class="ce-lead">{{PARA_LEAD}}</p>
+          <p>{{PARA_APOYO}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       7 · PLANS · [OPTIONAL] (only when price and terms are confirmed in the registry / the app)
+       Purpose: 1-3 plans. Never invent prices, trial periods or limits. id="planes" is used by the registry (anchor).
+       Card: [REPEATABLE x1-3] name ≤ 3 words · price · period · description ≤ 20 words · 3-6 features · button.
+       1 plan → style="grid-template-columns:minmax(0,480px);justify-content:center" on the container
+       2 plans → change ce-grid-3 to ce-grid-2 · 3 plans → ce-grid-3 (as is).
+       Alternate the background against neighbouring sections (canvas ↔ white).
+       =================================================================== -->
+  <section class="ce-section" id="planes">
+    <div class="ce-container">
+      <div class="ce-head ce-head--center ce-head--wide">
+        <span class="ce-label ce-label--indigo">Planes</span>
+        <h2>{{PLANES_H2}}</h2>
+        <p class="ce-lead">{{PLANES_LEAD}}</p>
+      </div>
+      <div class="ce-grid-3">
+        <!-- [REPEATABLE x1-3] -->
+        <div class="ce-card ce-animate">
+          <span class="ce-label ce-label--indigo">{{PLAN_NOMBRE}}</span>
+          <p class="ep-price">{{PLAN_PRECIO}} <span>{{PLAN_PERIODO}}</span></p>
+          <p class="ce-mb-20">{{PLAN_DESCRIPCION}}</p>
+          <ul class="ce-list ce-list--check ce-mb-20">
+            <li><span>{{PLAN_CARACTERISTICA}}</span></li>
+          </ul>
+          <div class="ce-btn-row ce-btn-row--left">
+            <a class="ce-btn" href="{{PLAN_CTA_URL}}">{{PLAN_CTA_TEXTO}}</a>
+          </div>
+        </div>
+        <!-- /REPEATABLE -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       8 · FAQ · [OPTIONAL]
+       Purpose: real doubts that block sign-up (data, cost, compatibility, support, limits).
+       [REPEATABLE x3-8] question ≤ 14 words · answer ≤ 60 words. Don't repeat what «Criteria» already says.
+       If included, also add the FAQPage JSON-LD block at the end.
+       =================================================================== -->
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head ce-head--center ce-head--wide">
+        <span class="ce-label ce-label--indigo">Preguntas frecuentes</span>
+        <h2>{{FAQ_H2}}</h2>
+      </div>
+      <div class="ce-faq">
+        <!-- [REPEATABLE x3-8] -->
+        <details>
+          <summary>{{FAQ_PREGUNTA}}</summary>
+          <p>{{FAQ_RESPUESTA}}</p>
+        </details>
+        <!-- /REPEATABLE -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       9 · CLOSING · [REQUIRED]
+       Purpose: one last invitation to act, with no new information. The ONLY dark section of the page.
+       LABEL ≤ 5 words · H2 ≤ 16 words · P ≤ 40 words · button = same destination as the primary CTA.
+       Price line [OPTIONAL]: only if the price is confirmed. Login link [OPTIONAL]: only if the utility has login.
+       =================================================================== -->
+  <section class="ce-section ce-section--navy">
+    <div class="ce-container">
+      <div class="ce-cta">
+        <span class="ce-label">{{CIERRE_LABEL}}</span>
+        <h2>{{CIERRE_H2}}</h2>
+        <p>{{CIERRE_TEXTO}}</p>
+        <!-- [OPTIONAL] price line: delete the <p> if the price is not confirmed -->
+        <p class="ce-small">{{CIERRE_PRECIO}}</p>
+        <div class="ce-btn-row">
+          <a class="ce-btn" href="{{CTA_PRIMARIO_URL}}">{{CTA_PRIMARIO_TEXTO}}</a>
+        </div>
+        <!-- [OPTIONAL] login link: delete the <p> if the utility has no login -->
+        <p class="ce-small ce-mt-20">¿Ya tienes una cuenta? <a class="ce-link" href="{{LOGIN_URL}}">Iniciar sesión</a></p>
+        <!-- [OPTIONAL] closing guarantee note: one short sentence -->
+        <p class="ce-small">{{CIERRE_NOTA}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       10 · STRUCTURED DATA · [REQUIRED]
+       description = the page's meta description (≤ 160 chars). url = final landing URL.
+       Add "offers" only if the price is confirmed.
+       =================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "{{NOMBRE}}",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "{{META_DESCRIPCION}}",
+    "url": "https://potenciatuempresa.com/herramientas/{{SLUG}}/",
+    "publisher": { "@type": "Organization", "name": "Skaldcraft", "url": "https://skaldcraft.com/" }
+  }
+  </script>
+
+  <!-- [OPTIONAL] FAQPage JSON-LD: only if section 8 exists; one entry per question, same text
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "{{FAQ_PREGUNTA}}", "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_RESPUESTA}}" } }
+    ]
+  }
+  </script>
+  -->
+</div>
