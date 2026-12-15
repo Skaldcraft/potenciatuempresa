@@ -1772,6 +1772,7 @@ function potencia_redirect_known_404s() {
 		'/fidelizar-clientes-con-newsletter'                       => '/category/mas-pacientes-captacion-y-marketing/',
 		'/beneficios-email-marketing-en-construccion-sostenible'   => '/herramientas/everpost/',
 		'/lecciones-liderazgo-resiliencia-lincoln'                 => '/',
+		'/casos-de-uso-ia-salud'                                   => '/',
 	);
 
 	foreach ( array( $path, $decoded ) as $candidate ) {
