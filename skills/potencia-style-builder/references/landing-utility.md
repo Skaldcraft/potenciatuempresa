@@ -97,7 +97,7 @@ Run `python scripts/verificar_pagina.py landing.html --tipo utilidad --render /t
 
 - [ ] Everything claimed comes from the sheet or the registry.
 - [ ] Quotes and examples use «…»; no straight quotes in visible text.
-- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows green (white in the closing); dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
+- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows deep blue (white in the closing); primary buttons invert on hover; «Para quién es» uses `ce-about--panel`; dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
 - [ ] Primary and closing CTAs stay indigo; green only on secondary buttons and details; no colour outside the palette.
 - [ ] Hero image 3:2 with `fetchpriority="high"`; every other image `loading="lazy"` with `alt`.
 - [ ] Primary CTA and closing CTA share the same real URL; login link only if it exists.

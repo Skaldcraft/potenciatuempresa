@@ -14,7 +14,7 @@ CONVENTIONS
 FIXED ORDER: hero → benefits → how it works → [demonstration] → [criteria] → [audience]
              → [plans] → [FAQ] → closing. Sections may be omitted, never reordered.
 Backgrounds alternate white / canvas (lavender); the demonstration uses ce-section--soft (soft green), max. 1 per page and never next to a canvas section.
-Recompute after removing sections (see references/landing-utility.md). Green #355E3B is a secondary accent: eyebrows, icons, checks, soft backgrounds, secondary buttons. Primary CTAs stay indigo.
+Recompute after removing sections (see references/landing-utility.md). Colour roles (v2.15): indigo = action (primary buttons invert on hover: white background, blue text); deep blue #18238F = section eyebrows; green #355E3B = content (icons, checks, links, notices, soft backgrounds, secondary buttons).
 ==========================================================================
 -->
 <div class="ce-root ce-root--compact ce-root--utility">
@@ -27,7 +27,7 @@ Recompute after removing sections (see references/landing-utility.md). Green #35
     /* Hero: brand card under the text, centred actions, one-line guarantees note */
     .ce-root .ce-hero-card.ep-hero-card { margin: 28px 0 0; }
     .ce-root .ce-btn-row.ep-hero-actions { justify-content: center; margin-top: 28px; }
-    .ce-root .ce-hero-note.ep-hero-note { max-width: none; margin-top: 18px; font-size: 13px; text-align: center; }
+    .ce-root .ce-hero-note.ep-hero-note { max-width: none; margin-top: 18px; text-align: center; }
     /* «Para quién es» only when it sits right before the closing (class ep-who) */
     .ce-root.ce-root--compact .ce-section.ep-who { padding-top: clamp(16px, 2vw, 24px); padding-bottom: clamp(56px, 7vw, 96px); }
     .ce-root .ep-who .ce-about { margin-top: 0; }
@@ -262,8 +262,11 @@ Recompute after removing sections (see references/landing-utility.md). Green #35
        =================================================================== -->
   <section class="ce-section ce-section--canvas ep-who">
     <div class="ce-container">
-      <div class="ce-about">
-        <div>
+      <div class="ce-about ce-about--panel">
+        <div class="ep-about-head">
+          <div class="ce-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg>
+          </div>
           <span class="ce-label ce-label--indigo">Para quién es</span>
           <h2>{{PARA_H2}}</h2>
         </div>

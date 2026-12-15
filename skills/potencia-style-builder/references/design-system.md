@@ -1,4 +1,4 @@
-# Design System — "Clinical Editorial" (Indigo / Lavender)
+# Design System — "Clinical Editorial" (Indigo / Lavender, green accent on utilities)
 
 Reference for creative decisions not covered by a section pattern. Read `assets/potencia-ce.css` and `section-patterns.md` first. Everything here is about look and structure only — page copy is never part of the design system.
 
@@ -6,15 +6,19 @@ Values marked **measured** were sampled from reference screenshots of the live s
 
 ## Design Character
 
-Calm healthcare-tech editorial: bright, human photography; one strong indigo; lavender canvas; white cards with soft shadows; generous spacing; large friendly type. Trustworthy and contemporary, not futuristic. The technology stays invisible — the people are the subject.
+Calm healthcare-tech editorial: bright, human photography; one strong indigo, with a restrained forest-green secondary accent on utility landings; lavender canvas; white cards with soft shadows; generous spacing; large friendly type. Trustworthy and contemporary, not futuristic. The technology stays invisible — the people are the subject.
 
-Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, multiple accent colours, decorative clutter.
+Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, more than the two accents (indigo + utility green), decorative clutter.
 
 ## Color Palette
 
 | Role | Hex | Usage |
 |---|---:|---|
-| Indigo | `#2235DD` (measured) | Primary buttons, links, icons, full-bleed indigo sections, theme header (at 65% opacity) |
+| Indigo | `#2235DD` (measured) | Primary buttons, links, focus, full-bleed indigo sections, theme header (at 65% opacity); icons outside utility pages |
+| Deep blue | `#18238F` (`--ce-blue-deep`, v2.15) | Utility landings only: section eyebrows (`ce-label--indigo`) |
+| Forest green | `#355E3B` (`--ce-green`, v2.13) | **Utility landings only** (`ce-root--utility`): icons, checks, step numbers, card top line, accordion marker, secondary buttons |
+| Green hover | `#2B4A30` (`--ce-green-dark`) | Hover of green buttons |
+| Soft green | `#F3F7F3` (`--ce-green-soft`) / line `#D5E3D6` | Notice, result block, demonstration section (`ce-section--soft`, max. 1 per page) |
 | Lavender canvas | `#F0F1FD` (measured) | Page/section background, icon circles, tags, form-field fills |
 | White | `#FFFFFF` | Default section background, cards, form wrapper |
 | Navy | `#0B1B2F` (live stylesheet, `--ce-navy`) | The closing band only (`ce-section--navy`), one per page |
@@ -25,10 +29,11 @@ Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, mult
 | Photo tint | `rgba(20,24,60,0.55)` (approx.) | Overlay over hero and CTA-band photos |
 
 Rules:
-- Indigo is the only accent. It may fill a whole section (solutions block) and every primary button. Text on indigo is white.
+- Two accents only: indigo (primary) and, on utility landings, forest green `#355E3B` (secondary, ≈10 % of the page: 85 % neutrals, 10 % green, 5 % indigo CTA). Green never replaces the indigo of primary CTAs. Indigo may fill a whole section (solutions block) and every primary button. Text on indigo is white.
 - Alternate section backgrounds white → lavender → (indigo once) → … → navy closing band. There is never more than one indigo section or one navy band, and they are never adjacent.
 - A soft left-to-right fade lavender → white (`.ce-section--fade`) is allowed for editorial split sections. No other gradients.
-- No other colours. Navy `#0B1B2F` is used only for the closing band; no red/green status colours.
+- No other colours. Navy `#0B1B2F` is used only for the closing band; green is an accent, never a status colour (no red/green status colours).
+- `ce-section--soft` (soft green): utility landings only, at most one per page, normally the demonstration; never adjacent to a canvas section.
 
 ## Typography
 
@@ -52,10 +57,31 @@ Two families (confirm in Astra → Global → Typography and Elementor → Site 
 | Hint, error message, form note, footer legal | 15px | 400 (msg 700) | smallest running text; keep line-height ≥ 1.5 |
 | Tag | 13px | 700 | UPPERCASE, +0.08em |
 
+## Utility landings (`ce-root--utility`, stylesheet v2.15)
+
+Opt-in modifier next to `ce-root--compact`: `<div class="ce-root ce-root--compact ce-root--utility">`. Everything below applies only inside it; other pages are unchanged.
+
+| Element | Utility value (v2.14) |
+|---|---|
+| Wrapper | full-bleed (`width:100vw`), bands reach the viewport edges |
+| Container | `--ce-wrap` 1120px (1040 narrow · 1200 wide), padding 20–40px |
+| Body / card text | 16px / 15px |
+| h1 / h2 / h3 / h4 | 28–36 / 22–27 / 17–19 / 16px |
+| Lead | 16–18px |
+| Eyebrow | 13px bold, +0.12em, deep blue `#18238F` (tag-like exception) |
+| Section padding | 36–60px (28px mobile) |
+| Cards | 12px radius, 3px green top line, padding 18–26px |
+| Icon circle / step number | 44px, soft-green fill, green glyph |
+| Buttons | min-height 46px, 15px; primary indigo; secondary green outline |
+| Colour roles | indigo = action (primary buttons invert on hover: white bg, indigo text and border) · deep blue `#18238F` = eyebrows · green = content (links, icons, checks, numbers, notices, h2 accent bar, soft sections) · navy = closing |
+| «Para quién es» | `ce-about ce-about--panel`: white panel, soft-green head half with icon circle + eyebrow + h2, text half on the right; stacks on mobile |
+
+Page-level `ep-*` rules use `var(--ce-green, #355E3B)` fallbacks, so a stale cache or an older stylesheet degrades gracefully instead of losing colour.
+
 ## Layout
 
-- Container max-width ~1240px; horizontal padding 20–48px.
-- Section padding 56px (mobile) to ~112px (desktop).
+- Container max-width ~1240px (utility landings: `--ce-wrap` 1120px); horizontal padding 20–48px.
+- Section padding 56px (mobile) to ~112px (desktop); utility landings 40–72px.
 - Editorial content left-aligned; centered only for the CTA band and isolated statements.
 - Grids: 3 columns → 2 → 1. Solutions block is 3×2.
 
@@ -120,7 +146,7 @@ A plugin-rendered form can't have its markup changed; restyle it with CSS. Selec
 
 ## Responsive Rules
 
-- Horizontal padding 20–24px on mobile; h1 drops to ~40px; body ≥ 17px.
+- Horizontal padding 20–24px on mobile; h1 drops to ~30–40px; body ≥ 16px (17px on non-utility pages).
 - Overlap cards stack to one column; overlap distance shrinks (96 → 64px).
 - Buttons ≥ 52px tall; touch targets ≥ 44px.
 - Header nav links hide on mobile in standalone headers (`.ce-nav-link`).
@@ -129,8 +155,8 @@ A plugin-rendered form can't have its markup changed; restyle it with CSS. Selec
 
 - Navy anywhere except the closing band; `#2F3FE7`, `#071A3A` (the old navy), Manrope, Cormorant Garamond (superseded systems)
 - Gradients other than the lavender → white fade; glass effects; neon glows; hard shadows
-- Card radius below ~12px or above ~20px
-- More than one accent colour; red/green status colours
+- Card radius below 12px or above ~20px
+- More than the two accents (indigo + utility green); green on non-utility pages; green or indigo as body-text colour; red/green status colours
 - Multiple competing CTAs in one area
 - Text below 15px (tags 13px excepted) or inline `font-size` overrides on secondary text — use `.ce-small`. The 12px header pill is the only exception: it mirrors the live theme
 - Inline `style` for spacing, alignment or widths — use the utilities above
@@ -145,6 +171,7 @@ The stylesheet is installed in the child theme, so site-mode pages carry only th
   .ce-root.ce-root .ce-section--navy .ce-label { color: #ffffff; opacity: 0.85; }   /* eyebrow on the navy band */
   .ce-root .ce-section--canvas { background: var(--ce-canvas); }                    /* lavender sections */
   .ce-root .ce-hero-visual .ce-photo { aspect-ratio: 3 / 2; }                       /* split-hero image */
+  .ce-root .ce-section--soft { background: var(--ce-green-soft, #F3F7F3); }          /* utility landings: soft-green section */
 </style>
 ```
 

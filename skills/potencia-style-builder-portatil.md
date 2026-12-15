@@ -39,7 +39,7 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 | **Hero** | Pick by content. **Photo hero** (tinted full-bleed photo + overlap cards) for brand pages (home, services, about) when a real, bright, human photo exists. **Split hero** (text left; 3:2 image, buttons and guarantees line right; optional brand card) for any page about a concrete product/utility or whose visual is an app screenshot. **Plain hero** (compact, lavender) for forms, catalogs, confirmations and pages without imagery |
 | **Rhythm** | White ↔ lavender alternation (utility landings: the demonstration section may use soft green `ce-section--soft`, max. 1 per page, never adjacent to a canvas section); at most one indigo full-bleed section; the page closes with one navy band; indigo and navy are never adjacent |
 | **Closing** | One closing band per content page: navy (`ce-section--navy` + `ce-cta`). The photo band (`ce-hero--band`) only when the user supplies a real photo for it. Form and confirmation pages have none |
-| **Eyebrows** | Small uppercase labels use `ce-label ce-label--indigo` (the class name is kept); on utility landings (`ce-root--utility`) it renders **green**, elsewhere indigo; white on indigo, navy and photo backgrounds |
+| **Eyebrows** | Small uppercase labels use `ce-label ce-label--indigo` (the class name is kept); on utility landings (`ce-root--utility`) it renders **deep blue `#18238F`**, elsewhere indigo; white on indigo, navy and photo backgrounds |
 | **Density** | `ce-root ce-root--compact` is the default rhythm; utility landings add `ce-root--utility` (h1 ≤ 40 px, h2 ≤ 30 px, body 17 px / 16 px mobile, container 1160 px, buttons 48 px, radius 12 px); omit it only on pages that open with the photo hero, which keeps its large headline |
 | **Cards and icons** | White, 16px radius, soft shadow, no border (utility landings: 12px radius, 3px green top line, icons 48px in soft-green circles); elsewhere icons in lavender circles (bare solid indigo on the indigo section); icon library in `design-system.md` |
 | **Quotes and examples** | Guillemets «…» always; no straight quotes in visible text |
@@ -51,7 +51,7 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 
 ## Non-negotiable rules
 
-- **Indigo `#2235DD` is the primary accent** (primary buttons, links, focus; text on indigo is white). **Forest green `#355E3B` is the one secondary accent**, only on utility landings (`ce-root--utility`, stylesheet v2.13): eyebrows, icons, checks, step numbers, card top line, soft-green background `#F3F7F3`, secondary buttons (hover `#2B4A30`). Target mix ≈ 85 % neutrals, 10 % green, 5 % indigo CTA. **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF`, lavender `#F0F1FD` or (utilities, max. 1 section) soft green. No other colours, including red/green status colours; errors use an ink border + bold message. Green never replaces the indigo of primary CTAs and is never body text on lavender.
+- **Indigo `#2235DD` is the primary accent** (primary buttons, links, focus; text on indigo is white). **Forest green `#355E3B` is the one secondary accent**, only on utility landings (`ce-root--utility`, stylesheet v2.13): icons, checks, links, step numbers, card top line, notices, soft-green background `#F3F7F3`, secondary buttons (hover `#2B4A30`). **Deep blue `#18238F`** = section eyebrows on utility landings. Primary buttons on utility landings invert on hover (white background, indigo text, indigo border). Target mix ≈ 85 % neutrals, 10 % green, 5 % indigo CTA. **Navy `#0B1B2F` only for the closing band.** Canvas is white `#FFFFFF`, lavender `#F0F1FD` or (utilities, max. 1 section) soft green. No other colours, including red/green status colours; errors use an ink border + bold message. Green never replaces the indigo of primary CTAs and is never body text on lavender.
 - **Headings Poppins 600 in ink `#05060F`; body DM Sans in `#444444`.**
 - **Photos are real, bright, human.** Never put text over a photo without the tint.
 - **Header and footer belong to the theme** (fixed, translucent indigo header on desktop). Don't output them unless asked; the first section must clear the fixed header.
@@ -99,7 +99,7 @@ Generates production-ready HTML for the visual identity of potenciatuempresa.com
 - [ ] `.ce-root` wrapper (`ce-root--compact` unless photo hero); no `pg-` / `pt-` classes
 - [ ] Overrides block present when the page uses canvas sections, the navy band or the split hero
 - [ ] Hero matches the content (photo / split / plain); split hero has `ce-split ce-hero-split`
-- [ ] Eyebrows indigo, or green on `ce-root--utility` pages (white on dark); utility pages: `ce-root--utility` present, at most one `ce-section--soft`, CTA principal still indigo; one navy closing band, last; backgrounds alternate
+- [ ] Eyebrows indigo, or deep blue on `ce-root--utility` pages (white on dark); utility pages: `ce-root--utility` present, at most one `ce-section--soft`, CTA principal still indigo; one navy closing band, last; backgrounds alternate
 - [ ] Indigo and green are never body text; cards 16px radius, soft shadow, no border (utility: 12px + green top line); icons in lavender circles (utility: soft-green)
 - [ ] Hero image 3:2 with `fetchpriority="high"`, the rest `loading="lazy"`, all with `alt`
 - [ ] Buttons and inputs ≥ 44px tall; body ≥ 16px on mobile; secondary text ≥ 15px (tags and the hero guarantees line 13px)
@@ -211,7 +211,7 @@ Run `python scripts/verificar_pagina.py landing.html --tipo utilidad --render /t
 
 - [ ] Everything claimed comes from the sheet or the registry.
 - [ ] Quotes and examples use «…»; no straight quotes in visible text.
-- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows green (white in the closing); dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
+- [ ] Wrapper has `ce-root--compact ce-root--utility`; eyebrows deep blue (white in the closing); primary buttons invert on hover; «Para quién es» uses `ce-about--panel`; dark band only in the closing; backgrounds alternate; at most one `ce-section--soft`.
 - [ ] Primary and closing CTAs stay indigo; green only on secondary buttons and details; no colour outside the palette.
 - [ ] Hero image 3:2 with `fetchpriority="high"`; every other image `loading="lazy"` with `alt`.
 - [ ] Primary CTA and closing CTA share the same real URL; login link only if it exists.
@@ -805,7 +805,8 @@ Avoid: robot/hologram/neon-AI imagery, dense dashboards, hard dark shadows, more
 | Role | Hex | Usage |
 |---|---:|---|
 | Indigo | `#2235DD` (measured) | Primary buttons, links, focus, full-bleed indigo sections, theme header (at 65% opacity); icons outside utility pages |
-| Forest green | `#355E3B` (`--ce-green`, v2.13) | **Utility landings only** (`ce-root--utility`): eyebrows, icons, checks, step numbers, card top line, accordion marker, secondary buttons |
+| Deep blue | `#18238F` (`--ce-blue-deep`, v2.15) | Utility landings only: section eyebrows (`ce-label--indigo`) |
+| Forest green | `#355E3B` (`--ce-green`, v2.13) | **Utility landings only** (`ce-root--utility`): icons, checks, step numbers, card top line, accordion marker, secondary buttons |
 | Green hover | `#2B4A30` (`--ce-green-dark`) | Hover of green buttons |
 | Soft green | `#F3F7F3` (`--ce-green-soft`) / line `#D5E3D6` | Notice, result block, demonstration section (`ce-section--soft`, max. 1 per page) |
 | Lavender canvas | `#F0F1FD` (measured) | Page/section background, icon circles, tags, form-field fills |
@@ -846,29 +847,30 @@ Two families (confirm in Astra → Global → Typography and Elementor → Site 
 | Hint, error message, form note, footer legal | 15px | 400 (msg 700) | smallest running text; keep line-height ≥ 1.5 |
 | Tag | 13px | 700 | UPPERCASE, +0.08em |
 
-## Utility landings (`ce-root--utility`, stylesheet v2.13)
+## Utility landings (`ce-root--utility`, stylesheet v2.15)
 
 Opt-in modifier next to `ce-root--compact`: `<div class="ce-root ce-root--compact ce-root--utility">`. Everything below applies only inside it; other pages are unchanged.
 
-| Element | Utility value |
+| Element | Utility value (v2.14) |
 |---|---|
-| Body | 17px (16px ≤ 768px) |
-| h1 / h2 / h3 / h4 | 30–40 / 24–30 / 18–20 / 17–18px |
-| Lead | 17–19px |
-| Eyebrow | 14px, +0.12em, green |
-| Container | max-width 1160px, padding 20–40px |
-| Section padding | 40–72px (32px mobile) |
-| Cards | 12px radius, 3px green top line, padding 22–30px |
-| Icon circle | 48px, soft-green fill, green glyph |
-| Step number | 52px circle, 22px |
-| Buttons | min-height 48px, 16px; secondary = green outline, green fill on hover; full width on mobile |
-| Numeral badges / tags | 13px (decorative, tag exception) |
+| Wrapper | full-bleed (`width:100vw`), bands reach the viewport edges |
+| Container | `--ce-wrap` 1120px (1040 narrow · 1200 wide), padding 20–40px |
+| Body / card text | 16px / 15px |
+| h1 / h2 / h3 / h4 | 28–36 / 22–27 / 17–19 / 16px |
+| Lead | 16–18px |
+| Eyebrow | 13px bold, +0.12em, deep blue `#18238F` (tag-like exception) |
+| Section padding | 36–60px (28px mobile) |
+| Cards | 12px radius, 3px green top line, padding 18–26px |
+| Icon circle / step number | 44px, soft-green fill, green glyph |
+| Buttons | min-height 46px, 15px; primary indigo; secondary green outline |
+| Colour roles | indigo = action (primary buttons invert on hover: white bg, indigo text and border) · deep blue `#18238F` = eyebrows · green = content (links, icons, checks, numbers, notices, h2 accent bar, soft sections) · navy = closing |
+| «Para quién es» | `ce-about ce-about--panel`: white panel, soft-green head half with icon circle + eyebrow + h2, text half on the right; stacks on mobile |
 
 Page-level `ep-*` rules use `var(--ce-green, #355E3B)` fallbacks, so a stale cache or an older stylesheet degrades gracefully instead of losing colour.
 
 ## Layout
 
-- Container max-width ~1240px (utility landings: 1160px); horizontal padding 20–48px.
+- Container max-width ~1240px (utility landings: `--ce-wrap` 1120px); horizontal padding 20–48px.
 - Section padding 56px (mobile) to ~112px (desktop); utility landings 40–72px.
 - Editorial content left-aligned; centered only for the CTA band and isolated statements.
 - Grids: 3 columns → 2 → 1. Solutions block is 3×2.
@@ -1129,7 +1131,7 @@ CONVENTIONS
 FIXED ORDER: hero → benefits → how it works → [demonstration] → [criteria] → [audience]
              → [plans] → [FAQ] → closing. Sections may be omitted, never reordered.
 Backgrounds alternate white / canvas (lavender); the demonstration uses ce-section--soft (soft green), max. 1 per page and never next to a canvas section.
-Recompute after removing sections (see references/landing-utility.md). Green #355E3B is a secondary accent: eyebrows, icons, checks, soft backgrounds, secondary buttons. Primary CTAs stay indigo.
+Recompute after removing sections (see references/landing-utility.md). Colour roles (v2.15): indigo = action (primary buttons invert on hover: white background, blue text); deep blue #18238F = section eyebrows; green #355E3B = content (icons, checks, links, notices, soft backgrounds, secondary buttons).
 ==========================================================================
 -->
 <div class="ce-root ce-root--compact ce-root--utility">
@@ -1142,7 +1144,7 @@ Recompute after removing sections (see references/landing-utility.md). Green #35
     /* Hero: brand card under the text, centred actions, one-line guarantees note */
     .ce-root .ce-hero-card.ep-hero-card { margin: 28px 0 0; }
     .ce-root .ce-btn-row.ep-hero-actions { justify-content: center; margin-top: 28px; }
-    .ce-root .ce-hero-note.ep-hero-note { max-width: none; margin-top: 18px; font-size: 13px; text-align: center; }
+    .ce-root .ce-hero-note.ep-hero-note { max-width: none; margin-top: 18px; text-align: center; }
     /* «Para quién es» only when it sits right before the closing (class ep-who) */
     .ce-root.ce-root--compact .ce-section.ep-who { padding-top: clamp(16px, 2vw, 24px); padding-bottom: clamp(56px, 7vw, 96px); }
     .ce-root .ep-who .ce-about { margin-top: 0; }
@@ -1377,8 +1379,11 @@ Recompute after removing sections (see references/landing-utility.md). Green #35
        =================================================================== -->
   <section class="ce-section ce-section--canvas ep-who">
     <div class="ce-container">
-      <div class="ce-about">
-        <div>
+      <div class="ce-about ce-about--panel">
+        <div class="ep-about-head">
+          <div class="ce-icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg>
+          </div>
           <span class="ce-label ce-label--indigo">Para quién es</span>
           <h2>{{PARA_H2}}</h2>
         </div>
@@ -1539,7 +1544,7 @@ VOID = {"img", "br", "hr", "meta", "link", "input", "source"}
 ALLOWED_COMMENTS = ("IMAGEN PROVISIONAL", "PROVISIONAL IMAGE", "PRECIO", "PRICE")
 PALETTE = {  # paleta oficial (design-system.md); el verde solo en landings de utilidad
     "2235dd", "f0f1fd", "ffffff", "05060f", "444444", "e4e5f0", "5a5b6f", "0b1b2f",
-    "355e3b", "2b4a30", "f3f7f3", "d5e3d6",
+    "355e3b", "2b4a30", "f3f7f3", "d5e3d6", "18238f",
 }
 
 

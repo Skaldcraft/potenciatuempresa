@@ -28,7 +28,7 @@ VOID = {"img", "br", "hr", "meta", "link", "input", "source"}
 ALLOWED_COMMENTS = ("IMAGEN PROVISIONAL", "PROVISIONAL IMAGE", "PRECIO", "PRICE")
 PALETTE = {  # paleta oficial (design-system.md); el verde solo en landings de utilidad
     "2235dd", "f0f1fd", "ffffff", "05060f", "444444", "e4e5f0", "5a5b6f", "0b1b2f",
-    "355e3b", "2b4a30", "f3f7f3", "d5e3d6",
+    "355e3b", "2b4a30", "f3f7f3", "d5e3d6", "18238f",
 }
 
 
