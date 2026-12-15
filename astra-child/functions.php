@@ -247,8 +247,8 @@ function potencia_seo_overrides() {
 			'desc'  => 'Organiza tus citas y gestiona tu lista de espera con HappySchedule. Consulta las opciones de prueba y los planes disponibles para empezar.',
 		),
 		'education-hub'                 => array(
-			'title' => 'Education Hub: gestión para academias | Potencia tu empresa',
-			'desc'  => 'Gestiona alumnos, cursos, cobros, horarios y salas desde una sola plataforma. Prueba gratis 14 días, sin tarjeta ni permanencia.',
+			'title' => 'Education Hub: gestión para academias y formadores en salud | Potencia tu empresa',
+			'desc'  => 'Alumnos, cursos, cobros, horarios y salas en una sola plataforma, pensada para academias y formadores en salud. Prueba gratis 14 días, sin tarjeta.',
 		),
 		'contacto'                      => array(
 			'title' => 'Contacto y cita previa | Potencia tu empresa',
@@ -334,7 +334,44 @@ function potencia_seo_current_slug() {
 	return $id ? (string) get_post_field( 'post_name', $id ) : '';
 }
 
+/**
+ * ¿Yoast ya define este campo ('title'|'desc') para la vista actual?
+ * Si es así, el mapa del tema no debe pisarlo: Yoast manda y el mapa
+ * queda solo como respaldo sin título/descripción en Yoast.
+ */
+function potencia_yoast_defines( $field ) {
+	if ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		if ( ! $post_id ) {
+			return false;
+		}
+		$meta_keys = 'title' === $field
+			? array( '_yoast_wpseo_title' )
+			: array( '_yoast_wpseo_metadesc', '_yoast_wpseo_opengraph-description' );
+		foreach ( $meta_keys as $meta_key ) {
+			if ( '' !== trim( (string) get_post_meta( $post_id, $meta_key, true ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+	if ( is_category() ) {
+		$term = get_queried_object();
+		if ( $term && isset( $term->term_id ) ) {
+			$taxonomy_meta = get_option( 'wpseo_taxonomy_meta' );
+			$term_meta     = isset( $taxonomy_meta['category'][ $term->term_id ] ) ? $taxonomy_meta['category'][ $term->term_id ] : array();
+			$term_key      = 'title' === $field ? 'wpseo_title' : 'wpseo_desc';
+			return isset( $term_meta[ $term_key ] ) && '' !== trim( (string) $term_meta[ $term_key ] );
+		}
+	}
+	return false;
+}
+
+/** Yoast manda si ya define el campo; el mapa es solo respaldo. */
 function potencia_seo_override_title( $title ) {
+	if ( potencia_yoast_defines( 'title' ) ) {
+		return $title;
+	}
 	$category_overrides = potencia_seo_category_overrides();
 	$category_slug      = potencia_seo_current_category_slug();
 
@@ -354,6 +391,9 @@ function potencia_seo_override_title( $title ) {
 add_filter( 'wpseo_title', 'potencia_seo_override_title', 25 );
 
 function potencia_seo_override_description( $description ) {
+	if ( potencia_yoast_defines( 'desc' ) ) {
+		return $description;
+	}
 	$category_overrides = potencia_seo_category_overrides();
 	$category_slug      = potencia_seo_current_category_slug();
 
