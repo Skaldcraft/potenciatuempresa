@@ -71,7 +71,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</nav>
 			</div>
 			<div class="footer-copyright">
-				&copy; 2026 Skaldcraft <a href="https://skaldcraft.com/" target="_blank" rel="noopener">https://skaldcraft.com/</a>
+				&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <a href="https://skaldcraft.com/" target="_blank" rel="noopener">Skaldcraft</a>
 			</div>
 		</div>
 	</div><!-- .site-info -->
