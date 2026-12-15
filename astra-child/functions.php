@@ -226,10 +226,6 @@ function potencia_seo_overrides() {
 			'title' => 'EverPost: contenidos para tu negocio de salud',
 			'desc'  => 'EverPost organiza tus ideas y prepara contenidos para tu negocio de salud con fuentes confirmadas y revisión humana.',
 		),
-		'casos-de-uso-ia-salud'         => array(
-			'title' => 'Casos de uso de IA en salud | Potencia tu empresa',
-			'desc'  => 'Ejemplos reales de IA aplicada a negocios de salud: menos tareas repetitivas y más tiempo para tus pacientes.',
-		),
 		'asesoria-acompanamiento-ia'    => array(
 			'title' => 'Asesoría y acompañamiento en IA | Potencia tu empresa',
 			'desc'  => 'Te acompaño a implantar la IA en tu consulta paso a paso, sin tecnicismos y sin parar tu actividad. Empieza con un diagnóstico.',
@@ -1772,6 +1768,7 @@ function potencia_redirect_known_404s() {
 		'/fidelizar-clientes-con-newsletter'                       => '/category/mas-pacientes-captacion-y-marketing/',
 		'/beneficios-email-marketing-en-construccion-sostenible'   => '/herramientas/everpost/',
 		'/lecciones-liderazgo-resiliencia-lincoln'                 => '/',
+		'/casos-de-uso-ia-salud'                                   => '/',
 	);
 
 	foreach ( array( $path, $decoded ) as $candidate ) {
