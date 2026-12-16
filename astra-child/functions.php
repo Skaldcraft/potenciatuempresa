@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_stylesheet_directory() . '/inc/herramientas.php';
+require_once get_stylesheet_directory() . '/inc/aviso-skill.php';
 require_once get_stylesheet_directory() . '/inc/herramientas-listado.php';
 
 /**
@@ -1855,3 +1856,4 @@ function potencia_herramientas_post_link( $permalink, $post, $leavename ) {
 	return home_url( $registry[ $post->post_name ]['landing'] );
 }
 add_filter( 'post_link', 'potencia_herramientas_post_link', 10, 3 );
+require_once get_stylesheet_directory() . 
