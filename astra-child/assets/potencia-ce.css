@@ -1202,7 +1202,7 @@ body:has(.ce-root--utility){ overflow-x:clip; }
 
 /* v2.18 - Catalogo de skills: ajuste movil del hero (antes inline en /skills/) */
 @media (max-width: 768px) {
-  .ce-root.ce-root--compact.ce-skills-hero .ce-head { margin-left: 6px; }
+  .ce-root.ce-root .ce-skills-hero .ce-head { margin-left: 6px; }
 }
 
 
