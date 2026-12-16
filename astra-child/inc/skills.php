@@ -73,7 +73,7 @@ function potencia_skills_registro() {
             ),
             'estado'      => 'activa',
         ),
-        'recordatorios-de-cita' => array(
+        'servicio-que-convence' => array( 'slug' => 'servicio-que-convence', 			'titulo' => 'Página de servicio que convence', 			'descripcion' => 'Recibes el esquema por bloques, los textos principales y las preguntas frecuentes propuestas para una página que explique tu servicio y facilite el contacto, a partir de los datos que aportes.', 			'categoria' => 'captacion', 			'para_quien' => 'Para clínicas, centros y consultas que quieren explicar un servicio sin exagerarlo', 			'beneficios' => array( 				'Esquema por bloques con los textos principales', 				'Preguntas frecuentes propuestas a partir de tus datos', 				'Lista de datos que faltan por confirmar', 			), 			'estado' => 'activa', 		), 		'recordatorios-de-cita' => array(
             'slug'        => 'recordatorios-de-cita',
             'titulo'      => 'Recordatorios de cita que se leen',
             'descripcion' => 'Mensajes de confirmación, recordatorio y reprogramación claros y amables.',
