@@ -579,3 +579,18 @@ Nivel 2 opcional: una frase específica de la skill con el atributo `aviso` (tex
 No copies el texto fijo en la página: si cambia, se actualiza en el shortcode y cambia en todas las skills a la vez.
 
 En las páginas de skill (un único widget HTML de Elementor) pégalo dentro de ese HTML, justo antes de `<div class="ce-template">`: el tema procesa este shortcode dentro del widget HTML, aunque Elementor no ejecute shortcodes ahí.
+
+
+## Página de skill — estructura modular (piloto 16 dic 2026, «Responde mensajes»)
+
+Forma fija, contenido específico de cada skill. Sin «Qué puedes conseguir», sin «Cómo utilizarla» genérico y sin FAQ de plantilla del catálogo:
+
+1. **Cabecera** (`.ce-section.ce-skillpage-hero`): titular con el resultado, una línea de para quién y botón «Usar la plantilla» a `#plantilla`. Sin aviso en cabecera.
+2. **Ejemplo antes/después**: mensaje entrante anonimizado y respuesta resultante, realista y propio de la skill.
+3. **Plantilla** (`id="plantilla"`): `[potencia_aviso_skill aviso="…"]` justo encima de `.ce-template`, botón `#ce-copy` y `<pre id="ce-template">` con las reglas de seguridad del prompt intactas.
+4. **Ajustes rápidos**: 3–4 frases para pedir variantes (más breve, más cálido, sin tecnicismos…).
+5. **Errores frecuentes**: 3 propios de esa skill.
+6. **Límites propios** y máximo 3 FAQ específicas (`.ce-faq`), ninguna genérica.
+7. **Cierre contextual**: frase ligada al problema y enlace a una utilidad/servicio relacionado.
+
+Desde potencia-ce.css v2.17 la caja de plantilla (`.ce-template*`, `.ce-fill`), la cabecera `.ce-skillpage-hero` y el botón de copiar (`#ce-copy` en `potencia-ce.js`) son globales: la página ya no lleva bloque `<style>` ni `<script>` inline. Las skills aún sin rehacer duplican esas reglas inline sin cambio visual; al aplicarles la estructura se retira su inline y su script.
