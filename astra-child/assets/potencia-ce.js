@@ -35,8 +35,8 @@
 
 /* Boton «Copiar plantilla» de las paginas de skill (#ce-copy copia #ce-template).
    Bloque independiente del reveal: funciona tambien con reduced-motion.
-   Las skills que aun llevan el script inline copian el mismo texto; al
-   retirar el inline de cada pagina queda solo este handler. */
+   Sin scripts inline en las paginas de skill: este es el unico
+   handler de copiar. */
 (function () {
   var btn = document.getElementById('ce-copy');
   var pre = document.getElementById('ce-template');
