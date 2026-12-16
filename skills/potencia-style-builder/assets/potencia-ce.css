@@ -1,4 +1,4 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.15
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.16
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
@@ -15,6 +15,7 @@
    Single source of truth. Paste as-is into a <style> block, or install site-wide (see references/wordpress-astra.md).
    Fonts needed: Poppins 600, DM Sans 400/500/700. They are NOT imported here: the site loads them once. 
    v2.13–v2.15: landings de utilidad (.ce-root--utility): escala compacta, ancho --ce-wrap y sistema de color integrado (azul oscuro = rótulos, verde #355E3B = contenido, índigo = acción; botón principal invertido en hover; panel «Para quién es»)
+   v2.16: aviso de skill (.ce-skills-aviso).
 */
 
 :root {
@@ -1102,4 +1103,50 @@ body:has(.ce-root--utility){ overflow-x:clip; }
   .ce-root.ce-root--utility .ce-btn{ width:100%; }
   .ce-root.ce-root--utility .ce-about--panel{ grid-template-columns:1fr; }
   .ce-root.ce-root--utility .ce-about--panel .ep-about-head{ border-right:0; border-bottom:1px solid var(--ce-green-line); }
+}
+
+
+/* Aviso reutilizable de skill (shortcode [potencia_aviso_skill]) — v2.16.
+   Nivel 1 fijo junto a la plantilla; nivel 2 opcional con atributo aviso. */
+.ce-skills-aviso,
+.ce-root .ce-skills-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 1rem 0;
+  padding: .7rem .9rem;
+  background: var(--ce-canvas);
+  border: 1px solid var(--ce-border);
+  border-left: 4px solid var(--ce-indigo);
+  border-radius: var(--ce-radius-sm);
+  color: var(--ce-ink, #05060f);
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.ce-skills-aviso__icono {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: .12rem;
+  color: var(--ce-indigo);
+}
+.ce-skills-aviso__texto { min-width: 0; }
+.ce-skills-aviso__enlace,
+.ce-root .ce-skills-aviso__enlace {
+  font-weight: 700;
+  color: var(--ce-indigo, #2235dd);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.ce-skills-aviso__enlace:hover { text-decoration-thickness: 2px; }
+.ce-skills-aviso__enlace:focus-visible {
+  outline: 3px solid var(--ce-indigo, #2235dd);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+@media (max-width: 480px) {
+  .ce-skills-aviso,
+  .ce-root .ce-skills-aviso { padding: .65rem .75rem; font-size: .9rem; }
+  .ce-skills-aviso__enlace { white-space: normal; }
 }
