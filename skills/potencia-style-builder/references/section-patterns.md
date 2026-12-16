@@ -577,3 +577,5 @@ Nivel 2 opcional: una frase específica de la skill con el atributo `aviso` (tex
 ```
 
 No copies el texto fijo en la página: si cambia, se actualiza en el shortcode y cambia en todas las skills a la vez.
+
+En las páginas de skill (un único widget HTML de Elementor) pégalo dentro de ese HTML, justo antes de `<div class="ce-template">`: el tema procesa este shortcode dentro del widget HTML, aunque Elementor no ejecute shortcodes ahí.
