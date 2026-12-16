@@ -1,0 +1,299 @@
+<!--
+  plantilla-skill.html — single base template for a skill page (/skills/<slug>/).
+  Authorized by Ángel, 16 Dec 2026. Criterion: references/section-patterns.md,
+  "Página de skill — criterio flexible: esqueleto mínimo + bloques elegibles".
+
+  HOW TO PUBLISH A NEW SKILL (minimum steps)
+  1. Register it once in astra-child/inc/skills.php, potencia_skills_registro():
+     slug, title, short description, category, who it is for, three benefits and
+     estado (activa / en revision). If the category is new, add it to
+     potencia_skills_categorias() too. The /skills/ card renders itself from the
+     registry; never hand-write catalog cards.
+  2. Create the WordPress page as a child of /skills/ with exactly that slug.
+  3. Paste this file, adapted, into the page's single Elementor HTML widget.
+     Replace every {{PLACEHOLDER}}; keep at most 3 optional blocks (uncomment the
+     chosen ones, delete the rest and this header before publishing). The hero
+     title and short description must match the registry.
+  4. Yoast: SEO title and meta description in line with the page content; leave
+     the canonical untouched when redoing an existing page.
+  5. Publish, then purge the LiteSpeed cache (wp-admin or hPanel) and check the
+     page, its catalog card, the notice and the copy button.
+
+  RULES THAT COME WITH THE TEMPLATE
+  - Required skeleton, in this order: header, before/after example, template,
+    contact closing. Optional blocks: maximum 3, chosen for this task; record
+    which ones were chosen and why when delivering the skill.
+  - No style or script elements of its own: the ce-* classes, the notice and the
+    copy button (#ce-copy copies #ce-template) are global (potencia-ce.css/js).
+  - Content comes from the skill's own material (prompt and its rules, example,
+    notice, existing FAQ). Do not invent promises, results or testimonials; the
+    before/after example is illustrative and says so on the page.
+  - Visible copy is Spanish. Prompt holes stay between brackets in .ce-fill
+    spans; keep the prompt's safety rules intact.
+-->
+<div class="ce-root ce-root--compact">
+
+  <!-- 1. REQUIRED HEADER: headline with the result, one line with who it is for
+       and what they get, button to #plantilla. No notice in the header. -->
+  <section class="ce-section ce-skillpage-hero">
+    <div class="ce-container">
+      <div><a class="ce-link" href="https://potenciatuempresa.com/skills/">← Todas las skills</a></div>
+      <span class="ce-label ce-label--indigo">Skill · {{CATEGORÍA}}</span>
+      <h1 class="ce-mb-20">{{TÍTULO: EL RESULTADO QUE SE OBTIENE}}</h1>
+      <p class="ce-lead ce-mb-28">Para {{QUIÉN ES}}: {{DESCRIPCIÓN CORTA DEL REGISTRO, QUÉ SE OBTIENE Y CON QUÉ MATERIAL DE PARTIDA}}.</p>
+      <a class="ce-btn" href="#plantilla">Usar plantilla</a>
+    </div>
+  </section>
+
+  <!-- 2. REQUIRED EXAMPLE: this skill's own before/after. Build it only from what
+       the prompt already promises; never invent results. -->
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Ejemplo</span>
+        <h2>Antes y después</h2>
+      </div>
+      <div class="ce-grid-2">
+        <div class="ce-card">
+          <span class="ce-label ce-label--indigo">Antes</span>
+          <p>{{MATERIAL DE PARTIDA TAL COMO LLEGA, SIN DATOS DE PACIENTES}}</p>
+        </div>
+        <div class="ce-card">
+          <span class="ce-label ce-label--indigo">Después</span>
+          <p>{{RESULTADO QUE PRODUCE LA PLANTILLA CON ESE MATERIAL}}</p>
+        </div>
+      </div>
+      <p class="ce-small ce-mt-20">Ejemplo orientativo: muestra el cambio que produce la plantilla con ese material de partida. Tu resultado dependerá de lo que aportes y deberás revisarlo antes de usarlo.</p>
+    </div>
+  </section>
+
+  <!-- OPTIONAL BLOCK — Antes de empezar.
+       Use when the task needs data, material or a prior condition without which
+       the template performs badly or cannot be used. It goes before the template.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Antes de empezar</span>
+        <h2>{{QUÉ NECESITAS TENER A MANO}}</h2>
+      </div>
+      <div class="ce-notice"><p><strong>{{CONDICIÓN PREVIA IMPRESCINDIBLE.}}</strong> {{POR QUÉ SIN ELLA LA PLANTILLA NO FUNCIONA.}}</p></div>
+      <div class="ce-card ce-mt-28">
+        <ul class="ce-list ce-list--check">
+          <li><span><strong>{{DATO O MATERIAL 1.}}</strong> {{PARA QUÉ SE USA EN LA PLANTILLA.}}</span></li>
+          <li><span><strong>{{DATO O MATERIAL 2.}}</strong> {{PARA QUÉ SE USA EN LA PLANTILLA.}}</span></li>
+          <li><span><strong>{{DATO O MATERIAL 3.}}</strong> {{PARA QUÉ SE USA EN LA PLANTILLA.}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- 3. REQUIRED TEMPLATE: notice shortcode right above .ce-template (the theme
+       processes it inside the HTML widget). The aviso attribute is this skill's
+       specific level-2 sentence, plain text; drop the attribute if there is none,
+       but never copy the fixed level-1 text into the page. The ids are the ones
+       the global JS uses: #ce-copy copies #ce-template. -->
+  <section class="ce-section" id="plantilla">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Plantilla</span>
+        <h2>Copia la plantilla y completa los huecos</h2>
+      </div>
+      [potencia_aviso_skill aviso="{{FRASE ESPECÍFICA DE ESTA SKILL, SIN HTML}}"]
+      <div class="ce-template">
+        <div class="ce-template-bar">
+          <strong>Plantilla · {{NOMBRE DE LA SKILL}}</strong>
+          <button type="button" class="ce-btn" id="ce-copy">Copiar plantilla</button>
+        </div>
+        <pre id="ce-template">{{INSTRUCCIÓN DE PARTIDA DEL PROMPT, EN ESPAÑOL}} <span class="ce-fill">[hueco: qué hay que escribir aquí]</span>.
+
+{{MATERIAL O CONTEXTO QUE APORTA LA PERSONA}}: <span class="ce-fill">[hueco: material de partida, sin datos de pacientes]</span>
+
+{{REGLAS DEL PROMPT, INTACTAS: QUÉ DEBE Y QUÉ NO DEBE HACER, FORMATO DE SALIDA Y LÍMITES DE SEGURIDAD PROPIOS DE ESTA TAREA.}}</pre>
+      </div>
+      <p class="ce-small ce-template-note">Sustituye cada hueco en azul entre corchetes por tu caso, borra las líneas que no apliquen y pega el texto en tu asistente. Revisa siempre el resultado antes de usarlo.</p>
+    </div>
+  </section>
+
+  <!-- OPTIONAL BLOCK — Ajustes rápidos.
+       Use when the result admits variants the user will almost certainly ask for
+       (tone, length, channel, situation), as reusable phrases specific to this
+       task, not a bare "make it shorter". Goes after the template.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Ajustes rápidos</span>
+        <h2>{{QUÉ PUEDES PEDIR DESPUÉS DEL PRIMER RESULTADO}}</h2>
+      </div>
+      <div class="ce-grid-3">
+        <div class="ce-card">
+          <h3 class="ce-mb-12">{{AJUSTE 1}}</h3>
+          <p>«{{FRASE REUTILIZABLE PROPIA DE ESTA TAREA}}»</p>
+        </div>
+        <div class="ce-card">
+          <h3 class="ce-mb-12">{{AJUSTE 2}}</h3>
+          <p>«{{FRASE REUTILIZABLE PROPIA DE ESTA TAREA}}»</p>
+        </div>
+        <div class="ce-card">
+          <h3 class="ce-mb-12">{{AJUSTE 3}}</h3>
+          <p>«{{FRASE REUTILIZABLE PROPIA DE ESTA TAREA}}»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- OPTIONAL BLOCK — Errores frecuentes.
+       Use when the source material (prompt rules, notice, example) shows concrete
+       failures specific to this task. Name each error with its consequence or its
+       correction. Goes after the template.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Errores frecuentes</span>
+        <h2>{{DÓNDE SE TUERCE ESTA TAREA}}</h2>
+      </div>
+      <div class="ce-card">
+        <ul class="ce-list ce-list--check ce-list--no">
+          <li><span><strong>{{ERROR 1.}}</strong> {{CONSECUENCIA O CORRECCIÓN.}}</span></li>
+          <li><span><strong>{{ERROR 2.}}</strong> {{CONSECUENCIA O CORRECCIÓN.}}</span></li>
+          <li><span><strong>{{ERROR 3.}}</strong> {{CONSECUENCIA O CORRECCIÓN.}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- OPTIONAL BLOCK — Variantes por situación.
+       Use when the same request genuinely changes with the case (type of patient,
+       channel, moment) and the ready-made variant beats leaving it to improvisation.
+       Goes after the template.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Variantes por situación</span>
+        <h2>{{SEGÚN EL CASO, CAMBIA ESTO}}</h2>
+      </div>
+      <div class="ce-grid-2">
+        <div class="ce-card">
+          <h3 class="ce-mb-12">{{SITUACIÓN 1}}</h3>
+          <p>{{VARIANTE HECHA: QUÉ CAMBIA EN LA PLANTILLA Y POR QUÉ.}}</p>
+        </div>
+        <div class="ce-card">
+          <h3 class="ce-mb-12">{{SITUACIÓN 2}}</h3>
+          <p>{{VARIANTE HECHA: QUÉ CAMBIA EN LA PLANTILLA Y POR QUÉ.}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- OPTIONAL BLOCK — Lista de revisión.
+       Use when the result is published or sent outside and there are concrete
+       checks before that step. Only checks the source material already requires.
+       Goes after the template, before sending or publishing.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section">
+    <div class="ce-container">
+      <div class="ce-head">
+        <span class="ce-label ce-label--indigo">Lista de revisión</span>
+        <h2>Antes de {{ENVIARLO / PUBLICARLO}}, comprueba</h2>
+      </div>
+      <div class="ce-card">
+        <ul class="ce-list ce-list--check">
+          <li><span><strong>{{COMPROBACIÓN 1.}}</strong> {{QUÉ MIRAR EXACTAMENTE.}}</span></li>
+          <li><span><strong>{{COMPROBACIÓN 2.}}</strong> {{QUÉ MIRAR EXACTAMENTE.}}</span></li>
+          <li><span><strong>{{COMPROBACIÓN 3.}}</strong> {{QUÉ MIRAR EXACTAMENTE.}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- OPTIONAL BLOCK — Límites propios.
+       Use when it is worth stating what this skill does not do or where the user
+       must stop, with limits specific to this task. May merge with the FAQ into a
+       single block ("Límites y preguntas"). Goes at the end, before the closing.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container ce-content">
+      <span class="ce-label ce-label--indigo">Límites</span>
+      <h2 class="ce-mb-24">{{HASTA DÓNDE LLEGA ESTA SKILL}}</h2>
+      <div class="ce-card">
+        <ul class="ce-list ce-list--check ce-list--no">
+          <li><span><strong>{{LÍMITE 1.}}</strong> {{QUÉ HACER EN SU LUGAR O DÓNDE PARAR.}}</span></li>
+          <li><span><strong>{{LÍMITE 2.}}</strong> {{QUÉ HACER EN SU LUGAR O DÓNDE PARAR.}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- OPTIONAL BLOCK — FAQ.
+       Use only with real, distinct questions no other block already answers;
+       maximum 3 questions. No generic template questions. Goes at the end,
+       before the closing.
+       Counts toward the maximum of 3 optional blocks. Uncomment to use it
+       (remove the two marker lines around it); delete it if not chosen. -->
+  <!--
+  <section class="ce-section ce-section--canvas">
+    <div class="ce-container">
+      <div class="ce-head ce-head--center ce-head--wide">
+        <span class="ce-label ce-label--indigo">Preguntas frecuentes</span>
+        <h2>{{DUDAS REALES DE ESTA TAREA}}</h2>
+      </div>
+      <div class="ce-faq">
+        <details><summary>{{PREGUNTA REAL 1}}</summary><p>{{RESPUESTA CON EL MATERIAL DE ESTA SKILL, SIN REPETIR OTRO BLOQUE}}</p></details>
+        <details><summary>{{PREGUNTA REAL 2}}</summary><p>{{RESPUESTA CON EL MATERIAL DE ESTA SKILL, SIN REPETIR OTRO BLOQUE}}</p></details>
+        <details><summary>{{PREGUNTA REAL 3}}</summary><p>{{RESPUESTA CON EL MATERIAL DE ESTA SKILL, SIN REPETIR OTRO BLOQUE}}</p></details>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- 4. REQUIRED CONTACT CLOSING: single navy box, headline and text tied to this
+       skill's problem, reusing its tone and content, with no invented promises or
+       testimonials. Primary button always the 15-minute booking; discreet
+       secondary link to the contact form, with the 28px gap the global CSS adds
+       (.ce-cta .ce-btn-row + .ce-small). Never another skill inside this box. -->
+  <section class="ce-section ce-section--navy" id="contacto">
+    <div class="ce-container ce-center">
+      <div class="ce-cta">
+        <h2>{{TITULAR LIGADO AL PROBLEMA DE ESTA SKILL}}</h2>
+        <p>{{TEXTO DE APOYO LIGADO AL PROBLEMA, 40 PALABRAS COMO MÁXIMO}}</p>
+        <div class="ce-btn-row">
+          <a class="ce-btn" href="https://cal.com/skaldcraft-qyjnsb/15min">Reservar llamada de 15 minutos</a>
+        </div>
+        <p class="ce-small">¿Prefieres escribirnos? <a class="ce-link" href="https://potenciatuempresa.com/contacto/#contactar">Ir a contacto</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTIONAL CLOSING LINE (part of the closing, not an optional block): only when
+       the other skill is the natural next step; otherwise delete it. It always sits
+       below and outside the navy box. -->
+  <!--
+  <section class="ce-section ce-section--compact">
+    <div class="ce-container ce-center">
+      <p class="ce-small">También te puede interesar: <a href="https://potenciatuempresa.com/skills/{{OTRA-SKILL}}/">{{OTRA SKILL}}</a></p>
+    </div>
+  </section>
+  -->
+
+</div>
