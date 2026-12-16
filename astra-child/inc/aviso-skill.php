@@ -63,3 +63,35 @@ function potencia_aviso_skill_shortcode($atts) {
     return $html;
 }
 add_shortcode('potencia_aviso_skill', 'potencia_aviso_skill_shortcode');
+
+
+/**
+ * Las páginas de skill son un único widget HTML de Elementor, que no
+ * ejecuta shortcodes: se procesa solo este aviso dentro de ese widget,
+ * para poder colocarlo junto a la plantilla dentro del bloque ce-*.
+ *
+ * @param string $content Contenido renderizado del widget.
+ * @param object $widget  Widget de Elementor.
+ * @return string
+ */
+function potencia_aviso_skill_en_elementor($content, $widget) {
+    if (!is_object($widget) || 'html' !== $widget->get_name() || false === strpos($content, '[potencia_aviso_skill')) {
+        return $content;
+    }
+
+    $resultado = preg_replace_callback(
+        '/\[potencia_aviso_skill(?:\s+aviso=(?:"([^"]*)"|\'([^\']*)\'))?\s*\]/',
+        function ($coincidencia) {
+            $aviso = isset($coincidencia[1]) && '' !== $coincidencia[1]
+                ? $coincidencia[1]
+                : (isset($coincidencia[2]) ? $coincidencia[2] : '');
+            return potencia_aviso_skill_shortcode(
+                array('aviso' => html_entity_decode($aviso, ENT_QUOTES, 'UTF-8'))
+            );
+        },
+        $content
+    );
+
+    return null !== $resultado ? $resultado : $content;
+}
+add_filter('elementor/widget/render_content', 'potencia_aviso_skill_en_elementor', 10, 2);
