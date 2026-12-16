@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.49
+Version: 1.1.50
 Text Domain: astra-child
 */
 
@@ -1340,3 +1340,17 @@ select option:hover,
     margin-right: 0 !important;
   }
 }
+
+
+@media (max-width: 767px) {
+  body .elementor-316 .elementor-element-84568ec > .e-con-inner > p,
+  body .elementor-316 .elementor-element-84568ec > .e-con-inner > p * {
+    text-align: center !important;
+  }
+  body .elementor-316 .elementor-element-84568ec > .e-con-inner > p {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+  }
+}
+
