@@ -1,4 +1,4 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.17
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.18
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
@@ -1197,3 +1197,12 @@ body:has(.ce-root--utility){ overflow-x:clip; }
 }
 .ce-root .ce-fill { color: var(--ce-indigo); font-weight: 700; }
 .ce-root .ce-template-note { margin-top: 16px; }
+
+/* v2.18 - Catalogo de skills: ajuste movil del hero (antes inline en /skills/) */
+@media (max-width: 768px) {
+  .ce-root.ce-root--compact.ce-skills-hero .ce-head { margin-left: 6px; }
+}
+
+
+
+

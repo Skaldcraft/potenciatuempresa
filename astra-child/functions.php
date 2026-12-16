@@ -136,9 +136,7 @@ function potencia_is_legal_page_context() {
 		'aviso-legal',
 		'politica-de-privacidad',
 		'politica-de-cookies',
-		'terminos-y-condiciones',
 		'condiciones-de-contratacion',
-		'condiciones-generales',
 	);
 
 	return is_page( $legal_pages );
@@ -148,7 +146,7 @@ function potencia_is_legal_page_context() {
  * Keeps compatibility with any CSS you already use to hide the highlighted CTA.
  */
 function potencia_add_body_flags( $classes ) {
-	if ( is_page( 'diagnostico-personalizado' ) || potencia_is_legal_page_context() ) {
+	if ( potencia_is_legal_page_context() ) {
 		$classes[] = 'pte-hide-highlighted-header-cta';
 	}
 
@@ -263,6 +261,14 @@ function potencia_seo_overrides() {
 		'recordatorios-de-cita'         => array(
 			'title' => 'Recordatorios de cita que se leen | Potencia tu empresa',
 			'desc'  => 'Aprende a escribir recordatorios de cita claros y útiles que reduzcan ausencias y mejoren la experiencia de tus pacientes.',
+		),
+		'responde-mensajes'             => array(
+			'title' => 'Responde mensajes rápido y con criterio | Potencia tu empresa',
+			'desc'  => 'Plantilla para responder mensajes de pacientes con rapidez y criterio, sin perder tu tono ni prometer de más.',
+		),
+		'normas-de-uso'                 => array(
+			'title' => 'Normas de uso de las skills | Potencia tu empresa',
+			'desc'  => 'Normas de uso de las skills de Potencia tu empresa: qué puedes hacer con las plantillas y qué precauciones tomar con datos de pacientes.',
 		),
 		'explica-tu-especialidad'       => array(
 			'title' => 'Explica tu especialidad | Potencia tu empresa',
