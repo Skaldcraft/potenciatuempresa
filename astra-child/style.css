@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.47
+Version: 1.1.48
 Text Domain: astra-child
 */
 
@@ -961,5 +961,311 @@ select option:hover,
 
   .ptc-contact-cta__btn {
     width: 100%;
+  }
+}
+
+
+/* Mobile layout fixes (max-width: 767px). Desktop rules are untouched. */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  img,
+  video,
+  iframe,
+  embed,
+  object,
+  svg {
+    max-width: 100%;
+  }
+  img,
+  video {
+    height: auto;
+  }
+  .elementor .e-con,
+  .elementor .e-con-inner,
+  .elementor .elementor-widget,
+  .elementor .elementor-widget-container,
+  .elementor .elementor-widget-wrap,
+  .ce-root,
+  .ce-wrap {
+    max-width: 100%;
+  }
+  .elementor .e-con > *,
+  .elementor .e-con-inner > *,
+  .ce-root * {
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  .elementor-heading-title,
+  .elementor-text-editor,
+  .elementor-icon-box-title,
+  .elementor-icon-box-description {
+    overflow-wrap: break-word;
+  }
+  .elementor-button,
+  .ce-btn,
+  button,
+  input[type="submit"] {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  .entry-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* Header and footer */
+  .site-logo-img img,
+  .custom-logo {
+    max-width: 150px;
+    height: auto;
+  }
+  .ast-header-button-1 .ast-custom-button,
+  .ast-header-button-1 button,
+  .ast-header-button-1 a {
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  footer .ast-builder-grid-row {
+    grid-template-columns: 1fr !important;
+    row-gap: 24px;
+  }
+  footer .ast-builder-layout-element,
+  footer .footer-widget-area {
+    width: 100%;
+    max-width: 100%;
+  }
+  .cmplz-cookiebanner {
+    right: 12px !important;
+    left: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box;
+  }
+  .cmplz-cookiebanner .cmplz-buttons {
+    flex-wrap: wrap;
+  }
+  /* Editorial pages: advisory, tools, skills, catalogue and resources */
+  .ce-btn-row {
+    width: 100%;
+  }
+  .ce-card,
+  .ce-skill-card,
+  .ce-plan,
+  .ce-faq details {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ce-skill-card img,
+  .ce-card img {
+    width: 100%;
+    height: auto;
+  }
+  /* Home */
+  body .elementor-12 .elementor-element-212d5e23 > .elementor-widget-container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  body .elementor-12 .elementor-element-0e38339 {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  body .elementor-12 .elementor-element-306d56b {
+    --gap: 36px 36px;
+    padding-bottom: 48px;
+  }
+  body .elementor-12 .elementor-element-2f0bafc {
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  /* Contact: image below the heading, before the two benefit blocks */
+  body .elementor-355 .elementor-element-d7afd16 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  body .elementor-355 .elementor-element-5fb61e1 {
+    display: contents;
+  }
+  body .elementor-355 .elementor-element-3430e63 {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+  body .elementor-355 .elementor-element-f4fd08b {
+    order: 2;
+    width: 100%;
+    margin: 0;
+  }
+  body .elementor-355 .elementor-element-4cb089c {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  body .elementor-355 .elementor-element-4cb089c img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  body .elementor-355 .elementor-element-3214a6e {
+    order: 4;
+    width: 100%;
+    margin: 0;
+  }
+  body .elementor-355 .elementor-element-268e45f {
+    order: 5;
+    width: 100%;
+    margin: 0;
+  }
+  /* Contact: stack the three priority cards, with no horizontal scroll */
+  body .elementor-355 .elementor-element-875da6b,
+  body .elementor-355 .elementor-element-a6eddfb {
+    --width: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  body .elementor-355 .elementor-element-a6eddfb {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  body .elementor-355 .elementor-element-d7b12ae .elementor-heading-title {
+    font-size: clamp(30px, 9vw, 40px);
+    line-height: 1.12;
+  }
+  body .elementor-355 .elementor-element-de93926 {
+    --width: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+  body .elementor-355 .elementor-element-de93926 > .e-con-inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+  body .elementor-355 .elementor-element-46209e5,
+  body .elementor-355 .elementor-element-0a1a9a0,
+  body .elementor-355 .elementor-element-09a3d32 {
+    --width: 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+    padding: 24px 20px;
+    box-sizing: border-box;
+  }
+  body .elementor-355 .elementor-element-48daeebf {
+    --width: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  body .elementor-355 .elementor-element-3379ed4 img {
+    width: 100%;
+    max-width: 100%;
+    height: 320px;
+    object-fit: cover;
+  }
+  /* Efficiency test: centred, comfortable introductory text */
+  body .elementor-316 .elementor-element-11e08c3 {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  body .elementor-316 .elementor-element-b27b95c {
+    width: 100%;
+    max-width: 560px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+  body .elementor-316 .elementor-element-b27b95c .elementor-image-box-wrapper,
+  body .elementor-316 .elementor-element-b27b95c .elementor-image-box-content {
+    text-align: center;
+  }
+  body .elementor-316 .elementor-element-7e06455c {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  body .elementor-316 .elementor-element-502d648c {
+    --width: 100%;
+    width: 100%;
+    max-width: 620px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 0;
+    padding-left: 0;
+    align-items: center;
+    text-align: center;
+  }
+  body .elementor-316 .elementor-element-6ac62b05,
+  body .elementor-316 .elementor-element-609a6a43 {
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+    text-align: center;
+  }
+  body .elementor-316 .elementor-element-6ac62b05 .elementor-heading-title,
+  body .elementor-316 .elementor-element-609a6a43,
+  body .elementor-316 .elementor-element-609a6a43 p {
+    text-align: center;
+  }
+  body .elementor-316 .elementor-element-84568ec {
+    --width: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  body .elementor-316 .elementor-element-84568ec iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+  body .elementor-316 .elementor-element-39e4c9b > .e-con-inner {
+    flex-direction: column;
+    gap: 20px;
+  }
+  body .elementor-316 .elementor-element-39e4c9b .elementor-widget-icon-box {
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body .elementor-316 .elementor-element-0d4e1c1 {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+@media (max-width: 560px) {
+  .ce-btn-row .ce-btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .site-logo-img img,
+  .custom-logo {
+    max-width: 118px;
   }
 }
