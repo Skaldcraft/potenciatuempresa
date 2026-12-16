@@ -1,4 +1,4 @@
-/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.16
+/* Potencia tu Empresa — "Clinical Editorial" stylesheet (ce-) v2.17
    v2.1: componentes de la landing HappySchedule (hero compacto, capturas con contorno, pasos 2x2, variante índigo de eyebrow)
          + variante opt-in .ce-root--compact
    v2.2: acordeón (.ce-faq), cita (.ce-quote), listas con marca (.ce-list--check / --no) y scroll-margin para anclas (ritmo vertical y títulos más ajustados). Sin cambios en páginas que no la usen.
@@ -1150,3 +1150,51 @@ body:has(.ce-root--utility){ overflow-x:clip; }
   .ce-root .ce-skills-aviso { padding: .65rem .75rem; font-size: .9rem; }
   .ce-skills-aviso__enlace { white-space: normal; }
 }
+
+
+/* ============================================================
+   v2.17 - Paginas de skill: cabecera y caja de plantilla
+   (piloto de estructura modular, 16 dic 2026)
+   Reglas identicas a las del bloque inline que llevaba cada
+   pagina de skill; al rehacer cada skill se retira su inline
+   y quedan estas. El aviso [potencia_aviso_skill] ya vive
+   arriba (.ce-skills-aviso) y el boton de copiar en
+   potencia-ce.js (#ce-copy copia #ce-template).
+   ============================================================ */
+.ce-root.ce-root--compact .ce-section.ce-skillpage-hero { padding: 40px 0 44px; }
+@media (min-width: 1025px) {
+  .ce-root.ce-root--compact .ce-section.ce-skillpage-hero { padding: 48px 0 52px; }
+}
+.ce-root .ce-card.ce-center .ce-step-num { margin: 0 auto 18px; }
+.ce-root .ce-template {
+  background: var(--ce-navy);
+  color: #fff;
+  border-radius: var(--ce-radius);
+  box-shadow: var(--ce-shadow);
+  overflow: hidden;
+  margin-top: 28px;
+}
+.ce-root .ce-template-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.ce-root .ce-template-bar strong { font-family: var(--ce-font-display); font-size: 16px; color: #fff; }
+.ce-root .ce-template pre {
+  margin: 0;
+  padding: 24px 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--ce-font-body);
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.92);
+  background: transparent;
+  border: 0;
+}
+.ce-root .ce-fill { color: #9db4ff; font-weight: 600; }
+.ce-root .ce-template-note { margin-top: 14px; font-size: 14px; color: var(--ce-muted); }

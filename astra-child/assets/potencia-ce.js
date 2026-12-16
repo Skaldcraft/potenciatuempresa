@@ -32,3 +32,38 @@
   });
   root.classList.add('ce-js');
 })();
+
+/* Boton «Copiar plantilla» de las paginas de skill (#ce-copy copia #ce-template).
+   Bloque independiente del reveal: funciona tambien con reduced-motion.
+   Las skills que aun llevan el script inline copian el mismo texto; al
+   retirar el inline de cada pagina queda solo este handler. */
+(function () {
+  var btn = document.getElementById('ce-copy');
+  var pre = document.getElementById('ce-template');
+  if (!btn || !pre || btn.dataset.ceCopyBound) return;
+  btn.dataset.ceCopyBound = '1';
+  var label = btn.textContent.trim() || 'Copiar plantilla';
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    function done() {
+      btn.textContent = '¡Copiada!';
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
