@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_stylesheet_directory() . '/inc/herramientas.php';
 require_once get_stylesheet_directory() . '/inc/aviso-skill.php';
 require_once get_stylesheet_directory() . '/inc/herramientas-listado.php';
+require_once get_stylesheet_directory() . '/inc/skills.php';
 
 /**
  * Enqueue child theme styles.
