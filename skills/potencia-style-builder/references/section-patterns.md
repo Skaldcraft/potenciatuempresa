@@ -592,7 +592,7 @@ En las páginas de skill (un único widget HTML de Elementor) pégalo dentro de 
 
 ## Página de skill — criterio flexible: esqueleto mínimo + bloques elegibles
 
-Criterio flexible autorizado por Ángel el 16 dic 2026. Sustituye la estructura modular fija: una página de skill no se rellena con los mismos módulos que las demás, sino con un **esqueleto mínimo obligatorio** más **máximo 3 bloques opcionales elegidos según la tarea**. La extensión la manda la complejidad de la tarea, no la plantilla de página: una skill sencilla se explica en pocas secciones y una compleja puede necesitar más detalle dentro de sus bloques, nunca más bloques de los permitidos.
+Criterio flexible autorizado por Ángel el 16 dic 2026. Sustituye la estructura modular fija: una página de skill no se rellena con los mismos módulos que las demás, sino con un **esqueleto mínimo obligatorio** más **máximo 3 bloques opcionales elegidos según la tarea**. La extensión la manda la complejidad de la tarea, no la plantilla de página: una skill sencilla se explica en pocas secciones y una compleja puede necesitar más detalle dentro de sus bloques, nunca más bloques de los permitidos. Plantilla única lista para copiar, adaptar y pegar en el widget HTML de la página hija de `/skills/`: [`assets/plantilla-skill.html`](../assets/plantilla-skill.html). Trae este esqueleto obligatorio, los siete bloques opcionales comentados (máximo 3) y, en su cabecera, el paso a paso mínimo de publicación (alta en `inc/skills.php`, página con el slug, pegar, Yoast, publicar y purgar).
 
 ### Esqueleto mínimo obligatorio
 
