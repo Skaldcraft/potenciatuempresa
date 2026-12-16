@@ -581,16 +581,36 @@ No copies el texto fijo en la página: si cambia, se actualiza en el shortcode y
 En las páginas de skill (un único widget HTML de Elementor) pégalo dentro de ese HTML, justo antes de `<div class="ce-template">`: el tema procesa este shortcode dentro del widget HTML, aunque Elementor no ejecute shortcodes ahí.
 
 
-## Página de skill — estructura modular (piloto 16 dic 2026, «Responde mensajes»)
 
-Forma fija, contenido específico de cada skill. Sin «Qué puedes conseguir», sin «Cómo utilizarla» genérico y sin FAQ de plantilla del catálogo:
+## Página de skill — criterio flexible: esqueleto mínimo + bloques elegibles
 
-1. **Cabecera** (`.ce-section.ce-skillpage-hero`): titular con el resultado, una línea de para quién y botón «Usar la plantilla» a `#plantilla`. Sin aviso en cabecera.
-2. **Ejemplo antes/después**: mensaje entrante anonimizado y respuesta resultante, realista y propio de la skill.
-3. **Plantilla** (`id="plantilla"`): `[potencia_aviso_skill aviso="…"]` justo encima de `.ce-template`, botón `#ce-copy` y `<pre id="ce-template">` con las reglas de seguridad del prompt intactas.
-4. **Ajustes rápidos**: 3–4 frases para pedir variantes (más breve, más cálido, sin tecnicismos…).
-5. **Errores frecuentes**: 3 propios de esa skill.
-6. **Límites propios** y máximo 3 FAQ específicas (`.ce-faq`), ninguna genérica.
-7. **Cierre contextual**: frase ligada al problema y enlace a una utilidad/servicio relacionado.
+Criterio flexible autorizado por Ángel el 16 dic 2026. Sustituye la estructura modular fija: una página de skill no se rellena con los mismos módulos que las demás, sino con un **esqueleto mínimo obligatorio** más **máximo 3 bloques opcionales elegidos según la tarea**. La extensión la manda la complejidad de la tarea, no la plantilla de página: una skill sencilla se explica en pocas secciones y una compleja puede necesitar más detalle dentro de sus bloques, nunca más bloques de los permitidos.
 
-Desde potencia-ce.css v2.17 la caja de plantilla (`.ce-template*`, `.ce-fill`), la cabecera `.ce-skillpage-hero` y el botón de copiar (`#ce-copy` en `potencia-ce.js`) son globales: la página ya no lleva bloque `<style>` ni `<script>` inline. Las skills aún sin rehacer duplican esas reglas inline sin cambio visual; al aplicarles la estructura se retira su inline y su script.
+### Esqueleto mínimo obligatorio
+
+1. **Cabecera con resultado** (`.ce-section.ce-skillpage-hero`): titular que dice el resultado, una línea de para quién es y qué se obtiene, y botón «Usar plantilla» a `#plantilla`. Sin aviso en la cabecera.
+2. **Ejemplo antes/después** propio de la skill, con nota de que es orientativo. Muestra el cambio que produce la plantilla; si el material base no trae ejemplo, se construye solo con lo que el prompt ya promete, sin inventar resultados.
+3. **Plantilla** (`id="plantilla"`): shortcode `[potencia_aviso_skill aviso="…"]` justo encima de `.ce-template`, botón `<button type="button" class="ce-btn" id="ce-copy">` y `<pre id="ce-template">` con el prompt, huecos entre corchetes en `.ce-fill` y nota de cómo completar los huecos. Las reglas de seguridad del prompt se mantienen intactas. Sin `<style>` inline ni script de copiar: ya son globales.
+4. **Cierre contextual**: siguiente paso relacionado con esta tarea (otra skill que continúa el trabajo o contacto si no hay continuación natural), no un cierre genérico intercambiable.
+
+### Bloques opcionales elegibles (máximo 3)
+
+- **Ajustes rápidos**: cuando el resultado admite variantes que el usuario pedirá casi seguro (tono, longitud, canal, situación). Frases reutilizables propias de la tarea, no «hazlo más corto» sin más.
+- **Errores frecuentes**: cuando el material base (reglas del prompt, aviso, ejemplo) muestra fallos concretos y propios de esta tarea. Cada error se nombra con su consecuencia o su corrección.
+- **Antes de empezar**: cuando la tarea exige datos, material o una condición previa sin los que la plantilla rinde mal o no se puede usar. Va antes de la plantilla.
+- **Variantes por situación**: cuando el mismo encargo cambia de verdad según el caso (tipo de paciente, canal, momento) y conviene dar la variante hecha en vez de dejarla a la improvisación.
+- **Lista de revisión**: cuando el resultado se publica o se envía fuera y hay comprobaciones concretas previas a ese paso. Solo comprobaciones que el material base ya exige.
+- **Límites propios**: cuando conviene acotar qué no hace la skill o dónde debe parar el usuario, con límites específicos de la tarea. Puede combinarse con la FAQ en un solo bloque («Límites y preguntas»).
+- **FAQ**: solo si hay preguntas reales y distintas que ningún otro bloque responde ya; máximo 3. Nada de preguntas genéricas de plantilla («¿con qué asistente funciona?», «¿qué beneficio obtengo?») ni de repetir lo que ya dice otro bloque.
+
+### Reglas de decisión
+
+- Cada bloque debe responder a una pregunta que el usuario se hace en ese punto de la página. Si no se puede formular esa pregunta con las palabras del usuario, el bloque no entra.
+- Máximo 3 bloques opcionales. Si parecen necesarios más, se fusionan los que responden a la misma pregunta o se recorta el menos útil; no se supera el máximo.
+- Prueba de trasplante: si un bloque podría pegarse en otra skill cambiando solo el nombre, se reescribe con el material propio de esta tarea o se elimina.
+- El contenido base manda: ejemplo, errores y preguntas se extraen del material existente (prompt y sus reglas, ejemplo, aviso, FAQ actual), sin rellenar huecos ni inventar funciones. Si el material no da para un bloque, ese bloque no se crea.
+- Sin módulos de relleno: fuera «Qué puedes conseguir», «Cómo utilizarla» genérico, «Para quién es» como sección y la FAQ de plantilla. Lo que de ahí aporte se funde en la cabecera, la nota de la plantilla o el cierre.
+- El orden sigue a la pregunta: «Antes de empezar» antes de la plantilla; ajustes, errores y revisión después de usarla; límites y FAQ al final, antes del cierre.
+- Al entregar una skill se registra qué bloques se eligieron y por qué, como evidencia de que la elección responde a la tarea.
+
+Desde `potencia-ce.css` v2.17 la caja de plantilla (`.ce-template*`, `.ce-fill`), la cabecera `.ce-skillpage-hero` y el botón de copiar son globales: no pegues `<style>` ni scripts de copiar en la página. Al rehacer una página existente, deja el SEO de Yoast acorde al nuevo contenido y la canonical intacta.
