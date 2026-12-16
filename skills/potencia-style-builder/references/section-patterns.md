@@ -614,3 +614,16 @@ Criterio flexible autorizado por Ángel el 16 dic 2026. Sustituye la estructura 
 - Al entregar una skill se registra qué bloques se eligieron y por qué, como evidencia de que la elección responde a la tarea.
 
 Desde `potencia-ce.css` v2.17 la caja de plantilla (`.ce-template*`, `.ce-fill`), la cabecera `.ce-skillpage-hero` y el botón de copiar son globales: no pegues `<style>` ni scripts de copiar en la página. Al rehacer una página existente, deja el SEO de Yoast acorde al nuevo contenido y la canonical intacta.
+
+## Catálogo de skills: registro único, no tarjetas a mano
+
+Las tarjetas del catálogo `/skills/` no se escriben en el widget HTML. La fuente única de datos es el registro de `astra-child/inc/skills.php` (`potencia_skills_registro()`): cada skill se da de alta ahí una sola vez, con su slug (la página hija de `/skills/`), título, descripción corta, categoría, para quién, tres beneficios y estado (`activa` o `en revisión`).
+
+- Una skill nueva se da de alta en el registro y su tarjeta aparece sola en el catálogo, dentro del bloque de su categoría; no hay que tocar la página. Si su categoría es nueva, se añade también a `potencia_skills_categorias()` (id de ancla => nombre visible) y el chip de categoría aparece solo.
+- El catálogo solo lleva dos shortcodes en su widget HTML: `[potencia_skills_tarjetas parte="chips"]` en la intro (navegación de chips de categoría) y `[potencia_skills_tarjetas]` donde van los bloques de tarjetas. Solo se muestran las skills con estado `activa`.
+- El hero de la página de cada skill debe usar los mismos título y descripción corta que figuran en el registro, para que la tarjeta y la página digan lo mismo. Si se cambia un texto, se cambia en el registro y se refleja en el hero.
+- La tarjeta se renderiza con las clases `ce-*` de siempre (`ce-skill-category`, `ce-skills-list`, `ce-card ce-skill`, `ce-skill-main`, `ce-skill-who`, `ce-list ce-list--check`, `ce-skill-foot`); no copies ese HTML a mano en ninguna página.
+
+
+
+
