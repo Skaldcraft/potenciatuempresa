@@ -262,24 +262,32 @@ The `<span>` keeps bold phrase and text in one column.
 
 Demonstration flows (input → result) and plan cards are in `assets/plantilla-landing-utilidad.html`; see `landing-utility.md`.
 
-## Closing Band — navy (default)
+## Closing Band — navy
 
-One per content page, always the last section. White heading and text, one primary button.
+For a skill page this is the single final contact box (criterio acordado el 16 dic 2026; see skeleton item 4): white heading and text tied to this skill's problem, reusing its tone/content with no invented promises or testimonials. One primary button «Reservar llamada de 15 minutos» → https://cal.com/skaldcraft-qyjnsb/15min and, when it fits, a discreet secondary link to https://potenciatuempresa.com/contacto/. Never put another skill inside this box. Below and outside it, an optional small line «También te puede interesar: <otra skill>» only when that skill is the natural next step; otherwise omit it. On other content pages keep one primary button; an eyebrow, if used, takes no `ce-label--indigo` here: the overrides block makes it white.
 
 ```html
-<section class="ce-section ce-section--navy">
-  <div class="ce-container">
+<section class="ce-section ce-section--navy" id="contacto">
+  <div class="ce-container ce-center">
     <div class="ce-cta">
-      <span class="ce-label">[Eyebrow]</span>
-      <h2>[Closing headline]</h2>
-      <p>[Supporting text, ≤ 40 words]</p>
-      <div class="ce-btn-row"><a href="…" class="ce-btn">[CTA label]</a></div>
-      <p class="ce-small ce-mt-20">[Optional secondary line, e.g. ¿Ya tienes una cuenta? <a class="ce-link" href="…">Iniciar sesión</a>]</p>
+      <h2>[Closing headline tied to this skill's problem]</h2>
+      <p>[Supporting text tied to the problem, ≤ 40 words]</p>
+      <div class="ce-btn-row">
+        <a class="ce-btn" href="https://cal.com/skaldcraft-qyjnsb/15min">Reservar llamada de 15 minutos</a>
+      </div>
+      <p class="ce-small">¿Prefieres escribirnos? <a class="ce-link" href="https://potenciatuempresa.com/contacto/">Ir a contacto</a></p>
     </div>
   </div>
 </section>
+<!-- Solo si es el paso natural; si no, omitir esta sección: -->
+<section class="ce-section ce-section--compact">
+  <div class="ce-container ce-center">
+    <p class="ce-small">También te puede interesar: <a href="https://potenciatuempresa.com/skills/[otra-skill]/">[Otra skill]</a></p>
+  </div>
+</section>
 ```
-The eyebrow takes no `ce-label--indigo` here: the overrides block makes it white.
+
+
 
 ## Closing Band — photo (only when the user supplies a real photo for it)
 
@@ -591,7 +599,7 @@ Criterio flexible autorizado por Ángel el 16 dic 2026. Sustituye la estructura 
 1. **Cabecera con resultado** (`.ce-section.ce-skillpage-hero`): titular que dice el resultado, una línea de para quién es y qué se obtiene, y botón «Usar plantilla» a `#plantilla`. Sin aviso en la cabecera.
 2. **Ejemplo antes/después** propio de la skill, con nota de que es orientativo. Muestra el cambio que produce la plantilla; si el material base no trae ejemplo, se construye solo con lo que el prompt ya promete, sin inventar resultados.
 3. **Plantilla** (`id="plantilla"`): shortcode `[potencia_aviso_skill aviso="…"]` justo encima de `.ce-template`, botón `<button type="button" class="ce-btn" id="ce-copy">` y `<pre id="ce-template">` con el prompt, huecos entre corchetes en `.ce-fill` y nota de cómo completar los huecos. Las reglas de seguridad del prompt se mantienen intactas. Sin `<style>` inline ni script de copiar: ya son globales.
-4. **Cierre contextual**: siguiente paso relacionado con esta tarea (otra skill que continúa el trabajo o contacto si no hay continuación natural), no un cierre genérico intercambiable.
+4. **Cierre de contacto** (criterio acordado el 16 dic 2026): cuadro final único navy (`ce-section--navy`, `id="contacto"`) con titular y texto ligados al problema de esta skill, reutilizando su tono y contenido sin inventar promesas ni testimonios. Botón principal siempre «Reservar llamada de 15 minutos» → https://cal.com/skaldcraft-qyjnsb/15min y, si encaja, enlace secundario discreto a https://potenciatuempresa.com/contacto/. Nunca otra skill dentro del cuadro principal. Debajo del cuadro, fuera de él, línea discreta en texto pequeño «También te puede interesar: <otra skill>» solo cuando sea el paso natural; si no, se omite.
 
 ### Bloques opcionales elegibles (máximo 3)
 
