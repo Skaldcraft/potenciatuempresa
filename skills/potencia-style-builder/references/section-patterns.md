@@ -264,7 +264,7 @@ Demonstration flows (input → result) and plan cards are in `assets/plantilla-l
 
 ## Closing Band — navy
 
-For a skill page this is the single final contact box (criterio acordado el 16 dic 2026; see skeleton item 4): white heading and text tied to this skill's problem, reusing its tone/content with no invented promises or testimonials. One primary button «Reservar llamada de 15 minutos» → https://cal.com/skaldcraft-qyjnsb/15min and, when it fits, a discreet secondary link to https://potenciatuempresa.com/contacto/. Never put another skill inside this box. Below and outside it, an optional small line «También te puede interesar: <otra skill>» only when that skill is the natural next step; otherwise omit it. On other content pages keep one primary button; an eyebrow, if used, takes no `ce-label--indigo` here: the overrides block makes it white.
+For a skill page this is the single final contact box (criterio acordado el 16 dic 2026; see skeleton item 4): white heading and text tied to this skill's problem, reusing its tone/content with no invented promises or testimonials. One primary button «Reservar llamada de 15 minutos» → https://cal.com/skaldcraft-qyjnsb/15min and, when it fits, a discreet secondary link to the contact form at https://potenciatuempresa.com/contacto/#contactar, with a 28px gap below the booking button (CSS: .ce-cta .ce-btn-row + .ce-small). Never put another skill inside this box. Below and outside it, an optional small line «También te puede interesar: <otra skill>» only when that skill is the natural next step; otherwise omit it. On other content pages keep one primary button; an eyebrow, if used, takes no `ce-label--indigo` here: the overrides block makes it white.
 
 ```html
 <section class="ce-section ce-section--navy" id="contacto">
@@ -275,7 +275,7 @@ For a skill page this is the single final contact box (criterio acordado el 16 d
       <div class="ce-btn-row">
         <a class="ce-btn" href="https://cal.com/skaldcraft-qyjnsb/15min">Reservar llamada de 15 minutos</a>
       </div>
-      <p class="ce-small">¿Prefieres escribirnos? <a class="ce-link" href="https://potenciatuempresa.com/contacto/">Ir a contacto</a></p>
+      <p class="ce-small">¿Prefieres escribirnos? <a class="ce-link" href="https://potenciatuempresa.com/contacto/#contactar">Ir a contacto</a></p>
     </div>
   </div>
 </section>

@@ -1206,3 +1206,56 @@ body:has(.ce-root--utility){ overflow-x:clip; }
 
 
 
+
+/* v2.19 - Gap del cierre de skills y hover de botones azules (16 dic 2026) */
+/* Cierre de skills: 28px entre el boton de reserva y el texto de contacto. */
+.ce-root .ce-cta .ce-btn-row + .ce-small { margin-top: 28px; }
+
+/* Boton azul principal ce-: en reposo azul con texto blanco; al hover,
+   blanco con texto azul y borde fino azul. Excluye secundarios, pill,
+   utility (verde) e invertidos, que conservan su propio hover. */
+.ce-root.ce-root a.ce-btn:not(.ce-btn--secondary):not(.ce-btn--pill):not(.ce-btn--utility):not(.ce-btn--invert),
+.ce-root.ce-root button.ce-btn:not(.ce-btn--secondary):not(.ce-btn--pill):not(.ce-btn--utility):not(.ce-btn--invert) {
+  border: 1px solid var(--ce-indigo);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.ce-root.ce-root a.ce-btn:not(.ce-btn--secondary):not(.ce-btn--pill):not(.ce-btn--utility):not(.ce-btn--invert):is(:hover, :focus-visible),
+.ce-root.ce-root button.ce-btn:not(.ce-btn--secondary):not(.ce-btn--pill):not(.ce-btn--utility):not(.ce-btn--invert):is(:hover, :focus-visible) {
+  background: var(--ce-white);
+  color: var(--ce-indigo);
+  border-color: var(--ce-indigo);
+  filter: none;
+  transform: translateY(-1px);
+}
+
+/* Equivalentes azules fuera de ce-root en todo el sitio: Elementor, Astra,
+   FluentForm, aviso de cookies y botones con fondo azul en linea (home).
+   El !important solo vence estilos en linea o generados por Elementor. */
+.elementor-button,
+.ast-button:not(.ast-custom-button),
+.ff-btn-submit,
+#cookiealert-root .cookiealert-btn:not(.cookiealert-btn-secondary),
+a[style*="background:#2235dd" i],
+a[style*="background: #2235dd" i],
+a[style*="background-color:#2235dd" i],
+a[style*="background-color: #2235dd" i],
+button[style*="background:#2235dd" i],
+button[style*="background: #2235dd" i] {
+  border: 1px solid #2235dd !important;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.elementor-button:is(:hover, :focus-visible),
+.ast-button:not(.ast-custom-button):is(:hover, :focus-visible),
+.ff-btn-submit:is(:hover, :focus-visible),
+#cookiealert-root .cookiealert-btn:not(.cookiealert-btn-secondary):is(:hover, :focus-visible),
+a[style*="background:#2235dd" i]:is(:hover, :focus-visible),
+a[style*="background: #2235dd" i]:is(:hover, :focus-visible),
+a[style*="background-color:#2235dd" i]:is(:hover, :focus-visible),
+a[style*="background-color: #2235dd" i]:is(:hover, :focus-visible),
+button[style*="background:#2235dd" i]:is(:hover, :focus-visible),
+button[style*="background: #2235dd" i]:is(:hover, :focus-visible) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #2235dd !important;
+  border-color: #2235dd !important;
+}
