@@ -5,7 +5,7 @@ Description: Tema hijo de Astra para personalizaciones de Potencia tu Empresa.
 Author: Ángel González Palenzuela
 Author URI: https://potenciatuempresa.com/
 Template: astra
-Version: 1.1.48
+Version: 1.1.49
 Text Domain: astra-child
 */
 
@@ -1267,5 +1267,76 @@ select option:hover,
   .site-logo-img img,
   .custom-logo {
     max-width: 118px;
+  }
+}
+
+
+/* Mobile follow-up: atomic intro widgets on the efficiency test, plus
+   corrected home container selectors. Still max-width: 767px only. */
+@media (max-width: 767px) {
+  body .elementor-316 .elementor-element-84568ec {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+    box-sizing: border-box;
+  }
+  body .elementor-316 .elementor-element-84568ec > .e-con-inner {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+  body .elementor-316 .elementor-element-84568ec > .e-con-inner > p {
+    flex: 0 1 auto;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    text-align: center !important;
+    box-sizing: border-box;
+  }
+  body .elementor-316 .elementor-element-11e4a77 {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+  body .elementor-316 .elementor-element-7e06455c > .e-con-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  body .elementor-316 .elementor-element-502d648c,
+  body .elementor-316 .elementor-element-9f3592c {
+    flex: 0 1 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body .elementor-316 .elementor-element-9c15f0e {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+    box-sizing: border-box;
+  }
+  body .elementor-316 .elementor-element-9c15f0e .elementor-widget,
+  body .elementor-316 .elementor-element-9c15f0e iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+  body .elementor-12 .elementor-element-2f0bafc2 {
+    min-height: 0 !important;
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  body .elementor-12 .elementor-element-306758dc {
+    --gap: 36px 36px;
+    padding-bottom: 48px !important;
+  }
+  body .elementor-12 .elementor-element-qx58kib {
+    padding-top: 180px !important;
+    padding-bottom: 64px !important;
+  }
+  body .elementor-12 .elementor-element-b036a2a {
+    margin-right: 0 !important;
   }
 }
