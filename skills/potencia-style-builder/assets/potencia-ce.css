@@ -1163,38 +1163,37 @@ body:has(.ce-root--utility){ overflow-x:clip; }
    ============================================================ */
 .ce-root.ce-root--compact .ce-section.ce-skillpage-hero { padding: 40px 0 44px; }
 @media (min-width: 1025px) {
-  .ce-root.ce-root--compact .ce-section.ce-skillpage-hero { padding: 48px 0 52px; }
+  .ce-root.ce-root--compact .ce-section.ce-skillpage-hero { padding: 112px 0 52px; }
 }
+.ce-root .ce-skillpage-hero .ce-link { display: inline-block; margin-bottom: 18px; }
 .ce-root .ce-card.ce-center .ce-step-num { margin: 0 auto 18px; }
 .ce-root .ce-template {
-  background: var(--ce-navy);
-  color: #fff;
-  border-radius: var(--ce-radius);
+  background: #fff;
+  border-radius: 16px;
   box-shadow: var(--ce-shadow);
   overflow: hidden;
-  margin-top: 28px;
 }
 .ce-root .ce-template-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   flex-wrap: wrap;
-  padding: 16px 22px;
-  border-bottom: 1px solid rgba(255,255,255,.14);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--ce-border);
 }
-.ce-root .ce-template-bar strong { font-family: var(--ce-font-display); font-size: 16px; color: #fff; }
+.ce-root .ce-template-bar strong { font-family: "Poppins", "DM Sans", Arial, sans-serif; font-weight: 600; }
 .ce-root .ce-template pre {
   margin: 0;
-  padding: 24px 22px 26px;
+  padding: 26px;
   white-space: pre-wrap;
   word-break: break-word;
-  font-family: var(--ce-font-body);
-  font-size: 15.5px;
+  font-family: inherit;
+  font-size: 16px;
   line-height: 1.7;
-  color: rgba(255,255,255,.92);
+  color: inherit;
   background: transparent;
   border: 0;
 }
-.ce-root .ce-fill { color: #9db4ff; font-weight: 600; }
-.ce-root .ce-template-note { margin-top: 14px; font-size: 14px; color: var(--ce-muted); }
+.ce-root .ce-fill { color: var(--ce-indigo); font-weight: 700; }
+.ce-root .ce-template-note { margin-top: 16px; }
