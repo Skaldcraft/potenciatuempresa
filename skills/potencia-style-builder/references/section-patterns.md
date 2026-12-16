@@ -557,3 +557,23 @@ Empty state (no results): replace the grid with
 | Skills pages | Built with the `ce-skills-*` components of the stylesheet (catalog and single skill); inspect `potencia-ce.css` |
 
 Header and footer come from the theme unless the page is standalone. Not every section is mandatory; a focused page beats a forced one.
+
+
+## Aviso reutilizable de skill (dos niveles)
+
+Junto a la plantilla de cada skill va el aviso fijo de nivel 1, con el shortcode del tema hijo (la redacción y el enlace a las normas viven solo en `astra-child/inc/aviso-skill.php`; los estilos, en `.ce-skills-aviso` de `potencia-ce.css`):
+
+```text
+[potencia_aviso_skill]
+```
+
+Renderiza: «Antes de usar: no incluyas datos de pacientes ni información clínica, y revisa siempre el resultado. Normas de uso», con enlace a https://potenciatuempresa.com/skills/normas-de-uso/.
+
+Nivel 2 opcional: una frase específica de la skill con el atributo `aviso` (texto plano, sin HTML):
+
+```text
+[potencia_aviso_skill aviso="Si la reseña menciona a una persona, no copies su nombre."]
+[potencia_aviso_skill aviso="Evita nombres de pacientes y motivos de consulta en el recordatorio."]
+```
+
+No copies el texto fijo en la página: si cambia, se actualiza en el shortcode y cambia en todas las skills a la vez.
