@@ -89,9 +89,9 @@ function potencia_skills_registro() {
         'detecta-tareas-repetidas' => array(
             'slug' => 'detecta-tareas-repetidas',
             'titulo' => 'Detecta tus tareas repetidas',
-            'descripcion' => 'Revisa cómo se va tu tiempo y señala qué tareas puedes simplificar o automatizar',
+            'descripcion' => 'Revisa cómo se va tu tiempo y señala qué tareas puedes simplificar o automatizar.',
             'categoria' => 'atencion',
-            'para_quien' => 'Profesionales con la agenda llena y poco tiempo para gestión',
+            'para_quien' => 'Profesionales con la agenda llena y poco tiempo para gestión.',
             'beneficios' => array(
                 'Mapa de tus tareas repetidas',
                 'Priorización por tiempo ahorrado y esfuerzo',
