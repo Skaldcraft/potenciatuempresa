@@ -1863,3 +1863,29 @@ function potencia_herramientas_post_link( $permalink, $post, $leavename ) {
 	return home_url( $registry[ $post->post_name ]['landing'] );
 }
 add_filter( 'post_link', 'potencia_herramientas_post_link', 10, 3 );
+
+/**
+ * Visibilidad IA: Organization completo con datos reales y enlace Markdown.
+ * Sin teléfono, dirección ni precios: no constan y la oferta es PARA clínicas
+ * de salud y belleza, no un negocio local.
+ */
+add_filter( 'wpseo_schema_organization', 'potencia_schema_organization_completo' );
+function potencia_schema_organization_completo( $data ) {
+	$data['description'] = 'IA, automatización y estrategia digital práctica para clínicas de salud y belleza, profesionales y negocios locales: ahorrar tiempo, mejorar la visibilidad y captar más clientes.';
+	$data['email'] = 'hola@potenciatuempresa.com';
+	$data['sameAs'] = array( 'https://www.linkedin.com/company/potencia-tu-empresa/' );
+	$data['contactPoint'] = array(
+		'@type' => 'ContactPoint',
+		'email' => 'hola@potenciatuempresa.com',
+		'contactType' => 'sales',
+		'url' => 'https://potenciatuempresa.com/contacto/',
+		'availableLanguage' => array( 'es' ),
+	);
+	$data['knowsAbout'] = array( 'Inteligencia artificial aplicada a clínicas', 'Automatización administrativa', 'Gestión de citas y recordatorios', 'Retención de pacientes', 'Estrategia digital para clínicas de salud y belleza' );
+	return $data;
+}
+
+add_action( 'wp_head', 'potencia_enlace_markdown_llms', 5 );
+function potencia_enlace_markdown_llms() {
+	echo '<link rel="alternate" type="text/markdown" href="https://potenciatuempresa.com/llms.txt" />' . "\n";
+}
