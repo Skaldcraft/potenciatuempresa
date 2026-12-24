@@ -1889,3 +1889,11 @@ add_action( 'wp_head', 'potencia_enlace_markdown_llms', 5 );
 function potencia_enlace_markdown_llms() {
 	echo '<link rel="alternate" type="text/markdown" href="https://potenciatuempresa.com/llms.txt" />' . "\n";
 }
+add_filter( 'wpseo_schema_website', 'potencia_schema_website_nombre' );
+function potencia_schema_website_nombre( $data ) {
+	if ( empty( $data['name'] ) ) {
+		$data['name'] = 'Potencia tu empresa';
+	}
+	$data['alternateName'] = 'Potencia tu empresa';
+	return $data;
+}
