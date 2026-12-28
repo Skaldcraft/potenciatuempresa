@@ -722,10 +722,12 @@ function potencia_cookiealert_head_scripts() {
 add_action( 'wp_head', 'potencia_cookiealert_head_scripts' );
 
 /**
- * Send GA4 conversion events for the contact form and contact links.
+ * Send GA4 conversion events for contact, booking and tools usage.
  *
  * The form submission uses the GA4 recommended event `generate_lead`.
- * Phone, WhatsApp and email clicks use `contact` with a `method` parameter.
+ * Phone, WhatsApp, email and contact-form clicks use `contact` with a
+ * `method` parameter. Additional funnel events track form start, booking
+ * start and tool usage start.
  * Events are only pushed once analytics consent has been granted.
  */
 function potencia_ga4_event_tracking_footer() {
@@ -760,7 +762,37 @@ function potencia_ga4_event_tracking_footer() {
 			window.dataLayer.push(payload);
 		}
 
-		// Clicks on phone, WhatsApp and email links.
+		function currentPage() {
+			return window.location && window.location.pathname ? window.location.pathname : '';
+		}
+
+		function parsePath(href) {
+			try {
+				return new URL(href, window.location.origin).pathname || '';
+			} catch (e) {
+				return '';
+			}
+		}
+
+		function parseHash(href) {
+			try {
+				return new URL(href, window.location.origin).hash || '';
+			} catch (e) {
+				return '';
+			}
+		}
+
+		function readToolFromPath(pathname) {
+			var match = pathname.match(/^\/herramientas\/([^/]+)\/?$/i);
+			return match && match[1] ? match[1].toLowerCase() : '';
+		}
+
+		function isContactFormLink(pathname, hash) {
+			var isContactPage = /^\/contacto\/?$/i.test(pathname);
+			return isContactPage && /^#contactar$/i.test(hash || '');
+		}
+
+		// Clicks on phone, WhatsApp, email, booking and contact-form links.
 		document.addEventListener('click', function (event) {
 			var target = event.target;
 			if (!target || !target.closest) { return; }
@@ -769,6 +801,9 @@ function potencia_ga4_event_tracking_footer() {
 
 			var href = link.getAttribute('href') || '';
 			var method = '';
+			var pathname = parsePath(href);
+			var hash = parseHash(href);
+			var tool = readToolFromPath(pathname);
 
 			if (/^tel:/i.test(href)) {
 				method = 'phone';
@@ -781,14 +816,42 @@ function potencia_ga4_event_tracking_footer() {
 			} else if (/\/cdn-cgi\/l\/email-protection/i.test(href)) {
 				// Cloudflare rewrites mailto: links to this obfuscated URL.
 				method = 'email';
+			} else if (isContactFormLink(pathname, hash)) {
+				method = 'form';
 			}
 
 			if (method) {
-				track('contact', { method: method });
+				track('contact', { method: method, page: currentPage() });
+				if (method === 'booking') {
+					track('booking_start', { page: currentPage() });
+				}
+			}
+
+			if (tool) {
+				track('tool_start', { tool: tool, page: currentPage() });
 			}
 		}, true);
 
 		var genericLeadFired = false;
+
+		function bindFormStart(form) {
+			if (!form || form.getAttribute('data-potencia-form-start-bound') === '1') {
+				return;
+			}
+
+			form.setAttribute('data-potencia-form-start-bound', '1');
+
+			var fireStart = function () {
+				if (form.getAttribute('data-potencia-form-start-fired') === '1') {
+					return;
+				}
+				form.setAttribute('data-potencia-form-start-fired', '1');
+				track('contact_form_start', { page: currentPage() });
+			};
+
+			form.addEventListener('focusin', fireStart, true);
+			form.addEventListener('input', fireStart, true);
+		}
 
 		function fireLead(form) {
 			if (!form) {
@@ -805,11 +868,14 @@ function potencia_ga4_event_tracking_footer() {
 
 			track('generate_lead', {
 				form_id: form && form.getAttribute ? (form.getAttribute('data-id') || form.getAttribute('id') || '') : '',
-				form_name: form && form.getAttribute ? (form.getAttribute('data-form-name') || '') : ''
+				form_name: form && form.getAttribute ? (form.getAttribute('data-form-name') || '') : '',
+				page: currentPage()
 			});
 		}
 
 		function watchAtomicForm(form) {
+			bindFormStart(form);
+
 			function check() {
 				if (form.classList && form.classList.contains('form-state-success')) {
 					fireLead(form);
@@ -839,10 +905,15 @@ function potencia_ga4_event_tracking_footer() {
 
 		// Elementor Pro classic forms (fallback for other pages).
 		if (window.jQuery) {
+			window.jQuery(document).on('focusin', 'form.elementor-form :input', function () {
+				var form = this && this.form ? this.form : null;
+				bindFormStart(form);
+			});
 			window.jQuery(document).on('submit_success', function (event) {
 				var form = event && event.target && event.target.tagName === 'FORM'
 					? event.target
 					: document.querySelector('form.elementor-form');
+				bindFormStart(form);
 				fireLead(form || null);
 			});
 		}
@@ -850,6 +921,7 @@ function potencia_ga4_event_tracking_footer() {
 		// Fluent Forms (fallback if a form is added with that plugin).
 		document.addEventListener('fluentform_submission_success', function (event) {
 			var form = event.target && event.target.closest ? event.target.closest('form') : null;
+			bindFormStart(form);
 			fireLead(form || null);
 		}, true);
 	})();

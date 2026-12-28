@@ -84,7 +84,7 @@ Las decisiones están comentadas en `functions.php`. Resumen:
 - **Rastreo:** `robots.txt` se amplía desde el tema (feeds, etiquetas, autores, acceso de WordPress).
 - **Metadatos:** títulos y descripciones de las páginas que lo necesitan se sobrescriben desde el tema.
 - **Redirecciones:** las URL antiguas o rotas se redirigen con 301 desde el tema (`potencia_redirect_known_404s` y el registro de herramientas). No crear la misma redirección en el plugin de SEO.
-- **Medición:** eventos GA4 `generate_lead` (envío de formulario) y `contact` (clics en teléfono, WhatsApp, email y reserva), que solo se envían tras el consentimiento.
+- **Medición:** eventos GA4 `generate_lead` (envío correcto del formulario), `contact` (clics en teléfono, WhatsApp, email, reserva y acceso directo al formulario), `contact_form_start`, `booking_start` y `tool_start`, todos condicionados al consentimiento de analítica.
 - **Consentimiento:** banner de cookies propio con *Consent Mode v2*; las etiquetas de Google no usan almacenamiento de analítica ni publicidad sin permiso.
 - **Rendimiento:** se elimina el script de emojis de WordPress.
 
