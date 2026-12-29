@@ -1969,3 +1969,17 @@ function potencia_schema_website_nombre( $data ) {
 	$data['alternateName'] = 'Potencia tu empresa';
 	return $data;
 }
+
+/**
+ * ClientFlow: la landing guardada en WordPress aún enlaza a /entrar;
+ * la ruta de acceso vigente es /login (ver inc/herramientas.php).
+ */
+function pte_clientflow_login_url( $content ) {
+	return str_replace(
+		'https://clientflow.potenciatuempresa.com/entrar',
+		'https://clientflow.potenciatuempresa.com/login',
+		$content
+	);
+}
+add_filter( 'the_content', 'pte_clientflow_login_url', 99 );
+add_filter( 'elementor/frontend/the_content', 'pte_clientflow_login_url', 99 );
